@@ -939,8 +939,7 @@ you use appear above the list.</p>
 </div>
 <div class="paragraph">
 <p>The address of the page in the browser holds your filter. You can bookmark it, or copy it and send
-it to someone, and switching between the views keeps the filter. A bookmark with the <em>Domain</em> filter
-set also changes your current domain; see <a href="#domain-filter">Domain Filter</a>.</p>
+it to someone, and switching between the views keeps the filter.</p>
 </div>
 <div class="sect2">
 <h3 id="view-modes"><a class="anchor" href="#view-modes"></a><a class="link" href="#view-modes">4.1. View Modes</a></h3>
@@ -1173,11 +1172,9 @@ existing Navigational Warning.</p>
 <em>Cancelled</em> or <em>Expired</em>.</p>
 </div>
 <div class="paragraph">
-<p>Like every filter, the <em>Domain</em> filter is kept in the address of the page, as <code>domain=</code> followed by
-the id of the domain. Niord also reads that part of an address when it starts, to choose the
-current domain (see <a href="#domain-selection">Choosing the Domain</a>). So when you open a bookmark or a link that has the
-<em>Domain</em> filter set, the filtered domain becomes your current domain, and the filter then searches
-your own domain.</p>
+<p>Like every filter, the <em>Domain</em> filter is kept in the address of the page, as <code>searchDomain=</code>
+followed by the id of the domain, so a bookmark or a link with the filter set searches that domain
+and leaves your current domain as it is.</p>
 </div>
 </div>
 <div class="sect3">
@@ -1250,6 +1247,17 @@ subjects, areas, categories, charts, references, publication and source.</p>
 <em>disableLucene</em>). The text filter then finds the messages that contain all the words you type, also
 in other forms of the words (<em>harbour</em> finds <em>harbours</em>), and a <code>*</code> is not understood.</p>
 </div>
+<div class="paragraph">
+<p>For some minutes after the server has been restarted, or after a system administrator has changed
+whether the index holds deleted messages, the text filter searches an index that is still being
+built, and messages may be missing from the result. The list then shows a warning above
+the result, until the index is complete. A print of the list made in those minutes says so in a line
+at the top of the PDF, and so does a report run with <em>Report&#8230;&#8203;</em> (<a href="#report-action">Report Action</a>); the scheduled
+mails of a mailing list that searches by text wait for the index instead, for up to half an hour
+after a restart (not after such a change). The mail dialog shows the same warning above its fields, and an export first
+shows it and asks whether to export all the same. This does not happen with the database&#8217;s own
+search (<em>disableLucene</em>), whose index is kept when the server restarts.</p>
+</div>
 </div>
 <div class="sect3">
 <h4 id="type-filter"><a class="anchor" href="#type-filter"></a><a class="link" href="#type-filter">4.3.4. Type Filter</a></h4>
@@ -1267,6 +1275,11 @@ to leave it out; <em>All</em> picks every type and <em>Reset</em> none.</p>
 to Mariners <em>Preliminary</em>, <em>Temporary</em>, <em>Permanent</em> and <em>Misc</em>. The filter offers only the types the
 domain&#8217;s message series use. In a domain with both Navigational Warnings and Notices to Mariners, it
 also has the choices <em>All</em>, <em>NW</em> and <em>NM</em>.</p>
+</div>
+<div class="paragraph">
+<p>Beside the types of Navigational Warnings, <em>Cancellation warnings</em> lists the cancellation warnings
+Niord published when warnings were cancelled (<a href="#cancellation-warning">[cancellation-warning]</a>) instead of the warnings.
+Click it again to list the warnings.</p>
 </div>
 </div>
 <div class="sect3">
@@ -1496,7 +1509,8 @@ sub-categories. Type in <em>Search categories</em>, or click <em>Browse category
 <h4 id="save-filter"><a class="anchor" href="#save-filter"></a><a class="link" href="#save-filter">4.3.17. Save Filter</a></h4>
 <div class="paragraph">
 <p><em>Save Filter&#8230;&#8203;</em> at the bottom of the <em>Filter</em> menu saves the filters you have set, so you can use
-them again. Give the filter a name in the <em>Save filter</em> dialog and click <em>Save</em>.</p>
+them again. Give the filter a name in the <em>Save filter</em> dialog and click <em>Save</em>.
+Saving under the name of one of your saved filters, whatever its capital letters, replaces that filter.</p>
 </div>
 <div class="imageblock">
 <div class="content">
@@ -1575,20 +1589,24 @@ messages through. A domain for Notices to Mariners often has more reports, for e
 weekly Notices to Mariners.</p>
 </li>
 <li>
-<p><em>Layout</em> (<em>portrait</em> or <em>landscape</em>) and <em>Paper size</em>.</p>
+<p><em>Layout</em> (<em>Portrait</em> or <em>Landscape</em>) and <em>Paper size</em>.</p>
 </li>
 <li>
 <p><em>include thumbnails</em>, a thumbnail map beside each message. It is offered only when the report
 leaves the choice to you.</p>
 </li>
 <li>
-<p>Some reports have settings of their own, listed below the others by name.</p>
+<p>Some reports have settings of their own, listed below the others, such as the <em>Week</em> and the
+<em>Year</em> of a weekly report. A setting the report names in its own way is listed by that name.</p>
 </li>
 </ul>
 </div>
 <div class="paragraph">
-<p>Click <em>Print</em> to make the PDF; the browser opens it. The browser remembers the layout, the paper
-size and the thumbnails for the next time; the report and its settings start afresh each time.</p>
+<p>Click <em>Print</em> to make the PDF; the browser downloads it when it is ready, which for a long list can
+take a while. When the PDF cannot be made, for example because a message was deleted in the
+meantime, Niord says so instead: <em>The document could not be generated.</em> The browser remembers the
+layout, the paper size and the thumbnails for the next time; the report and its settings start
+afresh each time.</p>
 </div>
 </div>
 <div class="sect3">
@@ -1645,46 +1663,83 @@ also mail someone who is not a user of Niord.</p>
 <div class="paragraph">
 <p>Click <em>Send Mail</em> to mail the details of the selected messages. This can be useful when, for
 example, you follow up on the work a Notice to Mariners describes. Niord queues the mail and sends
-it shortly after, as the message on the screen says; a mail that cannot be delivered is listed for
-the system administrators in the Mail Queue.</p>
+it shortly after, as the message on the screen says. <em>My mails&#8230;&#8203;</em> in the same menu shows whether it
+was sent (see <a href="#my-mails-action">My Mails Action</a>), and Niord warns you when a mail of yours could not be sent after
+its retries.</p>
 </div>
 </div>
 <div class="sect3">
-<h4 id="add-selection-to-tag-action"><a class="anchor" href="#add-selection-to-tag-action"></a><a class="link" href="#add-selection-to-tag-action">4.4.5. Add Selection to Tag Action</a></h4>
+<h4 id="my-mails-action"><a class="anchor" href="#my-mails-action"></a><a class="link" href="#my-mails-action">4.4.5. My Mails Action</a></h4>
+<div class="paragraph">
+<p><em>My mails&#8230;&#8203;</em> lists the mails you have sent in the last 7 days, with <em>E-mail selection&#8230;&#8203;</em> or with a
+comment (see <a href="#comments-editor-page">The Comments Page</a>), newest first: when each was created, its subject, its
+recipients and its status:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><em>Sent</em>: the mail has been handed to the mail server.</p>
+</li>
+<li>
+<p><em>Waiting</em>: the mail is queued and will be sent within a minute or two.</p>
+</li>
+<li>
+<p><em>Retrying</em>: an attempt failed, and Niord tries again, at longer and longer intervals, for about
+an hour and twenty minutes. The last error is shown below the status.</p>
+</li>
+<li>
+<p><em>Held, not delivered</em>: the mail filter of this deployment kept the mail from its recipients, so
+it did not reach them, or not all of them. A system administrator can send it again.</p>
+</li>
+<li>
+<p><em>Not sent</em>: the last attempt failed too, and Niord gives up. The last error is shown below the
+status; reach the recipients another way.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>While you work in Messages or in the editor, Niord looks at your mails every five minutes and shows a
+warning, which stays until you close it, when one of them could not be sent. It does not look while
+the browser tab is hidden or while you are elsewhere in Niord, and looking does not keep you signed
+in.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="add-selection-to-tag-action"><a class="anchor" href="#add-selection-to-tag-action"></a><a class="link" href="#add-selection-to-tag-action">4.4.6. Add Selection to Tag Action</a></h4>
 <div class="paragraph">
 <p><em>Add selection to tag…</em> opens the tag picker (see <a href="#tag-picker">The Tag Picker</a>), where you tick the tags the
 selected messages should be added to.</p>
 </div>
 </div>
 <div class="sect3">
-<h4 id="remove-selection-from-tag-action"><a class="anchor" href="#remove-selection-from-tag-action"></a><a class="link" href="#remove-selection-from-tag-action">4.4.6. Remove Selection from Tag Action</a></h4>
+<h4 id="remove-selection-from-tag-action"><a class="anchor" href="#remove-selection-from-tag-action"></a><a class="link" href="#remove-selection-from-tag-action">4.4.7. Remove Selection from Tag Action</a></h4>
 <div class="paragraph">
 <p><em>Remove selection from tag…</em> opens the tag picker with only the tags the selected messages are in.
 Untick a tag to take the messages out of it.</p>
 </div>
 </div>
 <div class="sect3">
-<h4 id="manage-tags-action"><a class="anchor" href="#manage-tags-action"></a><a class="link" href="#manage-tags-action">4.4.7. Manage Tags Action</a></h4>
+<h4 id="manage-tags-action"><a class="anchor" href="#manage-tags-action"></a><a class="link" href="#manage-tags-action">4.4.8. Manage Tags Action</a></h4>
 <div class="paragraph">
 <p><em>Manage tags…</em> opens the tag manager, where you create, change and delete tags. See
 <a href="#tag-manager">The Tag Manager</a>.</p>
 </div>
 </div>
 <div class="sect3">
-<h4 id="select-all-action"><a class="anchor" href="#select-all-action"></a><a class="link" href="#select-all-action">4.4.8. Select All Action</a></h4>
+<h4 id="select-all-action"><a class="anchor" href="#select-all-action"></a><a class="link" href="#select-all-action">4.4.9. Select All Action</a></h4>
 <div class="paragraph">
 <p><em>Select all</em> selects every message the list has loaded. In a long list, that may be fewer than the
 filter has found (see <a href="#load-more">Long Lists</a>). See <a href="#message-selection">Message Selection</a>.</p>
 </div>
 </div>
 <div class="sect3">
-<h4 id="clear-selection-action"><a class="anchor" href="#clear-selection-action"></a><a class="link" href="#clear-selection-action">4.4.9. Clear Selection Action</a></h4>
+<h4 id="clear-selection-action"><a class="anchor" href="#clear-selection-action"></a><a class="link" href="#clear-selection-action">4.4.10. Clear Selection Action</a></h4>
 <div class="paragraph">
 <p><em>Clear selection</em> empties the selection. See <a href="#message-selection">Message Selection</a>.</p>
 </div>
 </div>
 <div class="sect3">
-<h4 id="compare-messages"><a class="anchor" href="#compare-messages"></a><a class="link" href="#compare-messages">4.4.10. Compare Action</a></h4>
+<h4 id="compare-messages"><a class="anchor" href="#compare-messages"></a><a class="link" href="#compare-messages">4.4.11. Compare Action</a></h4>
 <div class="imageblock">
 <div class="content">
 <img src="images/ComparisonDialog.png" alt="Message Comparison Dialog" width="560">
@@ -1725,22 +1780,24 @@ added and removed. Click the name of a group of fields to fold or unfold it; in 
 </div>
 </div>
 <div class="sect3">
-<h4 id="export-action"><a class="anchor" href="#export-action"></a><a class="link" href="#export-action">4.4.11. Export Action</a></h4>
+<h4 id="export-action"><a class="anchor" href="#export-action"></a><a class="link" href="#export-action">4.4.12. Export Action</a></h4>
 <div class="paragraph">
 <p><em>Export&#8230;&#8203;</em> downloads the messages the filter has found as a zip archive. The archive holds the
 messages, a page that shows them, and the files attached to them, such as the pictures of a Notice
-to Mariners. It can be read back into Niord with the <a href="#import-action">Import Action</a>.</p>
+to Mariners. It can be read back into Niord with the <a href="#import-action">Import Action</a>. An archive holds at
+most 1,000 messages: when the filter has found more, Niord says so as the download starts, and the archive
+holds the first 1,000 in the order of the list.</p>
 </div>
 </div>
 <div class="sect3">
-<h4 id="export-selection-action"><a class="anchor" href="#export-selection-action"></a><a class="link" href="#export-selection-action">4.4.12. Export Selection Action</a></h4>
+<h4 id="export-selection-action"><a class="anchor" href="#export-selection-action"></a><a class="link" href="#export-selection-action">4.4.13. Export Selection Action</a></h4>
 <div class="paragraph">
 <p><em>Export selection&#8230;&#8203;</em> works like the <a href="#export-action">Export Action</a>, but exports only the messages
 you have selected.</p>
 </div>
 </div>
 <div class="sect3">
-<h4 id="import-action"><a class="anchor" href="#import-action"></a><a class="link" href="#import-action">4.4.13. Import Action</a></h4>
+<h4 id="import-action"><a class="anchor" href="#import-action"></a><a class="link" href="#import-action">4.4.14. Import Action</a></h4>
 <div class="imageblock">
 <div class="content">
 <img src="images/ImportDialog.png" alt="Message Import Dialog" width="440">
@@ -1799,7 +1856,7 @@ job has finished.</p>
 </div>
 </div>
 <div class="sect3">
-<h4 id="update-selection-status-action"><a class="anchor" href="#update-selection-status-action"></a><a class="link" href="#update-selection-status-action">4.4.14. Update Selection Status Action</a></h4>
+<h4 id="update-selection-status-action"><a class="anchor" href="#update-selection-status-action"></a><a class="link" href="#update-selection-status-action">4.4.15. Update Selection Status Action</a></h4>
 <div class="imageblock">
 <div class="content">
 <img src="images/StatusUpdateDialog.png" alt="Status Update Dialog" width="520">
@@ -1839,7 +1896,7 @@ names the message and the reason, and the dialog stays open.</p>
 </div>
 </div>
 <div class="sect3">
-<h4 id="sort-area-action"><a class="anchor" href="#sort-area-action"></a><a class="link" href="#sort-area-action">4.4.15. Sort Area Action</a></h4>
+<h4 id="sort-area-action"><a class="anchor" href="#sort-area-action"></a><a class="link" href="#sort-area-action">4.4.16. Sort Area Action</a></h4>
 <div class="imageblock">
 <div class="content">
 <img src="images/SortMessagesDialog.png" alt="Sort Messages by Area Dialog" width="480">
@@ -1885,7 +1942,7 @@ The <em>Sort area…</em> action then lets you adjust that order by hand.</p>
 </div>
 </div>
 <div class="sect3">
-<h4 id="message-list-sort-selection"><a class="anchor" href="#message-list-sort-selection"></a><a class="link" href="#message-list-sort-selection">4.4.16. Sorting the List</a></h4>
+<h4 id="message-list-sort-selection"><a class="anchor" href="#message-list-sort-selection"></a><a class="link" href="#message-list-sort-selection">4.4.17. Sorting the List</a></h4>
 <div class="paragraph">
 <p>The last items of the <em>Actions</em> menu sort the list: <em>Areas</em>, <em>ID</em>, <em>Event dates</em>, <em>Publish date</em> and
 <em>Follow-up date</em>. Choosing the field the list is already sorted by switches between ascending and
@@ -3033,9 +3090,10 @@ the language of the description you are in. It opens the <em>Format Message Loca
 </li>
 <li>
 <p><strong>Features</strong>: the points, lines and areas of the part, each with its positions; tick the ones to
-insert, or use <em>all</em> and <em>none</em>. The map shows them. Only the positions that make sense in a text
-are listed: for an area with a hole, only its outer edge. An affected area drawn around a
-position is left out.</p>
+insert, or use <em>all</em> and <em>none</em>. A feature is listed by its name in the language of the
+description, or by its type in words (such as <em>Point</em> or <em>Area</em>) when it has none there. The
+map shows them. Only the positions that make sense in a text are listed: for an area with a
+hole, only its outer edge. An affected area drawn around a position is left out.</p>
 </li>
 <li>
 <p><strong>Layout</strong>: <em>List (numbered)</em>, <em>List (bullet)</em>, <em>Table</em>, <em>From-to Table</em> or <em>Text</em>.</p>
@@ -3603,10 +3661,12 @@ of NW-012-26".</p>
 </ul>
 </div>
 <div class="paragraph">
-<p>You cannot turn this off, the dialog does not mention it, and the cancellation warning cannot be
-changed afterwards. Cancelling a cancellation warning publishes no further warning, nor does a
-message cancelled with <strong>Also cancel the referenced messages</strong> (<a href="#publish-message">Publishing a Message</a>). The Messages
-page does not list cancellation warnings.</p>
+<p>You cannot turn this off. The dialog says when one will be published, and the cancellation warning
+cannot be changed afterwards: the editor shows it with a note that says so, and offers no <em>Copy</em>.
+Cancelling a cancellation warning publishes no further warning, nor does a message cancelled with
+<strong>Also cancel the referenced messages</strong> (<a href="#publish-message">Publishing a Message</a>). To find cancellation warnings, pick
+<em>Cancellation warnings</em> in the Type filter of the Messages page (<a href="#type-filter">Type Filter</a>); cancel one there
+or in the editor to retire it.</p>
 </div>
 </div>
 <div class="sect3">
@@ -3712,7 +3772,9 @@ changed comment is unacknowledged again.</p>
 <p>To write a comment, use <em>Add comment</em> at the bottom. To send it by e-mail as well, add up to 20
 recipients under <strong>E-mail notification</strong>; as you type, matching users are suggested. The button then
 says <strong>Send comment</strong> instead of <strong>Post comment</strong>, and each recipient gets an e-mail with the comment
-and the message. When you edit a comment, the buttons are <strong>Save</strong> and <strong>Save and Send</strong>.</p>
+and the message. When you edit a comment, the buttons are <strong>Save</strong> and <strong>Save and Send</strong>. Whether
+the e-mail was sent is shown under <em>My mails&#8230;&#8203;</em> in the Actions menu of the Messages page (see
+<a href="#my-mails-action">My Mails Action</a>).</p>
 </div>
 <div class="paragraph">
 <p>You can find messages with comments, or with comments not yet acknowledged, with the Comments
@@ -3858,48 +3920,57 @@ also warns you when you reload or close the page with changes in the position ed
 <div class="paragraph">
 <p>Niord keeps positions in the GeoJSON format, the common format for geographic data on the web;
 the <a href="../model/model.html#niord-geojson-model">message model</a> describes how Niord uses it. In
-the position editor you meet it as the names of the geometry types, which the Positions panel
-shows:</p>
+the position editor you meet it as the geometry types. The Positions panel names each type in
+words; the text format (<a href="#text-format">The Text Format</a>) and this manual use the GeoJSON names:</p>
 </div>
 <table class="tableblock frame-all grid-all stretch">
 <colgroup>
-<col style="width: 25%;">
-<col style="width: 75%;">
+<col style="width: 22%;">
+<col style="width: 22%;">
+<col style="width: 56%;">
 </colgroup>
 <thead>
 <tr>
 <th class="tableblock halign-left valign-top">Geometry type</th>
+<th class="tableblock halign-left valign-top">In the Positions panel</th>
 <th class="tableblock halign-left valign-top">What it is</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Point</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Point</em></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">A single position: latitude and longitude.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">MultiPoint</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Points</em></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">A list of points, kept together as one geometry.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">LineString</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Line</em></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">A line: a list of positions joined in order.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">MultiLineString</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Lines</em></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">A list of lines.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Polygon</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">An area. Its outline is the <em>Exterior</em> ring; an area can also have inner rings, holes in the
-  area.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Area</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">An area. Its outline is the outer ring (<em>Outer ring</em> in the panel); an area can also have inner
+  rings (<em>Inner ring</em>), holes in the area.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">MultiPolygon</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Areas</em></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">A list of areas.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">GeometryCollection</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Collection</em></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">A list of geometries of different types.</p></td>
 </tr>
 </tbody>
@@ -4185,8 +4256,8 @@ The order is the order in which the message numbers its positions;</p>
 <p>the tick box (<strong>Select geometry</strong>), which adds the feature to the selection or takes it out;</p>
 </li>
 <li>
-<p>the feature&#8217;s name, or its geometry type when it has no name: click it to select the feature
-alone;</p>
+<p>the feature&#8217;s name, or its geometry type in words (such as <em>Line</em> or <em>Area</em>) when it has no
+name in the language you work in: click it to select the feature alone;</p>
 </li>
 <li>
 <p><strong>Zoom to geometry</strong>, which moves and zooms the map to the feature;</p>
@@ -4226,7 +4297,8 @@ was. A position Niord cannot read is marked red and stays open. You can type
 <code>55° 10.000'N - 015° 16.000'E</code>, the same without the symbols (<code>55 10.000N 015 16.000E</code>), or
 decimal degrees (<code>55.1667N 15.2667E</code>); a comma also works as the decimal sign. Niord does not
 read a position that cannot exist: minutes of 60 or more, more than 90° of latitude or 180° of
-longitude, or a sign before the degrees (the N, S, E or W gives the side).</p>
+longitude, or a sign before the degrees (the N, S, E or W gives the side). Nor does it read a
+fraction of a degree followed by minutes (<code>56.5 30N</code>): write <code>56.5N</code> or <code>56 30N</code>.</p>
 </li>
 <li>
 <p>Point at a position to see its buttons: <strong>+</strong> (<em>Add a position after this one</em>), on lines and areas,
@@ -4235,8 +4307,8 @@ enough positions are left for the type.</p>
 </li>
 <li>
 <p>The arrow to the left of a position (<strong>Edit names</strong>) opens a name for the position, one field for
-each language. Positions of points, lines and an area&#8217;s outline can have names; a client may show
-them beside the positions.</p>
+each language, marked with the language&#8217;s flag. Positions of points, lines and an area&#8217;s
+outline can have names; a client may show them beside the positions.</p>
 </li>
 </ul>
 </div>
@@ -4302,7 +4374,9 @@ Without it, a single position is a point and several positions are a MultiPoint.
 minutes and seconds (<code>55° 10' 30"N</code>), or decimal degrees, with a point or a comma as the decimal
 sign. A line may start with a number, such as <code>1)</code>, and there may be a dash between latitude and
 longitude. Minutes and seconds must be below 60, the latitude at most 90° and the longitude at
-most 180°, and the degrees take no sign: the hemisphere letter gives the side.</p>
+most 180°, and the degrees take no sign: the hemisphere letter gives the side. Degrees followed
+by minutes are whole degrees: Niord does not read <code>56.5 30N</code>. Likewise, minutes followed by
+seconds are whole minutes: Niord does not read <code>56° 30.5' 20"N</code>.</p>
 </li>
 <li>
 <p>For an area, list its corners: Niord closes the outline, so you do not repeat the first corner at
@@ -4453,16 +4527,10 @@ list: tap a template to see its example, then <strong>Use this template</strong>
 <div class="paragraph">
 <p>You can also run templates on a message you are editing. Open the <strong>Categories</strong> row of the message
 (see <a href="#categories-editor-field">Categories</a>) and click <strong>Run template…</strong>; it is there when the domain
-uses templates and you can edit the message. When the message has been saved before, the <em>Execute
-templates</em> page opens with the message as it is, including your unsaved changes, and with the
+uses templates and you can edit the message. The <em>Execute templates</em> page opens with the message as
+it is, including your unsaved changes, whether it has been saved before or not, and with the
 templates among its categories already chosen. When it has none, the template selection opens
 first (<a href="#template-selection-dialog">Selecting Templates</a>).</p>
-</div>
-<div class="paragraph">
-<p>A new message that has never been saved is different: the page starts from a blank message of the
-same type, and only the templates among its categories come along. The title, areas, positions and
-other fields you have filled in are not on the page, and <strong>Execute</strong> replaces them with the result.
-To run templates on what you have filled in, save the message first.</p>
 </div>
 </div>
 <div class="sect2">
@@ -4608,10 +4676,11 @@ a single part, that part&#8217;s subject is hidden in the message text.</p>
 </ul>
 </div>
 <div class="paragraph">
-<p>When you run templates on an open message, the result replaces the whole message, not only the
-fields the page shows. If the message has changes you have not saved, Niord asks first (<em>Replace
-message?</em>, "Executing this template replaces the whole message and discards your unsaved changes.
-Continue?"): <strong>Replace</strong> goes on, <strong>Cancel</strong> goes back to the page. When the templates cannot run,
+<p>When you run templates on an open message, the templates write their fields again, and the rest of
+the message is kept as it was on the page, your unsaved changes included. If the message has changes
+you have not saved, Niord asks first (<em>Replace message?</em>, "The templates fill in their fields again,
+and your unsaved changes to those fields are replaced. Continue?"): <strong>Replace</strong> goes on, <strong>Cancel</strong> goes
+back to the page. When the templates cannot run,
 Niord says "Could not execute the template." and the page stays as it was.</p>
 </div>
 <div class="paragraph">
@@ -4749,13 +4818,14 @@ out.</p>
 <li>
 <p><strong>Save</strong> stores the lines as the area&#8217;s firing periods, for that area and that day only, and closes
 the row. Nothing is stored before you click <strong>Save</strong>: <strong>Clear</strong> followed by <strong>Save</strong> deletes all the
-periods of the day. <strong>Cancel</strong> closes the row and leaves the periods as they were.</p>
+periods of the day. <strong>Cancel</strong> closes the row and leaves the periods as they were; when you have
+taken out a line or entered or changed a time, Niord first asks whether to leave without saving.</p>
 </li>
 </ul>
 </div>
 <div class="paragraph">
 <p>A firing period is entered on the day it starts. A period without a start time starts at midnight,
-and one without an end time lasts until 23:59; a line with neither is left out. To fire until
+and one without an end time lasts until the end of the day; a line with neither is left out. To fire until
 midnight, enter 00:00 (12:00 AM) as the end: the period then lasts until midnight at the end of the
 day shown, and the firing exercise message reads, for example, "hours 09:00 - 24:00". For an
 exercise that goes on past midnight, enter one period until 00:00 and another from 00:00 on the
@@ -4793,8 +4863,9 @@ day it starts you can change its start time, and it keeps its end on the next da
 time is read on the day shown, so an end before the start makes the line say "The period must end
 after it starts. It runs past midnight: to keep firing after midnight, end it at 00:00 and add a
 period from 00:00 on the next day." Times and dates are shown on both ends of such a period, and of
-a period until midnight. A period you do not change is saved as it was. When Niord cannot store the periods it says "Error updating firing
-periods".</p>
+a period until midnight. A period you do not change is saved as it was. When Niord cannot store the
+periods it says "Error updating firing periods", and the row stays open with the lines as you left
+them, so you can click <strong>Save</strong> again.</p>
 </div>
 <div class="paragraph">
 <p>The times are read in the time zone of the domain you are working in. When the domain has no time
@@ -4882,7 +4953,7 @@ complete the drafts and publish them.</p>
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2026-11-17 13:36:14 UTC
+Last updated 2026-12-01 09:28:20 UTC
 </div>
 </div>
 <script type="text/x-mathjax-config">

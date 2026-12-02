@@ -835,7 +835,8 @@ this site:</p>
 <div class="ulist">
 <ul>
 <li>
-<p><a href="../public-api/api.html">Niord Public API</a>: the endpoints and their parameters.</p>
+<p><a href="../public-api/api.html">Niord Public API</a>: the endpoints and their parameters, and where a
+system serves its OpenAPI document and Swagger UI page.</p>
 </li>
 <li>
 <p><a href="../model/model.html">Niord Model</a>: the message model the API returns.</p>
@@ -1339,8 +1340,8 @@ through a separate bean that runs it, as <code>PublicationTxRunner</code> does f
 <p>Sign-in is Keycloak&#8217;s. The backend accepts a bearer token Keycloak issued, and a request names the
 domain the user works in with the <code>NiordDomain</code> header; the user&#8217;s roles in that domain are added
 to the request by <code>NiordDomainFilter</code>. The roles are <code>user</code>, <code>editor</code>, <code>admin</code> and <code>sysadmin</code>
-(<code>org.niord.core.user.Roles</code>), plus <code>publication-curate</code>, the right to add or remove the members
-of a publication issue by hand.</p>
+(<code>org.niord.core.user.Roles</code>), and no other: adding or removing the members of a publication issue
+by hand is an <code>admin</code>'s, in the domain that owns the publication.</p>
 </div>
 <div class="paragraph">
 <p>The HTTP layer lets every request through (<code>SecurityConfig</code>); method security is the whole guard.
@@ -1418,7 +1419,7 @@ deployment must set it (<code>required</code>):</p>
 <div class="content">
 <pre class="CodeRay highlight"><code data-lang="java"><span class="annotation">@Setting</span>(value = <span class="string"><span class="delimiter">&quot;</span><span class="content">repoCacheTimeout</span><span class="delimiter">&quot;</span></span>, defaultValue = <span class="string"><span class="delimiter">&quot;</span><span class="content">5</span><span class="delimiter">&quot;</span></span>, type = <span class="predefined-type">Type</span>.Integer,
          description = <span class="string"><span class="delimiter">&quot;</span><span class="content">Cache timeout of repo files in minutes</span><span class="delimiter">&quot;</span></span>)
-<span class="predefined-type">Integer</span> cacheTimeout;</code></pre>
+<span class="directive">volatile</span> <span class="predefined-type">Integer</span> cacheTimeout;</code></pre>
 </div>
 </div>
 <div class="paragraph">
@@ -1427,6 +1428,19 @@ which is regenerated after a declaration changes; <code>SettingsCatalogCurrentTe
 stale. A setting only the frontends read goes into <code>FrontendSettings</code>. Start-up adds a setting a
 database lacks and never changes one that exists (<a href="#code-data-and-configuration">Code, data and configuration</a>). A settings file
 in the repository never holds a real secret: a password setting is empty there.</p>
+</div>
+<div class="paragraph">
+<p>A saved setting takes effect at once. The code keeps reading its <code>@Setting</code> field, and the save
+(the Settings page or the settings import) sets every field that holds the key again after the
+commit, with the same resolution as the injection, so an environment variable or system property
+still wins; another node follows within about 30 seconds, when it sees the settings' change count
+move. So an editable <code>@Setting</code> field is <code>volatile</code>, and request code reads the field, never the
+settings service. A setting that needs a restart is the exception: it is on the restart list
+(<code>SettingInjectionBeanPostProcessor.RESTART_KEYS</code>, held with its reason by
+<code>SettingsCatalogCurrentTest</code>), and its description ends "Applies at the next start." A value that
+cannot change under a running server, such as a folder (the home folder <code>niord.home</code> among them) or the Keycloak address, is deployment
+configuration: <code>editable = false</code>, not on the Settings page, set by an environment variable, a
+system property or the settings file.</p>
 </div>
 </div>
 <div class="sect2">
@@ -1451,7 +1465,9 @@ that need it; do not use it in new code.</p>
 <p><strong>Files.</strong> The files of the repository, such as attachments and publication files, are rows of the
 database, read and written through <code>RepoStore</code>. The folder <code>niord.home</code> holds only what can be
 made again: thumbnails, map images, map tiles, the message index and the files of batch jobs.
-Nothing writes a durable file to disk.</p>
+Nothing writes a durable file to disk. A start whose <code>niord.home</code> names no folder (a token such as
+<code>${NIORD_HOME}</code> that nothing sets, or a blank value) is refused by <code>SettingsService</code>, before
+anything is written under it.</p>
 </li>
 <li>
 <p><strong>Time.</strong> The JVM runs in UTC, and the time zone of the domain formats a time for display. No code
@@ -1557,6 +1573,11 @@ endpoint is missing.</p>
 <div class="paragraph">
 <p>A green unit run prints only Maven&#8217;s own lines: what the tests write to the console goes to
 <code>&lt;module&gt;/target/surefire-reports/&lt;class&gt;-output.txt</code>. A failure is printed in full.</p>
+</div>
+<div class="paragraph">
+<p>The test JVMs run in UTC, as a deployment&#8217;s does: Surefire and Failsafe read the property <code>argLine</code>
+of <code>be/pom.xml</code>, <code>-Duser.timezone=UTC</code>, and <code>TestJvmZoneTest</code> and <code>TestJvmZoneITTest</code> fail when it
+is lost. An <code>argLine</code> given on the command line replaces it, so keep <code>-Duser.timezone=UTC</code> in it.</p>
 </div>
 </div>
 <div class="sect2">
@@ -1961,6 +1982,11 @@ command), and a release folder never changes once it is merged into the main bra
 Java that a template depends on stays compatible with the templates deployments already hold.</p>
 </div>
 <div class="paragraph">
+<p>A changed English text of a key that deployments already hold reaches them the same way: start-up
+leaves the stored text as it is, and the release folder&#8217;s <code>texts.json</code> carries the new one, which
+the import on the Dictionaries page writes only where the system administrator ticks its overwrite.</p>
+</div>
+<div class="paragraph">
 <p>The imports on the Script resources and Dictionaries pages show a preview first. They add what is
 missing and overwrite only what the system administrator ticks, and they record who imported
 what. Whether to import at all is the system administrator&#8217;s decision; nothing applies a release
@@ -2087,7 +2113,9 @@ the example depends on.</p>
 </div>
 <div class="paragraph">
 <p>When a change to the base product changes what a country may use or must do, it is recorded in
-<code>country-kit/API-CHANGES.md</code> in the same change.</p>
+<code>country-kit/API-CHANGES.md</code>. Until the first production deployment that record is paused: an entry
+is written only when the base product&#8217;s upgrade test demands one (the kit&#8217;s <code>README.md</code>, <em>Paused
+until production</em>).</p>
 </div>
 <div style="page-break-after: always;"></div>
 </div>
@@ -2190,7 +2218,8 @@ the one artifact that carries the sample, on purpose, for a local run.</p>
 <p>A published version can be withdrawn with the workflow <code>.github/workflows/retract-version.yml</code>. It
 removes the version&#8217;s Maven artifacts, its release and its tag; the image and the chart in the
 container registry it only lists, and they are deleted there by hand. A country that pinned the
-version is then told to move on.</p>
+version is then told to move on. While the workflow&#8217;s environment holds no token to delete the
+Maven artifacts with, a run is refused before anything is removed.</p>
 </div>
 </div>
 <div class="sect2">
@@ -2243,7 +2272,8 @@ country&#8217;s own namespace. It has six components, each behind an <code>enabl
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>postgres</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">PostgreSQL with PostGIS.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">PostgreSQL with PostGIS: one plain pod, or, on a cluster that runs the CloudNativePG operator, a
+ database of that operator&#8217;s (<code>postgres.cnpg</code>, off by default).</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>keycloak</code></p></td>
@@ -2328,7 +2358,9 @@ when a piece of work is done rather than after every commit.</p>
 </li>
 <li>
 <p>A change to the base product that changes what a country may use or must do is recorded in
-<code>country-kit/API-CHANGES.md</code> in the same pull request (<a href="#building-a-country">Building a country</a>).</p>
+<code>country-kit/API-CHANGES.md</code> (<a href="#building-a-country">Building a country</a>). Until the first production deployment the
+record is paused, and a pull request adds an entry only when the base product&#8217;s upgrade test
+demands one (the kit&#8217;s <code>README.md</code>, <em>Paused until production</em>).</p>
 </li>
 <li>
 <p>A bug you find outside the task at hand is written down, not fixed in passing: backend findings
@@ -2443,7 +2475,7 @@ files carry none, and their licence is stated in <code>fe/LICENSE</code> and <co
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2026-11-17 13:36:14 UTC
+Last updated 2026-12-01 09:28:20 UTC
 </div>
 </div>
 </body>

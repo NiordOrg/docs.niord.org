@@ -435,6 +435,95 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 @media amzn-kf8{#header,#content,#footnotes,#footer{padding:0}}
 </style>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+<style>
+/*! Stylesheet for CodeRay to loosely match GitHub themes | MIT License */
+pre.CodeRay{background:#f7f7f8}
+.CodeRay .line-numbers{border-right:1px solid;opacity:.35;padding:0 .5em 0 0;-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none}
+.CodeRay span.line-numbers{display:inline-block;margin-right:.75em}
+.CodeRay .line-numbers strong{color:#000}
+table.CodeRay{border-collapse:separate;border:0;margin-bottom:0;background:none}
+table.CodeRay td{vertical-align:top;line-height:inherit}
+table.CodeRay td.line-numbers{text-align:right}
+table.CodeRay td.code{padding:0 0 0 .75em}
+.CodeRay .debug{color:#fff!important;background:navy!important}
+.CodeRay .annotation{color:#007}
+.CodeRay .attribute-name{color:navy}
+.CodeRay .attribute-value{color:#700}
+.CodeRay .binary{color:#509}
+.CodeRay .comment{color:#998;font-style:italic}
+.CodeRay .char{color:#04d}
+.CodeRay .char .content{color:#04d}
+.CodeRay .char .delimiter{color:#039}
+.CodeRay .class{color:#458;font-weight:bold}
+.CodeRay .complex{color:#a08}
+.CodeRay .constant,.CodeRay .predefined-constant{color:teal}
+.CodeRay .color{color:#099}
+.CodeRay .class-variable{color:#369}
+.CodeRay .decorator{color:#b0b}
+.CodeRay .definition{color:#099}
+.CodeRay .delimiter{color:#000}
+.CodeRay .doc{color:#970}
+.CodeRay .doctype{color:#34b}
+.CodeRay .doc-string{color:#d42}
+.CodeRay .escape{color:#666}
+.CodeRay .entity{color:#800}
+.CodeRay .error{color:#808}
+.CodeRay .exception{color:inherit}
+.CodeRay .filename{color:#099}
+.CodeRay .function{color:#900;font-weight:bold}
+.CodeRay .global-variable{color:teal}
+.CodeRay .hex{color:#058}
+.CodeRay .integer,.CodeRay .float{color:#099}
+.CodeRay .include{color:#555}
+.CodeRay .inline{color:#000}
+.CodeRay .inline .inline{background:#ccc}
+.CodeRay .inline .inline .inline{background:#bbb}
+.CodeRay .inline .inline-delimiter{color:#d14}
+.CodeRay .inline-delimiter{color:#d14}
+.CodeRay .important{color:#555;font-weight:bold}
+.CodeRay .interpreted{color:#b2b}
+.CodeRay .instance-variable{color:teal}
+.CodeRay .label{color:#970}
+.CodeRay .local-variable{color:#963}
+.CodeRay .octal{color:#40e}
+.CodeRay .predefined{color:#369}
+.CodeRay .preprocessor{color:#579}
+.CodeRay .pseudo-class{color:#555}
+.CodeRay .directive{font-weight:bold}
+.CodeRay .type{font-weight:bold}
+.CodeRay .predefined-type{color:inherit}
+.CodeRay .reserved,.CodeRay .keyword{color:#000;font-weight:bold}
+.CodeRay .key{color:#808}
+.CodeRay .key .delimiter{color:#606}
+.CodeRay .key .char{color:#80f}
+.CodeRay .value{color:#088}
+.CodeRay .regexp .delimiter{color:#808}
+.CodeRay .regexp .content{color:#808}
+.CodeRay .regexp .modifier{color:#808}
+.CodeRay .regexp .char{color:#d14}
+.CodeRay .regexp .function{color:#404;font-weight:bold}
+.CodeRay .string{color:#d20}
+.CodeRay .string .string .string{background:#ffd0d0}
+.CodeRay .string .content{color:#d14}
+.CodeRay .string .char{color:#d14}
+.CodeRay .string .delimiter{color:#d14}
+.CodeRay .shell{color:#d14}
+.CodeRay .shell .delimiter{color:#d14}
+.CodeRay .symbol{color:#990073}
+.CodeRay .symbol .content{color:#a60}
+.CodeRay .symbol .delimiter{color:#630}
+.CodeRay .tag{color:teal}
+.CodeRay .tag-special{color:#d70}
+.CodeRay .variable{color:#036}
+.CodeRay .insert{background:#afa}
+.CodeRay .delete{background:#faa}
+.CodeRay .change{color:#aaf;background:#007}
+.CodeRay .head{color:#f8f;background:#505}
+.CodeRay .insert .insert{color:#080}
+.CodeRay .delete .delete{color:#800}
+.CodeRay .change .change{color:#66f}
+.CodeRay .head .head{color:#f4f}
+</style>
 </head>
 <body class="article toc2 toc-left">
 <div id="header">
@@ -532,7 +621,7 @@ on the Keycloak client of the domain you work in, which you choose in the menu, 
 <ul>
 <li>
 <p><strong>The master domain</strong>, Keycloak ID <code>niord-client-master</code>, named Master, with no message series and
-no time zone. It is active (since 4.0.123), so a sysadmin with the role on its client reaches the
+no time zone. It is active, so a sysadmin with the role on its client reaches the
 Sysadmin pages on it; a country&#8217;s bootstrap may leave it inactive by restating it with
 <code>"active": false</code> only.</p>
 </li>
@@ -1021,11 +1110,37 @@ maintainers how your deployment gets its AtoN records.</p>
 <p><strong>Mandatory.</strong> Sysadmin &gt; Settings lists the settings an operator may change, with <strong>Filter</strong>. The
 pencil changes a value, and only the value. There is no reset and no delete. Only the keys the code
 declares are listed: a row of an earlier version that no code declares stays in the database,
-unlisted. A password value is never shown. <strong>Import&#8230;&#8203;</strong> and <strong>Export&#8230;&#8203;</strong> take a settings file.</p>
+unlisted. A password value is never shown. <strong>Import&#8230;&#8203;</strong> and <strong>Export&#8230;&#8203;</strong> take a settings file.
+A saved value takes effect at once, without a restart. The server&#8217;s home folder (<code>niord.home</code>, see
+<a href="#the-servers-home-folder">The server&#8217;s home folder</a>), the other folders (<code>batchJobRootPath</code>,
+<code>messageIndexPath</code>, <code>publicationPreviewRootPath</code>), <code>vipsPath</code> and Keycloak&#8217;s address
+(<code>authServerUrl</code>) are not listed: the deployment sets them at the server&#8217;s start (below).
+A database restored from another system keeps that system&#8217;s rows for these six, and the page
+cannot correct them: a system property or environment variable of the key&#8217;s name wins over the row,
+an empty one included. For <code>niord.home</code>, <code>NIORD_HOME</code> wins over the row as well, as it always has:
+a restored row of <code>niord.home</code> (in a country&#8217;s database usually <code>${NIORD_HOME}</code>, in another
+system&#8217;s perhaps that system&#8217;s folder) changes nothing on a server started with <code>NIORD_HOME</code> (or
+<code>-Dniord.home</code>), which the base chart and the local launcher always give; only a server started
+with neither takes its home from the row. The chart&#8217;s <code>app.settings</code> renders no empty value, so an empty one goes in
+<code>app.javaOpts</code>, as <code>-DvipsPath=</code>, which switches the program off. Never give a folder or
+<code>authServerUrl</code> an empty value (an empty <code>niord.home</code> stops the start, another empty folder is the
+server&#8217;s working folder); to go back to the
+default, delete the row, and the next start applies the settings file&#8217;s value, else the code&#8217;s
+default. A row changed by SQL
+is taken at the next start; any other setting changed that way is taken within half a minute once
+the row <code>settingsChangeCount</code> is raised by one (the sysadmin manual&#8217;s Settings chapter has the
+statement).</p>
 </div>
 <div class="paragraph">
-<p>Check at least the addresses (<code>baseUri</code>, <code>adminAppUrl</code>, <code>authServerUrl</code>), the mail sender
-(<code>mailSender</code>), and <code>documentationUrl</code>, which the Help links open. The language keys are in
+<p>Check at least the addresses (<code>baseUri</code>, <code>adminAppUrl</code>), the mail sender
+(<code>mailSender</code>), who mail really goes to (<code>mailValidRecipients</code>: <code>LOG</code>, the shipped value, only logs a
+mail and marks it Held in the Mail Queue, from where a sysadmin can send it again once the setting is
+open; <code>ALL</code> sends it to its recipients, and a list of addresses sends it only to those, any other
+recipient replaced by the first and the mail marked Held, so under a list most mails show as Held),
+the deployment ribbon (<code>mode</code>: anything but <code>production</code> shows a ribbon in both applications; the
+shipped settings file says <code>test</code>), and <code>documentationUrl</code>, which
+the Help links open. A copy of production&#8217;s data carries production&#8217;s values of these two, so give
+each environment its own at the server&#8217;s start (below). The language keys are in
 <a href="#a-new-language-in-a-running-deployment">A new language in a running deployment</a>.</p>
 </div>
 <div class="paragraph">
@@ -1136,30 +1251,44 @@ maintainers give.</p>
 <h2 id="the-servers-home-folder"><a class="anchor" href="#the-servers-home-folder"></a><a class="link" href="#the-servers-home-folder">The server&#8217;s home folder</a></h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>The backend keeps its files in its home folder: the repository of attachments, the batch files, the
-archives and the message index. The setting <code>niord.home</code> names it. Your country&#8217;s own defaults set
-it to <code>${NIORD_HOME}</code>, which the server reads as the folder the deployment mounts.</p>
+<p>The backend keeps a cache in its home folder: the message index, the issues' previews, the
+thumbnails, the map images and the map tiles, each made again when it is missing; and the files of
+the batch jobs. The repository&#8217;s files and the published documents are rows of the database, which
+is the one thing to back up. The setting <code>niord.home</code> names the folder. Your country&#8217;s own defaults
+set it to <code>${NIORD_HOME}</code>, which the server reads as the folder the deployment mounts; the base
+chart always sets <code>NIORD_HOME</code>.</p>
 </div>
 <div class="paragraph">
-<p>How to see it worked: Sysadmin &gt; Settings lists <code>niord.home</code> with the value <code>${NIORD_HOME}</code>. The
-backend&#8217;s start log says <code>Default setting niord.home = ${NIORD_HOME} (country)</code>. Do not change the
-value on the page. The volume itself is verified at the deploy step.</p>
+<p>A backend whose <code>niord.home</code> names no folder does not start: <code>${NIORD_HOME}</code> with no <code>NIORD_HOME</code>
+set, or an empty value. Its log says, at ERROR,
+<code>niord.home cannot be resolved: its value is "${NIORD_HOME}" (from the settings file) and no NIORD_HOME is set; set the environment variable NIORD_HOME or start with -Dniord.home=&lt;folder&gt;</code>
+(or <code>from the database&#8217;s niord.home setting</code>, the value a started database holds), and the start
+stops before anything is written under the home.</p>
 </div>
 <div class="paragraph">
-<p>The base product&#8217;s generic deployable, without a country, follows <code>NIORD_HOME</code> too (since 4.0.123):
+<p>How to see it worked: the backend&#8217;s start log says
+<code>Default setting niord.home = ${NIORD_HOME} (country)</code>, and its line <code>Publication preview root:</code>
+names a folder in the home (the default of <code>publicationPreviewRootPath</code>). <code>niord.home</code> is deployment
+configuration: Sysadmin &gt; Settings does not list it, a save of it is refused and the settings import
+skips it (step 15). The volume itself is verified at the deploy step.</p>
+</div>
+<div class="paragraph">
+<p>The base product&#8217;s generic deployable, without a country, follows <code>NIORD_HOME</code> too:
 when no <code>niord.home</code> property or variable is set, its <code>niord.home</code> takes the <code>NIORD_HOME</code> system
 property, else the environment variable, ahead of the database row; only without any of them does
-it fall back to <code>${user.home}/.niord</code>. Check the Settings page on such a deployment before anyone
-enters data.</p>
+it fall back to <code>${user.home}/.niord</code>. Check the start log&#8217;s <code>Publication preview root:</code> (by
+default a folder in the home) on such a deployment before anyone enters data.</p>
 </div>
 <div class="paragraph">
-<p><strong>The execution mode.</strong> A fresh database starts in mode <code>test</code> (since 4.0.124): both frontends then
+<p><strong>The execution mode.</strong> A fresh database starts in mode <code>test</code>: both frontends then
 show a TEST ribbon, the public site included. A production deployment adds <code>-Dmode=production</code> to
 its chart value <code>app.javaOpts</code>, which the chart passes to the backend as <code>JAVA_TOOL_OPTIONS</code>; keep
 the options the value already holds, such as <code>-XX:MaxRAMPercentage=70.0 -XX:+UseG1GC</code>, the chart&#8217;s
-default. The chart has no value of its own for the mode. The backend reads a system property or
-environment variable named like a setting ahead of the stored row, so no database edit is needed,
-and a deployment whose values forgot it shows the ribbon instead of passing as production.</p>
+default. The chart&#8217;s <code>app.settings</code> does the same without touching <code>app.javaOpts</code>:
+<code>app.settings.mode: production</code> reaches the backend as an environment variable named <code>mode</code>. The
+backend reads a system property or environment variable named like a setting ahead of the stored
+row, so no database edit is needed, and a deployment whose values forgot it shows the ribbon
+instead of passing as production.</p>
 </div>
 </div>
 </div>
@@ -1171,7 +1300,10 @@ and a deployment whose values forgot it shows the ribbon instead of passing as p
 zone are written and read in the server&#8217;s zone, so a server on a zone with summer time would shift
 them by an hour in the autumn hour that happens twice. The domains' time zones (step 2) format what
 the administration app and the backend&#8217;s documents show; the public site uses the zone its build
-names (step 2). The chart and the images set UTC; that is verified at the deploy step.</p>
+names (step 2). The image and the chart set <code>TZ=UTC</code> on the backend&#8217;s pod, outside
+<code>app.javaOpts</code>, so a value that replaces <code>app.javaOpts</code> keeps it; do not add <code>-Duser.timezone</code>
+there. At the deploy step, check it in the running pod: <code>kubectl exec &lt;pod&gt; -- printenv TZ</code> prints
+<code>UTC</code>.</p>
 </div>
 </div>
 </div>
@@ -1200,9 +1332,43 @@ a developer&#8217;s own changes only when a person says so.</p>
 release file that carries the current one and ticks its overwrite.</p>
 </li>
 <li>
-<p><strong>The message index</strong> (a known fault, not yet fixed): an index of an older format in the home folder&#8217;s
-<code>message-index</code> folder stops the start. The remedy, the installer emptying that folder before the
-first start, is not verified.</p>
+<p><strong>The message index</strong>: an index the backend cannot read in the home folder&#8217;s <code>message-index</code> folder (one of
+an older Lucene format, or a damaged one) is removed at the start, with a WARN that names the folder, and
+rebuilt from the database. After a start the backend rebuilds the Lucene index from the first message
+(<code>messageIndexDeleteOnStartup</code>, <code>true</code> by default), 5,000 messages a minute. The PostgreSQL search table
+is kept in the database and catches up from the last message it holds; it fills from the first message
+only when it is empty, as in a copy restored from the old system. Each index reads incomplete until its
+first pass after the start has caught up, and until then a free-text search answers from part of the
+messages. Each logs one INFO line when it is complete, such as
+<code>Message search index complete: Lucene, &lt;n&gt; messages indexed in this fill</code> (and the same for
+<code>PostgreSQL</code>, where <code>0 messages</code> after a restart means none was missing), and a system administrator&#8217;s
+<code>GET /rest/monitor/message-index</code> answers <code>{"lucene":true,"postgres":true,"complete":true}</code> once both
+are: a script that prepares a copy polls it until <code>complete</code> is true before it checks the searches or
+hands the copy over. The answer is that of the backend process that answers; with several backend pods,
+ask each.</p>
+</li>
+<li>
+<p><strong>The jobs that act on the copied data.</strong> From its first minute the backend publishes the messages
+the database holds as due, expires those past their end, runs the firing schedules, sends the Mail
+Queue&#8217;s pending mails and runs the mailing lists' due triggers. To start on the data without that,
+until you have checked it, add these to the chart value <code>app.javaOpts</code>, beside the options it
+holds, and take them out again for the start that puts the deployment to use:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="CodeRay highlight"><code data-lang="text">-Dniord.schedule.auto-publish-cron=- -Dniord.schedule.auto-expire-cron=-
+-Dniord.schedule.firing-exercise-cron=- -Dniord.schedule.mail-send-cron=-
+-Dniord.schedule.mailing-list-trigger-cron=-</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><code>mailValidRecipients</code> given as <code>LOG</code> at the start (step 15) keeps the mail from leaving, but the
+jobs would still change the data. With the filter at <code>LOG</code> and the mail job running, the copy&#8217;s
+due pending mails become Held, at most <code>mailMaxPerMinute</code> of them a minute, so the filter is opened
+only when no due mail is left Pending, and a sysadmin chooses which to send again (the sysadmin manual&#8217;s
+"Sending a Mail Again"); with <code>-Dniord.schedule.mail-send-cron=-</code> they stay Pending instead, and
+all go out by themselves once the job runs with the filter open. To get the choice, let the mail
+job run while the filter is <code>LOG</code>.</p>
+</div>
 </li>
 </ul>
 </div>
@@ -1214,7 +1380,7 @@ first start, is not verified.</p>
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2026-11-17 14:15:05 UTC
+Last updated 2026-11-29 05:49:51 UTC
 </div>
 </div>
 </body>

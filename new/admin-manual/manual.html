@@ -971,7 +971,9 @@ waits until the selected area has loaded. To add a root area while an area is se
 <td class="tableblock halign-left valign-top"><p class="tableblock">MRN</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Optionally, a <em>Maritime Resource Name</em>: a unique name of the form <code>urn:mrn:...</code> that identifies
   the area across systems, for example <code>urn:mrn:iho:country:dk</code>. The import uses it to find an
-  existing area (<a href="#importing-and-exporting-areas">Importing and Exporting Areas</a>).</p></td>
+  existing area (<a href="#importing-and-exporting-areas">Importing and Exporting Areas</a>). An MRN is matched without regard to case: the
+  area whose MRN is exactly the one given, and only when there is none, the area whose MRN differs
+  from it only in capital letters.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Type</p></td>
@@ -1120,7 +1122,8 @@ unsaved changes.</p>
 <li>
 <p>To move an area to another parent area, drag it by the grip at the right end of its row and drop
 it on the new parent, or on the empty space below the tree to make it a root area. Niord asks
-first (<em>Move area?</em>) and names the area and its new parent.</p>
+first (<em>Move area?</em>) and names the area and its new parent. An area cannot move under one of its
+own sub-areas: Niord then says <em>The area was not moved</em> and gives the reason.</p>
 </li>
 </ul>
 </div>
@@ -1133,8 +1136,9 @@ deleted with all its sub-areas.</p>
 </div>
 <div class="paragraph">
 <p>An area that is in use cannot be deleted: when the area, or one of its sub-areas, is given to a
-message in any status, has firing periods or is used by a domain, Niord says <em>Error deleting area</em>
-and keeps it. Make such an area inactive instead.</p>
+message in any status, has firing periods, is used by a domain or is the area of a NAVTEX
+transmitter, Niord says <em>The area was not deleted</em>, names what uses it, and keeps the area. Make
+such an area inactive instead, or take it out of use first.</p>
 </div>
 </div>
 <div class="sect2">
@@ -1161,7 +1165,8 @@ in by area. Niord does this by itself every hour, so you need it only to see a c
 <p><strong>Re-index published messages</strong> computes again where each published message of the current domain
 belongs in its area, from the message sorting of its area. Use it after you have changed the
 <em>Message sorting</em> of an area. It overwrites the order that editors have set by hand with the Sort
-Area action, in every area of the domain.</p>
+Area action, in every area of the domain. Niord asks first, because the hand-made order cannot be
+restored: <strong>Re-index</strong> goes on, <strong>No</strong> leaves the order as it is.</p>
 </li>
 <li>
 <p><strong>Generate firing area messages…</strong> is shown only in a domain that has a firing schedule; see
@@ -1234,8 +1239,9 @@ shows the answer to the upload, and a system administrator can follow the job on
 <div class="paragraph">
 <p>The file holds the root areas at its top level, and each area&#8217;s sub-areas in its <code>children</code>. The
 imported areas are merged into the tree: an area with an MRN is matched with the existing area of
-the same MRN; otherwise a sub-area is matched with the existing area under the same parent that has
-the same name in one of the languages. An area at the top level of the file without a matching MRN
+the same MRN, whatever its capital letters (an exact match first); otherwise a sub-area is matched
+with the existing area under the same parent that has the same name in one of the languages. An
+area at the top level of the file without a matching MRN
 is matched by name with any area of the tree, not only a root area, so give a root area an MRN, or
 a name no other area has. A matched area is updated, and any other area is added.</p>
 </div>
@@ -1410,15 +1416,9 @@ that is still <em>in force</em> at the cut-off, however old it is (see <a href="
 <td class="tableblock halign-left valign-top"><p class="tableblock">Administrator</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Everything in this chapter and the next: creating and changing series, one-off publications and
   categories, preparing, publishing, amending and withdrawing issues, and adding or leaving out
-  messages by hand. An administrator changes the publications of the domains he or she
-  administers; a publication of another domain can be read but not changed (see
-  <a href="#publication-domains">Domains: Owner, Citing and Moving</a>).</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><em>publication-curate</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">A separate role that allows adding and leaving out messages by hand on an open issue. Since the
-  pages for publications are in the <em>Admin</em> area, the role is only useful together with the
-  administrator role.</p></td>
+  messages by hand; no other role allows adding or leaving out messages. An administrator changes
+  the publications of the domains he or she administers; a publication of another domain can be
+  read but not changed (see <a href="#publication-domains">Domains: Owner, Citing and Moving</a>).</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Editor</p></td>
@@ -1667,13 +1667,16 @@ links has only the file and link patterns.</p>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Report parameters</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Values handed to the report, as name and value pairs (<em>add parameter</em>). Week, year and edition
-  are set from the issue and cannot be typed here. Where the report names parameters of its own,
-  they are offered to add.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Values handed to the report, as name and value pairs (<em>add parameter</em>). The values the issue
+  supplies, <code>week</code>, <code>weekTo</code>, <code>weeks</code>, <code>year</code>, <code>edition</code>, <code>yearNumber</code> and <code>weekNumber</code>, are set
+  from the issue and cannot be typed here, nor for one issue under <em>Tailor issue</em>. Where the report
+  names parameters of its own, they are offered to add.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Sort messages by, Sort direction</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">The order of the messages in the document. Set both or neither.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The order of the messages in the document: by <em>Areas</em>, <em>Publish date</em>, <em>Event dates</em>,
+  <em>Follow-up date</em> or <em>ID</em>, <em>Ascending</em> or <em>Descending</em>. <em>The domain&#8217;s sort order</em> leaves the order
+  to the publication&#8217;s domain, and to areas, ascending, when the domain sets none.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">A separate file per language</p></td>
@@ -1695,9 +1698,27 @@ links has only the file and link patterns.</p>
 <code>${week}</code>, <code>${week-2-digits}</code>, <code>${weekTo}</code>, <code>${weekTo-2-digits}</code>, <code>${year}</code>, <code>${year-2-digits}</code>,
 <code>${month}</code>, <code>${month-2-digits}</code>, <code>${day}</code>, <code>${day-2-digits}</code> and <code>${edition}</code>. They are filled in
 from the issue&#8217;s cut-off: an issue is named after the week, month and year in which its content
-period ends, read in the time zone of the series' domain. <code>${weekTo}</code> is used by an issue that
-covers more than one week, such as a double issue over a holiday ("Week 51-52"); it is empty
-otherwise. The values can be overridden for one issue (see <a href="#publication-tailor">Tailoring an Issue</a>).</p>
+period ends, read in the time zone of the series' domain. <code>${weekTo}</code> is the closing week of an
+issue that covers more than one week, such as a double issue over a holiday; for a single week
+it is left out together with the text that joins it to <code>${week}</code> (see below). A pattern writes
+the two weeks as <code>${week}+${weekTo}</code>: a double issue then reads "Week 51+52", and an issue of
+three weeks or more reads as a range, "Week 36-38" (the <code>+</code> between the two tokens prints as a
+hyphen). A single week under such a pattern leaves <code>${weekTo}</code> out together with the
+text between it and <code>${week}</code>: "Week ${week}+${weekTo}" names it "Week 36", and "Week ${week} and
+${weekTo}" does too, in the name, the file name and the reference format alike. A bracket around
+the closing week goes with it ("Week ${week} (${weekTo})" is "Week 36"), and a <code>${weekTo}</code> with
+no <code>${week}</code> beside it prints the single week ("Week ${weekTo}" is "Week 36"). So a pattern that
+writes both weeks serves a series whose issues are double only now and then. A published issue
+keeps the name and file name it was given; an open issue that follows the series gets the new
+name when its numbers are next worked out.</p>
+</div>
+<div class="paragraph">
+<p>The weekly reports print the weeks in their heading as the series' name pattern writes them when
+the document is generated: under <code>${week}+${weekTo}</code> a double issue is headed "Week 51+52" and a
+single week "Week 36"; under a pattern that writes the first week alone, as the series carried
+over from the previous system do, a double issue is headed by its first week. A name typed for one
+issue does not change the heading; a week written under <em>Numbering</em> does, and is printed as
+written. The values can be overridden for one issue (see <a href="#publication-tailor">Tailoring an Issue</a>).</p>
 </div>
 </div>
 <div class="sect3">
@@ -1820,7 +1841,11 @@ then tick or pick its values. Every criterion must match: they are combined with
 criterion with the temporary and preliminary notices select the temporary and preliminary notices
 of that message series. Within one criterion, any of the ticked values matches. Each kind of criterion can be used once, a series can
 hold at most eight criteria, and every series needs at least one message series or domain, so that
-it does not reach every message in the installation. Remove a criterion with its bin.</p>
+it does not reach every message in the installation. Remove a criterion with its bin.
+An <em>Area</em> or <em>Category</em> criterion holds the MRN of each area or category, and that MRN is matched
+without regard to case: one given in other capital letters in an imported file selects the same
+messages, and so does a series whose area or category later has its MRN re-typed in other
+capital letters.</p>
 </div>
 <div class="paragraph">
 <p><em>What this would select</em> tries the criteria on the messages as you change them and shows how many
@@ -2072,8 +2097,10 @@ suggest.</p>
 </li>
 <li>
 <p><em>Numbering</em>: the <em>Week</em>, <em>Year</em> and <em>Edition</em> printed on the issue. They are worked out from the
-cut-off, but are free text: write "51 &amp; 52" for a double issue, and the name, the file name and
-the report&#8217;s heading follow.</p>
+cut-off, but are free text. Under a name pattern that writes the first week alone (<code>${week}</code>),
+write "51 &amp; 52" for a double issue, and the name, the file name and the report&#8217;s heading follow.
+A pattern that also writes <code>${weekTo}</code> adds its own closing week after what you write
+("Week 51 &amp; 52+52"), so leave the week as it is worked out there.</p>
 </li>
 <li>
 <p><em>Report</em> and <em>Report parameters</em>: another report, or other parameter values, for this issue only.</p>
@@ -2307,7 +2334,9 @@ editor marks the issue <em>Missed by a released issue</em>.</p>
 <p><strong>Amend</strong> runs the selection again against the same cut-off and replaces the document where it
 stands, with the same links, the same public period and the same cut-off. Use it when something
 has to be corrected: messages cancelled, retyped or corrected since, or a change to the series'
-criteria or report. Amending asks for a reason; the replaced document is archived and can still
+criteria or report. The messages are put in order again by the series' sort as it stands now,
+so a change to the sort since the release shows in the amended document. Amending asks for a
+reason; the replaced document is archived and can still
 be opened from the issue&#8217;s history (<em>Replaced document</em>). An issue carried over from the
 previous system cannot be amended: its messages and document are a historical record.</p>
 <div class="imageblock">
@@ -2536,9 +2565,10 @@ shows the messages it holds on the public site&#8217;s message pages:</p>
 </div>
 </div>
 <div class="paragraph">
-<p>The page lists only the issue&#8217;s messages, under their areas, and does not name the issue. While
-you browse an issue, the bar above the messages offers <em>Print</em> and the areas its messages are in,
-but not the other filters of the message pages.</p>
+<p>The page lists only the issue&#8217;s messages, under their areas. The bar above the messages names the
+issue, with <em>Download</em> for its document and a close button (X) that goes back to the current list
+of messages, and offers <em>Print</em> and the areas the issue&#8217;s messages are in, but not the other filters
+of the message pages. <em>Details</em>, <em>List</em> and <em>Map</em> in the menu keep the issue while you browse it.</p>
 </div>
 <div class="paragraph">
 <p>In the administration application, editors see which issues a message is in, and cite published
@@ -2997,7 +3027,7 @@ in a drawer, <em>Add User</em> or <em>Edit User</em>, on its <strong>User detail
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Preferred Language</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">The language of the mails the user receives from Niord&#8217;s mailing lists. Which mail a user with no
-  preferred language receives, and when a user receives none, is described under <em>Mail Subject</em> in
+  preferred language, or with one a trigger lacks, receives is described under <em>Mail Subject</em> in
   <a href="#mailing-list-triggers">Mailing List Triggers</a>.</p></td>
 </tr>
 <tr>
@@ -3171,10 +3201,8 @@ contact receives a list.</p>
 <div class="sect3">
 <h4 id="deleting-a-contact"><a class="anchor" href="#deleting-a-contact"></a><a class="link" href="#deleting-a-contact">9.2.3. Deleting a Contact</a></h4>
 <div class="paragraph">
-<p>A contact that is a recipient of a mailing list cannot be deleted: Niord says <em>Contact operation
-failed</em> and keeps it. First take the contact off every list on its <strong>Mailing lists</strong> tab
-(<a href="#managing-contact-mailing-lists">Managing Contact Mailing Lists</a>). Then click the bin, <strong>Delete contact</strong>, on the contact&#8217;s row,
-and confirm with <em>Delete contact?</em>.</p>
+<p>Click the bin, <strong>Delete contact</strong>, on the contact&#8217;s row, and confirm with <em>Delete contact?</em>. A
+contact that is a recipient of mailing lists is taken off them with it.</p>
 </div>
 </div>
 </div>
@@ -3375,12 +3403,13 @@ list.</p>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Mail Subject</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">The subject of the mails, in each language, each with a tick box before it. A mail is made for
+<td class="tableblock halign-left valign-top"><p class="tableblock">The subject of the mails, in each language, each with a tick box and the language&#8217;s flag and
+  name before it. A mail is made for
   each language whose box is ticked. With one language ticked, every recipient receives that one.
-  With two or more, each recipient receives the one in the recipient&#8217;s preferred language, and a
-  recipient whose preferred language is not ticked receives none. A recipient without a preferred
-  language receives English when English is ticked (in a deployment without English, its default
-  language when that is ticked), and otherwise the first ticked language.
+  With two or more, each recipient receives the one in the recipient&#8217;s preferred language. A
+  recipient without a preferred language, or whose preferred language is not ticked, receives
+  English when English is ticked (in a deployment without English, its default language when that
+  is ticked), and otherwise the first ticked language.
   Unticking a language clears its subject.
   The subject can hold <em>tokens</em> that are replaced in each mail: <code>${date-short}</code> and <code>${date-long}</code>
   (today&#8217;s date), and for a status change trigger, which mails about one message, the message&#8217;s
@@ -3584,7 +3613,7 @@ example <code>[ "PUBLISHED" ]</code>) and its filter in <code>messageFilter</cod
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2026-11-17 13:36:14 UTC
+Last updated 2026-12-01 09:28:20 UTC
 </div>
 </div>
 <script type="text/x-mathjax-config">

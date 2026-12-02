@@ -879,8 +879,8 @@ uses templates, <em>Select NW template…</em> (or <em>NM</em>). Below the cards
 the start screen, or <em>Run template…</em> in the <em>Categories</em> field of an open message, opens the page
 <em>Execute templates</em>. There you pick templates in a <em>Select templates</em> panel, which shows an example
 when you point at a template, fill in the <em>Base fields</em> and the <em>Template parameters</em>, and watch a
-preview of the result as you type. <em>Execute</em> replaces the whole message and opens it, unsaved, for
-editing. See
+preview of the result as you type. <em>Execute</em> lets the templates fill in their fields again, keeps
+the rest of the message as it was on the page, and opens it, unsaved, for editing. See
 <a href="../editor-manual/manual.html#message-template-execution">Message Template Execution</a> in the
 editor manual.</p>
 </div>
@@ -1152,7 +1152,8 @@ tree. <em>Re-index published messages</em> recomputes the order of every publish
 domain within its area. It overwrites any order editors have set by hand, in every area: a message in an
 area that sorts its messages by position is placed by its position, and every other message,
 including one that has no position, is reset to the same neutral value, so the order among those
-messages is lost. See <a href="../admin-manual/manual.html#areas">Areas</a> in the administrator manual.</p>
+messages is lost; Niord asks first. See <a href="../admin-manual/manual.html#areas">Areas</a> in the
+administrator manual.</p>
 </div>
 </div>
 <div class="sect3">
@@ -1290,10 +1291,8 @@ and every change is kept in its history.</p>
 <h4 id="administrators-publications-curation"><a class="anchor" href="#administrators-publications-curation"></a><a class="link" href="#administrators-publications-curation">4.5.4. Adding or leaving out a message by hand</a></h4>
 <div class="paragraph">
 <p>On an open issue, a message can be added by hand or left out of the issue, always with a reason
-that is kept in the history. An administrator may do this from the issue&#8217;s page in the <em>Admin</em>
-area. The server also accepts a separate role for it, <em>publication-curate</em>, but because the pages
-for publications are in the <em>Admin</em> area, that role on its own gives no page to work from; see
-<a href="#sysadmin-roles">A new role for publications</a>.</p>
+that is kept in the history. An administrator of the domain that owns the publication does this
+from the issue&#8217;s page in the <em>Admin</em> area; there is no separate role for it.</p>
 </div>
 </div>
 <div class="sect3">
@@ -1502,11 +1501,21 @@ fails, the deployment is set up again on an empty database.</p>
 <div class="paragraph">
 <p>The <em>Settings</em> page lists only the settings that Niord&#8217;s code declares as editable; values the
 system keeps for itself, such as the time the areas were last changed, are not listed. A setting row left over from
-an older version, which no code reads, stays in the database but is neither listed nor exported. A
+an older version, which no code reads, stays in the database but is neither listed nor exported. The
+settings that name the server&#8217;s home folder and its other folders, its thumbnail program and Keycloak&#8217;s address are set by the
+deployment and are not listed either. A saved setting takes effect at once, without a restart. A
 few settings worth knowing: <code>documentationUrl</code> decides where every <em>Help</em> link goes,
 <code>adminIntegrationPageEnabled</code> shows the <em>Niord Integration</em> page, and <code>mailValidRecipients</code> decides
-whether mails are really sent. See <a href="../sysadmin-manual/manual.html#settings">Settings</a> in the
-system administrator manual.</p>
+whether mails are really sent, for every mail when it is sent. See
+<a href="../sysadmin-manual/manual.html#settings">Settings</a> in the system administrator manual.</p>
+</div>
+<div class="paragraph">
+<p>A mail that <code>mailValidRecipients</code> kept from its recipients now reads <em>Held</em> in the <em>Mail Queue</em>,
+not <em>Sent</em>: every mail while the setting is <code>LOG</code>, and, while it is a list of addresses, a mail with
+a recipient who is not on the list, although a copy went to the list&#8217;s first address. A system
+administrator can send a held, sent or failed mail again, one at a time or every mail of a
+search. See <a href="../sysadmin-manual/manual.html#send-again">Sending a Mail Again</a> in the system
+administrator manual.</p>
 </div>
 </div>
 <div class="sect3">
@@ -1557,21 +1566,6 @@ Editors maintain the schedule itself from the <em>Schedule</em> item in the main
 messages are generated from the <em>Areas</em> page. See
 <a href="../sysadmin-manual/manual.html#firing-schedules">Firing Schedules</a> in the system administrator
 manual.</p>
-</div>
-</div>
-<div class="sect3">
-<h4 id="sysadmin-roles"><a class="anchor" href="#sysadmin-roles"></a><a class="link" href="#sysadmin-roles">5.4.7. A new role for publications</a></h4>
-<div class="paragraph">
-<p>Besides <em>user</em>, <em>editor</em>, <em>admin</em> and <em>sysadmin</em>, the server knows a new client role,
-<em>publication-curate</em>, which allows a user to add a message to a publication issue by hand or leave
-one out. An administrator may do the same without it. Two things limit the role for now. Niord
-does not create it: when Niord creates a domain&#8217;s client in the sign-in service, together with
-the domain or with <em>Create in Keycloak</em> on the <em>Domains</em> page, the client gets only <em>user</em>, <em>editor</em>, <em>admin</em> and <em>sysadmin</em>, so the
-role exists only where the realm&#8217;s set-up file has it or a system administrator has added it to the
-client by hand. And the pages for publications are in the <em>Admin</em> area, which needs the <em>admin</em> or
-<em>sysadmin</em> role, so a user who holds only <em>publication-curate</em> has no page to work from. A role
-counts only when it is held as a client role for the domain; a realm role with the same name gives
-nothing.</p>
 </div>
 </div>
 </div>
@@ -1737,7 +1731,7 @@ and the panel of messages without a position can be made smaller so that it leav
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2026-11-17 13:36:14 UTC
+Last updated 2026-12-01 09:28:20 UTC
 </div>
 </div>
 </body>

@@ -820,13 +820,16 @@ only while you browse a publication (see <a href="#browse-publication">Browsing 
 <div class="sect3">
 <h4 id="active-now"><a class="anchor" href="#active-now"></a><a class="link" href="#active-now">2.1.1. Show Active Now, and the dates of a message</a></h4>
 <div class="paragraph">
-<p><em>Show Active Now</em> is there to keep only the messages that are in force at this moment. In this
-version of the site, pressing the button does not change the list: with it pressed or not, you see
-every published message of the kinds you chose. The site does not remember the button either: it is
-always off when the site opens.</p>
+<p><em>Show Active Now</em> keeps only the messages that are in force at this moment: the ones whose dates of
+the event include the present moment. A message that gives no such dates is kept, so that no
+message is hidden because its dates cannot be judged. Press the button again to see every published
+message of the kinds you chose. The site does not remember the button: it is always off when the
+site opens. While you browse a publication the button is not there (see <a href="#browse-publication">Browsing a publication</a>),
+and <em>Print</em> prints the whole list whether it is pressed or not (see <a href="#printing">Printing</a>).</p>
 </div>
 <div class="paragraph">
-<p>So read the dates in the message itself to know when it applies:</p>
+<p>The button judges by the dates the authority gave the event, so read the dates in the message
+itself to know when it applies:</p>
 </div>
 <div class="ulist">
 <ul>
@@ -1048,7 +1051,8 @@ browser, where you can print it or save it.</p>
 <p><em>Print</em> in the filter bar makes a document of the list you are looking at: the kinds of message
 you chose, and the areas you chose when the filter bar has area buttons. While you browse a
 publication, it prints that publication&#8217;s messages. <em>Show Active Now</em> makes no difference to it.
-The button is greyed out while the list is loading, and when the list is empty.</p>
+The button is greyed out while the list is loading, and when there are no messages of the
+kinds and areas you chose.</p>
 </li>
 <li>
 <p>The printer button at the bottom of a message&#8217;s window makes a document of that one message.</p>
@@ -1067,8 +1071,13 @@ made.</p>
 </div>
 <div class="paragraph">
 <p>The server makes only a few documents at a time for the public. When many readers print at the
-same moment, the new tab may show an error instead of the document: close it and try again a
-little later.</p>
+same moment, the new tab says instead: <em>Documents are being prepared for other readers just now.
+Please try again in a moment.</em> Click <em>Print</em> on that page a little later, and the document is asked
+for again.</p>
+</div>
+<div class="paragraph">
+<p>When the document cannot be made at all, for example because the message is no longer published,
+the new tab says <em>Failed to load document</em>. <em>Print</em> on that page asks for it again.</p>
 </div>
 </div>
 <div class="sect2">
@@ -1090,7 +1099,9 @@ messages</em>. That does not mean that there are no messages: reload the page, o
 <div class="paragraph">
 <p><em>Map</em> in the menu bar shows the messages on a map: the same messages as the <em>Details</em> and <em>List</em>
 views, the ones you chose in the filter bar. When it opens, the map is placed so that every message
-on it is in view.</p>
+on it is in view. One kind is left off the map: a cancelled message of a publication you browse
+(see <a href="#browse-publication">Browsing a publication</a>) is listed in <em>Details</em> and <em>List</em> with its <em>Cancelled</em> mark, but not
+drawn, so that it is not read as a message in force. An expired one is drawn.</p>
 </div>
 <div class="paragraph">
 <p>The pictures in this chapter show the map with only <em>Navigational Warnings</em> switched on in the
@@ -1189,7 +1200,8 @@ the number of the others, for example <em>and 9 more messages</em>.</p>
 <div class="paragraph">
 <p>Click a symbol, or inside an area, to open the message in its window (see <a href="#message-window">The message window</a>). Where
 several messages lie at the same place, the click opens the first one the box names; the arrow
-buttons of the window then step through the messages of the map in the order of the list.</p>
+buttons of the window then step through the messages of the list, in its order, a cancelled one
+included.</p>
 </div>
 </div>
 <div class="sect2">
@@ -1325,6 +1337,14 @@ published in it.</p>
 <div class="ulist">
 <ul>
 <li>
+<p>It names the publication by its title, with a book in front of it. <em>Download</em> beside the title
+opens the publication&#8217;s document in a new tab, as it does on the <em>Downloads</em> page.</p>
+</li>
+<li>
+<p>The close button (X) after them leaves the publication: the same view shows the site&#8217;s current
+messages again.</p>
+</li>
+<li>
 <p>The buttons <em>Navigational Warnings</em>, <em>Notices to Mariners</em> and <em>Show Active Now</em> are not there: the
 list is the publication&#8217;s, whatever you had chosen before.</p>
 </li>
@@ -1340,12 +1360,13 @@ messages; click more areas to add them, and click an area again to leave it out.
 <div class="paragraph">
 <p>A publication may hold messages that have since been cancelled or have run out. A cancelled message
 is marked <em>Cancelled</em> beside its number, and one that has run out <em>Expired</em>, except a permanent
-notice, which has no mark (see <a href="#reading-a-message">Reading a message</a>).</p>
+notice, which has no mark (see <a href="#reading-a-message">Reading a message</a>). The map does not draw a cancelled message,
+so it is listed in <em>Details</em> and <em>List</em> only; an expired one is drawn (see <a href="#map-view">The Map view</a>).</p>
 </div>
 <div class="paragraph">
-<p>Nothing on the page names the publication you are browsing, so keep track of which one you opened.
-The <em>List</em> and <em>Map</em> buttons of the menu bar, and <em>Details</em> as well, take you back to the site&#8217;s
-current messages; to see the publication again, click <em>Browse</em> on the <em>Downloads</em> page once more.</p>
+<p><em>Details</em>, <em>List</em> and <em>Map</em> in the menu bar keep the publication, so you can see its messages in
+each of the three views. <em>Downloads</em> leaves it; to see the publication again, click <em>Browse</em> there
+once more.</p>
 </div>
 <div style="page-break-after: always;"></div>
 </div>
@@ -1403,11 +1424,11 @@ the window to read the whole message; the buttons are at the bottom.</p>
 <div class="sect2">
 <h3 id="phone-map"><a class="anchor" href="#phone-map"></a><a class="link" href="#phone-map">5.3. The map</a></h3>
 <div class="paragraph">
-<p>On a phone the panel <em>Additional Messages</em> lies across the top of the map. Click <em>Minimize</em> to fold
-it up to its title, which leaves the map free; <em>Maximize</em> opens it again. Move the map with one
-finger and zoom with two. Even folded up, the panel lies over the map&#8217;s <em>+</em> button, so zoom with
-your fingers. The picture shows navigational warnings only, each with a position, so the panel is
-not there.</p>
+<p>On a phone the panel <em>Additional Messages</em> lies along the top of the map, beside the zoom buttons
+<em>+</em> and <em>−</em>, which stay free, and it leaves the credits at the bottom of the map showing. Click
+<em>Minimize</em> to fold it up to its title; <em>Maximize</em> opens it again. Move the map with one finger and
+zoom with two, or with the zoom buttons. The picture shows navigational warnings only, each with a
+position, so the panel is not there.</p>
 </div>
 <div class="imageblock">
 <div class="content">
@@ -1467,7 +1488,7 @@ normally in the site&#8217;s own language, so name the language you want.</p>
 <dt class="hdlist1"><code>area</code></dt>
 <dd>
 <p>The sea area whose messages the teaser shows, by the area&#8217;s id in Niord or by its MRN, a name of the
-form <code>urn:mrn:...</code>. Ask the authority that runs the site which areas it has. Without it, the teaser
+form <code>urn:mrn:...</code>, which is matched without regard to case. Ask the authority that runs the site which areas it has. Without it, the teaser
 shows the messages of the first area the site has, or every message when the site has no areas of
 its own.</p>
 </dd>
@@ -1490,7 +1511,7 @@ page stays empty, ask the authority to allow your site.</p>
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2026-11-17 13:36:14 UTC
+Last updated 2026-12-01 09:28:20 UTC
 </div>
 </div>
 </body>

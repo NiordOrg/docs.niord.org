@@ -536,20 +536,21 @@ table.CodeRay td.code{padding:0 0 0 .75em}
 <ul class="sectlevel2">
 <li><a href="#niord-systems">2.1. Niord Systems</a></li>
 <li><a href="#using-the-api">2.2. Using the API</a></li>
-<li><a href="#endpoints">2.3. Endpoints</a>
+<li><a href="#openapi">2.3. OpenAPI document and Swagger UI</a></li>
+<li><a href="#endpoints">2.4. Endpoints</a>
 <ul class="sectlevel3">
-<li><a href="#common-parameters">2.3.1. Common parameters</a></li>
-<li><a href="#messages">2.3.2. /rest/public/v1/messages</a></li>
-<li><a href="#message">2.3.3. /rest/public/v1/message/{messageId}</a></li>
-<li><a href="#publications">2.3.4. /rest/public/v1/publications</a></li>
-<li><a href="#publication">2.3.5. /rest/public/v1/publication/{publicationId}</a></li>
-<li><a href="#area">2.3.6. /rest/public/v1/area/{areaId}</a></li>
-<li><a href="#sub-areas">2.3.7. /rest/public/v1/area/{areaId}/sub-areas</a></li>
-<li><a href="#xsd">2.3.8. /rest/public/v1/xsd/{schemaFile}</a></li>
+<li><a href="#common-parameters">2.4.1. Common parameters</a></li>
+<li><a href="#messages">2.4.2. /rest/public/v1/messages</a></li>
+<li><a href="#message">2.4.3. /rest/public/v1/message/{messageId}</a></li>
+<li><a href="#publications">2.4.4. /rest/public/v1/publications</a></li>
+<li><a href="#publication">2.4.5. /rest/public/v1/publication/{publicationId}</a></li>
+<li><a href="#area">2.4.6. /rest/public/v1/area/{areaId}</a></li>
+<li><a href="#sub-areas">2.4.7. /rest/public/v1/area/{areaId}/sub-areas</a></li>
+<li><a href="#xsd">2.4.8. /rest/public/v1/xsd/{schemaFile}</a></li>
 </ul>
 </li>
-<li><a href="#errors">2.4. Error answers</a></li>
-<li><a href="#examples">2.5. Examples</a></li>
+<li><a href="#errors">2.5. Error answers</a></li>
+<li><a href="#examples">2.6. Examples</a></li>
 </ul>
 </li>
 <li><a href="#other-public-outputs">3. Other Public Outputs</a>
@@ -676,16 +677,92 @@ from its own server, as the public site does.</p>
 <code>mainType=NW&amp;mainType=NM</code>.</p>
 </li>
 <li>
-<p>There is no interactive API page (such as Swagger UI) on the systems. This document, the
-<a href="../model/model.html">message model</a> and the <a href="#xsd">XML Schema</a> are the reference.</p>
+<p>Every system serves a machine-readable description of the API, an OpenAPI document, and an
+interactive page that shows it (Swagger UI): see <a href="#openapi">OpenAPI document and Swagger UI</a>.
+This document, the <a href="../model/model.html">message model</a> and the <a href="#xsd">XML Schema</a> remain
+the full description.</p>
 </li>
 </ul>
 </div>
 </div>
 <div class="sect2">
-<h3 id="endpoints"><a class="anchor" href="#endpoints"></a><a class="link" href="#endpoints">2.3. Endpoints</a></h3>
+<h3 id="openapi"><a class="anchor" href="#openapi"></a><a class="link" href="#openapi">2.3. OpenAPI document and Swagger UI</a></h3>
 <div class="paragraph">
-<p>The API has seven endpoints:</p>
+<p>Every system describes its API in an <a href="https://spec.openapis.org/oas/v3.0.3" target="_blank" rel="noopener">OpenAPI</a> document
+(version 3.0.3, JSON), and has a page that shows the document and can try out each endpoint:</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 40%;">
+<col style="width: 60%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Address</th>
+<th class="tableblock halign-left valign-top">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">/rest/public/v1/openapi.json</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The OpenAPI document: the seven endpoints with their parameters and answers, and the model of
+the messages, publications and areas they return. A client, or the code of one, can be generated
+from it.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">/rest/public/v1/swagger-ui</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The Swagger UI page, which shows the document in a browser. Its <em>Try it out</em> button sends a
+request to the system the page was opened on and shows the answer.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>Both are below <code>/rest/public/v1</code>, so like the API they can be reached on a system and on its
+public site. On the staging system the document is at
+<a href="https://niord.staging.brs2.dk/rest/public/v1/openapi.json" target="_blank" rel="noopener">niord.staging.brs2.dk/rest/public/v1/openapi.json</a>
+and the page at
+<a href="https://niord.staging.brs2.dk/rest/public/v1/swagger-ui" target="_blank" rel="noopener">niord.staging.brs2.dk/rest/public/v1/swagger-ui</a>.
+They need no login, and the document is the same on every system that runs the same version of
+Niord: it describes the API, not the data of a system. The address of the page has no <code>/</code> at the
+end.</p>
+</div>
+<div class="paragraph">
+<p>A system has the document and the page from the version of Niord that introduced them. A system
+that still runs the earlier Niord has neither at these addresses; its own description is at the
+addresses named at the end of this section.</p>
+</div>
+<div class="paragraph">
+<p>Two things to know when a client is generated from the document:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>The document describes every date as a text (a <code>date-time</code> string), which is what the API
+sends when a request says <code>dateFormat=ISO_8601</code>. By default the API sends dates as numbers (see
+the <a href="#common-parameters"><code>dateFormat</code> parameter</a>), which most generated clients cannot read as
+dates. A generated client should therefore send <code>dateFormat=ISO_8601</code> with every request that
+takes the parameter.</p>
+</li>
+<li>
+<p>The document names no host: its server address is the path <code>/rest/public/v1</code>, and the paths
+of the endpoints are written below it (<code>/messages</code>, not <code>/rest/public/v1/messages</code>). The base
+URL a generated client is given is therefore the address of the system it is to call, from the
+table of <a href="#niord-systems">systems</a>, followed by <code>/rest/public/v1</code>: for example
+<code>https://niord.staging.brs2.dk/rest/public/v1</code>.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>The earlier Niord had its API description at <code>/swagger</code> and its Swagger UI page at
+<code>/swagger/swagger-ui.html</code>. On a system that has the document and the page above (not on its
+public site), those two addresses redirect to them.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="endpoints"><a class="anchor" href="#endpoints"></a><a class="link" href="#endpoints">2.4. Endpoints</a></h3>
+<div class="paragraph">
+<p>The API has seven endpoints. (The two addresses that describe the API itself are under
+<a href="#openapi">OpenAPI document and Swagger UI</a>.)</p>
 </div>
 <table class="tableblock frame-all grid-all stretch">
 <colgroup>
@@ -720,7 +797,7 @@ from its own server, as the public site does.</p>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#area">/rest/public/v1/area/{areaId}</a></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Returns one area by its id or its MRN (Maritime Resource Name, a globally unique name such as
 <code>urn:mrn:iho:country:dk</code>; see <a href="../model/model.html#area">Area</a> in the message model), with its
-parent areas.</p></td>
+parent areas. The MRN is matched without regard to case.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#sub-areas">/rest/public/v1/area/{areaId}/sub-areas</a></p></td>
@@ -733,7 +810,7 @@ parent areas.</p></td>
 </tbody>
 </table>
 <div class="sect3">
-<h4 id="common-parameters"><a class="anchor" href="#common-parameters"></a><a class="link" href="#common-parameters">2.3.1. Common parameters</a></h4>
+<h4 id="common-parameters"><a class="anchor" href="#common-parameters"></a><a class="link" href="#common-parameters">2.4.1. Common parameters</a></h4>
 <div class="paragraph">
 <p>Most endpoints take some of the following parameters. Each endpoint&#8217;s table says which.</p>
 </div>
@@ -781,13 +858,14 @@ For a publication, this covers the <code>link</code> of each description that is
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>UNIX_EPOCH</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">How dates are written: <code>UNIX_EPOCH</code>, a number of milliseconds since 1 January 1970 UTC, or
 <code>ISO_8601</code>, a text such as <code>"2026-08-18T08:13:26.000+00:00"</code>.<br>
-The ISO form is there for clients generated from a schema, which often cannot read the numbers.</p></td>
+The ISO form is there for clients generated from a schema, which often cannot read the numbers:
+a client generated from the <a href="#openapi">OpenAPI document</a> should send <code>dateFormat=ISO_8601</code>.</p></td>
 </tr>
 </tbody>
 </table>
 </div>
 <div class="sect3">
-<h4 id="messages"><a class="anchor" href="#messages"></a><a class="link" href="#messages">2.3.2. /rest/public/v1/messages</a></h4>
+<h4 id="messages"><a class="anchor" href="#messages"></a><a class="link" href="#messages">2.4.2. /rest/public/v1/messages</a></h4>
 <div class="paragraph">
 <p>Searches the messages. Without any parameter, it returns the messages in force now (status
 <code>PUBLISHED</code>) in the domains the system publishes by default. A <em>domain</em> is the producing system&#8217;s
@@ -851,7 +929,8 @@ be fetched here, so a citation of it keeps working. Any other id is refused (see
 <td class="tableblock halign-left valign-top"><p class="tableblock">String, repeatable</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>urn:mrn:iho:country:dk</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Only messages in these areas or their sub-areas. An area is named by its id (a number) or its
-MRN, as for <a href="#area">/area/{areaId}</a>. An area that does not exist matches no message.<br>
+MRN, as for <a href="#area">/area/{areaId}</a>; the MRN is matched without regard to case. An area that does
+not exist matches no message.<br>
 When every domain searched, those named or else those the system publishes by default, is itself
 limited to areas (see <code>domain</code>), the areas of the domains are added to the ones named here, and a
 message in any of them is returned. <code>areaId</code> then widens the answer rather than narrowing it.</p></td>
@@ -889,6 +968,10 @@ concern the area. A text that is not valid WKT is ignored.</p></td>
 <p>The messages come in the order the first domain named keeps its messages in, which is usually the
 order of the area tree. The search lists only messages written by an editor; a message the system
 made by itself is left out.</p>
+</div>
+<div class="paragraph">
+<p>The search takes no free text and does not use the server&#8217;s text index, so its answer is complete
+in the minutes after a restart of the server too, when that index is being built again.</p>
 </div>
 <div class="paragraph">
 <p>The answer is a list of messages, each one as described in the
@@ -983,7 +1066,7 @@ source replaced by invented ones:</p>
 </div>
 </div>
 <div class="sect3">
-<h4 id="message"><a class="anchor" href="#message"></a><a class="link" href="#message">2.3.3. /rest/public/v1/message/{messageId}</a></h4>
+<h4 id="message"><a class="anchor" href="#message"></a><a class="link" href="#message">2.4.3. /rest/public/v1/message/{messageId}</a></h4>
 <div class="paragraph">
 <p>Returns one message that is public, that is, published, expired or cancelled.</p>
 </div>
@@ -1040,7 +1123,7 @@ public message has the id, the answer is <code>404</code> with the text <code>No
 </div>
 </div>
 <div class="sect3">
-<h4 id="publications"><a class="anchor" href="#publications"></a><a class="link" href="#publications">2.3.4. /rest/public/v1/publications</a></h4>
+<h4 id="publications"><a class="anchor" href="#publications"></a><a class="link" href="#publications">2.4.4. /rest/public/v1/publications</a></h4>
 <div class="paragraph">
 <p>Lists the publications in the categories the system makes public: published issues of publication
 series, such as the weekly Notices to Mariners, and the other publications in use.
@@ -1137,7 +1220,7 @@ example, taken from a test system and shortened to one publication:</p>
 </div>
 </div>
 <div class="sect3">
-<h4 id="publication"><a class="anchor" href="#publication"></a><a class="link" href="#publication">2.3.5. /rest/public/v1/publication/{publicationId}</a></h4>
+<h4 id="publication"><a class="anchor" href="#publication"></a><a class="link" href="#publication">2.4.5. /rest/public/v1/publication/{publicationId}</a></h4>
 <div class="paragraph">
 <p>Returns one public publication: a published issue of a publication series, or another publication
 in use, in a category the system makes public.</p>
@@ -1192,7 +1275,7 @@ a publication that is not public, so it reveals nothing about publications that 
 </div>
 </div>
 <div class="sect3">
-<h4 id="area"><a class="anchor" href="#area"></a><a class="link" href="#area">2.3.6. /rest/public/v1/area/{areaId}</a></h4>
+<h4 id="area"><a class="anchor" href="#area"></a><a class="link" href="#area">2.4.6. /rest/public/v1/area/{areaId}</a></h4>
 <div class="paragraph">
 <p>Returns one area with its parent areas, up to the top of the area tree.</p>
 </div>
@@ -1216,7 +1299,7 @@ a publication that is not public, so it reveals nothing about publications that 
 <td class="tableblock halign-left valign-top"><p class="tableblock">areaId</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">String, in the path</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>urn:mrn:iho:country:dk</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">The id of the area (a number) or its MRN.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The id of the area (a number) or its MRN, matched without regard to case.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">lang</p></td>
@@ -1244,7 +1327,7 @@ test system:</p>
 </div>
 </div>
 <div class="sect3">
-<h4 id="sub-areas"><a class="anchor" href="#sub-areas"></a><a class="link" href="#sub-areas">2.3.7. /rest/public/v1/area/{areaId}/sub-areas</a></h4>
+<h4 id="sub-areas"><a class="anchor" href="#sub-areas"></a><a class="link" href="#sub-areas">2.4.7. /rest/public/v1/area/{areaId}/sub-areas</a></h4>
 <div class="paragraph">
 <p>Lists the areas directly below an area, in the order of the area tree. Only areas in use
 (<code>"active": true</code>) are listed, and the areas are given without their parents.</p>
@@ -1269,7 +1352,7 @@ test system:</p>
 <td class="tableblock halign-left valign-top"><p class="tableblock">areaId</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">String, in the path</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>urn:mrn:iho:country:dk</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">The id of the area (a number) or its MRN.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The id of the area (a number) or its MRN, matched without regard to case.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">lang</p></td>
@@ -1299,7 +1382,7 @@ example from a test system, shortened to three areas:</p>
 </div>
 </div>
 <div class="sect3">
-<h4 id="xsd"><a class="anchor" href="#xsd"></a><a class="link" href="#xsd">2.3.8. /rest/public/v1/xsd/{schemaFile}</a></h4>
+<h4 id="xsd"><a class="anchor" href="#xsd"></a><a class="link" href="#xsd">2.4.8. /rest/public/v1/xsd/{schemaFile}</a></h4>
 <div class="paragraph">
 <p>Returns the XML Schema (XSD) of the message model, made from the same classes as the JSON
 answers. It describes the structure of a message and the classes it holds, including the GeoJSON
@@ -1337,7 +1420,7 @@ numbers that coordinates are made of.</p></td>
 </div>
 </div>
 <div class="sect2">
-<h3 id="errors"><a class="anchor" href="#errors"></a><a class="link" href="#errors">2.4. Error answers</a></h3>
+<h3 id="errors"><a class="anchor" href="#errors"></a><a class="link" href="#errors">2.5. Error answers</a></h3>
 <div class="paragraph">
 <p>The API answers an error with one of the following.</p>
 </div>
@@ -1387,7 +1470,7 @@ before it reads the body as JSON.</p></td>
 </table>
 </div>
 <div class="sect2">
-<h3 id="examples"><a class="anchor" href="#examples"></a><a class="link" href="#examples">2.5. Examples</a></h3>
+<h3 id="examples"><a class="anchor" href="#examples"></a><a class="link" href="#examples">2.6. Examples</a></h3>
 <div class="paragraph">
 <p>Each Niord system chooses its own ids for domains, message series and areas. The ids in the
 parameter tables above are those of the sample data the base product comes with. It has five
@@ -1534,11 +1617,21 @@ show.</p></td>
 </div>
 <div class="paragraph">
 <p>Making a PDF takes time, so a system makes only a few at once for callers without a login. When
-it is busy, it answers <code>503</code> at once, and the client should try again shortly.</p>
+it is busy, it answers <code>503</code> at once, with the header <code>Retry-After: 10</code>, and the client should try
+again after that many seconds. On the system&#8217;s own host the body of that answer is the usual error
+description (<code>application/problem+json</code>). On the public site&#8217;s own host it is instead a page for a
+reader (<code>text/html</code>), which says that documents are being prepared for others; it carries the same
+status and <code>Retry-After</code>, and may not be cached. Any other error of the two PDF addresses is
+likewise a page for a reader there, which says that the document failed to load; it carries the
+error&#8217;s status (<code>400</code>, <code>403</code>, <code>404</code>, <code>500</code>, or <code>502</code> and <code>504</code> when the system does not answer) and
+may not be cached. A client that saves the answer to a file, as the example above does, should
+check the status: with <code>--fail</code>, <code>curl</code> ends with an error on such an answer rather than taking it
+for the document.</p>
 </div>
 <div class="paragraph">
 <p>On the public site&#8217;s own host (for example nautiskinformation.brs2.dk), both PDF addresses are
-held to the requests the site itself makes, and any other request is refused with <code>403</code>:</p>
+held to the requests the site itself makes, and any other request is refused with <code>403</code> (and the
+same page for a reader):</p>
 </div>
 <div class="ulist">
 <ul>
@@ -1580,7 +1673,7 @@ public site.</p>
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2026-11-17 13:36:14 UTC
+Last updated 2026-12-01 09:28:20 UTC
 </div>
 </div>
 <script type="text/x-mathjax-config">
