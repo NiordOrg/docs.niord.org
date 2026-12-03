@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="generator" content="Asciidoctor 2.0.23">
+<meta name="generator" content="Asciidoctor 2.0.26">
 <title>Niord Public API</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CDroid+Sans+Mono:400,700">
 <style>
@@ -116,7 +116,6 @@ h1 strong,h2 strong,h3 strong,#toctitle strong,.sidebarblock>.content>.title str
 :not(pre):not([class^=L])>code{font-size:.9375em;font-style:normal!important;letter-spacing:0;padding:.1em .5ex;word-spacing:-.15em;background:#f7f7f8;border-radius:4px;line-height:1.45;text-rendering:optimizeSpeed}
 pre{color:rgba(0,0,0,.9);font-family:"Droid Sans Mono","DejaVu Sans Mono",monospace;line-height:1.45;text-rendering:optimizeSpeed}
 pre code,pre pre{color:inherit;font-size:inherit;line-height:inherit}
-pre>code{display:block}
 pre.nowrap,pre.nowrap pre{white-space:pre;word-wrap:normal}
 em em{font-style:normal}
 strong strong{font-weight:400}
@@ -219,6 +218,7 @@ table.tableblock.fit-content>caption.title{white-space:nowrap;width:0}
 .literalblock pre,.listingblock>.content>pre:not(.highlight),.listingblock>.content>pre[class=highlight],.listingblock>.content>pre[class^="highlight "]{background:#f7f7f8}
 .literalblock.output pre{color:#f7f7f8;background:rgba(0,0,0,.9)}
 .listingblock>.content{position:relative}
+.listingblock pre>code{display:block}
 .listingblock code[data-lang]::before{display:none;content:attr(data-lang);position:absolute;font-size:.75em;top:.425rem;right:.5rem;line-height:1;text-transform:uppercase;color:inherit;opacity:.5}
 .listingblock:hover code[data-lang]::before{display:block}
 .listingblock.terminal pre .command::before{content:attr(data-prompt);padding-right:.5em;color:inherit;opacity:.5}
@@ -533,19 +533,31 @@ table.CodeRay td.code{padding:0 0 0 .75em}
 <li><a href="#introduction">1. Introduction</a></li>
 <li><a href="#niord-public-api">2. Niord Public API</a>
 <ul class="sectlevel2">
-<li><a href="#niord-systems">2.1. Niord Systems</a>
+<li><a href="#niord-systems">2.1. Niord Systems</a></li>
+<li><a href="#using-the-api">2.2. Using the API</a></li>
+<li><a href="#openapi">2.3. OpenAPI document and Swagger UI</a></li>
+<li><a href="#endpoints">2.4. Endpoints</a>
 <ul class="sectlevel3">
-<li><a href="#swagger-integration">2.1.1. Swagger Integration</a></li>
+<li><a href="#common-parameters">2.4.1. Common parameters</a></li>
+<li><a href="#messages">2.4.2. /rest/public/v1/messages</a></li>
+<li><a href="#message">2.4.3. /rest/public/v1/message/{messageId}</a></li>
+<li><a href="#publications">2.4.4. /rest/public/v1/publications</a></li>
+<li><a href="#publication">2.4.5. /rest/public/v1/publication/{publicationId}</a></li>
+<li><a href="#area">2.4.6. /rest/public/v1/area/{areaId}</a></li>
+<li><a href="#sub-areas">2.4.7. /rest/public/v1/area/{areaId}/sub-areas</a></li>
+<li><a href="#xsd">2.4.8. /rest/public/v1/xsd/{schemaFile}</a></li>
 </ul>
 </li>
-<li><a href="#niord-message-model">2.2. Niord Message Model</a></li>
-<li><a href="#rest-api">2.3. REST API</a>
-<ul class="sectlevel3">
-<li><a href="#restpublicv1messagemessageid">2.3.1. /rest/public/v1/message/{messageId}</a></li>
-<li><a href="#restpublicv1messages">2.3.2. /rest/public/v1/messages</a></li>
+<li><a href="#errors">2.5. Error answers</a></li>
+<li><a href="#examples">2.6. Examples</a></li>
 </ul>
 </li>
-<li><a href="#examples">2.4. Examples</a></li>
+<li><a href="#other-public-outputs">3. Other Public Outputs</a>
+<ul class="sectlevel2">
+<li><a href="#repository-files">3.1. Files of messages and publications</a></li>
+<li><a href="#message-pdf">3.2. A message as PDF</a></li>
+<li><a href="#list-pdf">3.3. A list of messages as PDF</a></li>
+<li><a href="#map-image">3.4. A map of a message</a></li>
 </ul>
 </li>
 </ul>
@@ -561,21 +573,25 @@ table.CodeRay td.code{padding:0 0 0 .75em}
 <h2 id="introduction"><a class="anchor" href="#introduction"></a><a class="link" href="#introduction">1. Introduction</a></h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>This document describes a public REST API defined by the <strong>Niord</strong> Nautical Information Directory
-project as of January 2017.</p>
+<p>Niord is a system for writing, publishing and archiving Navigational Warnings (NW) and Notices to
+Mariners (NM). It is developed and run by the Danish Emergency Management Agency.</p>
 </div>
 <div class="paragraph">
-<p>The API detailed on this site does <em>not</em> cover the extensive REST API used internally by the Niord web application,
-but rather, describes the simple public REST interface that may be used by third-party applications
-(websites, apps, etc.) for fetching in-force navigational warnings (NW) and notices to mariners (NM).</p>
+<p>This document describes the public REST API of Niord: a small, read-only interface that other
+systems, such as websites, apps and navigation systems, use to fetch the messages that are in
+force, the publications that can be downloaded, and the areas the messages are filed under. It does
+not describe the much larger interface that the Niord administration application uses internally;
+that interface may change at any time and is not meant for other systems.</p>
 </div>
 <div class="paragraph">
-<p>An example client website using the Niord Public API can be found at
-<a href="https://nautiskinformation.soefartsstyrelsen.dk/#/messages/map" target="_blank" rel="noopener">nautiskinformation.soefartsstyrelsen.dk</a></p>
+<p>The public site that Niord comes with is a client of this API. It can be seen at
+<a href="https://nautiskinformation.brs2.dk/messages/map" target="_blank" rel="noopener">nautiskinformation.brs2.dk</a>, and the
+<a href="../presentation/presentation.html">Niord Message Presentation</a> document uses it as its example.</p>
 </div>
 <div class="paragraph">
-<p>The actual source for the API is available at
-<a href="https://github.com/NiordOrg/niord/tree/master/niord-web" target="_blank" rel="noopener">the Niord Web Github Repository</a></p>
+<p>The API answers in the format that the <a href="../model/model.html">Niord Message Model</a> document
+describes. In the source code, which is published under <a href="https://github.com/NiordOrg" class="bare">https://github.com/NiordOrg</a>, the API is
+the class <code>ApiRestService</code> in <code>be/niord/src/main/java/org/niord/web/api/ApiRestService.java</code>.</p>
 </div>
 <div style="page-break-after: always;"></div>
 </div>
@@ -584,17 +600,19 @@ but rather, describes the simple public REST interface that may be used by third
 <h2 id="niord-public-api"><a class="anchor" href="#niord-public-api"></a><a class="link" href="#niord-public-api">2. Niord Public API</a></h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>The Niord Public API is a simple public REST API for fetching nautical information, i.e.
-Navigational Warnings (NW) and Notices to Mariners (NM), from a Niord System.</p>
+<p>The Niord Public API is a read-only REST interface for fetching nautical information from a Niord
+system: Navigational Warnings (NW), Notices to Mariners (NM), the publications that can be
+downloaded, and the areas the messages are filed under.</p>
 </div>
 <div class="paragraph">
-<p>The API requires no authentication or authorization, as it will only ever return <em>public messages</em>, that is,
-messages that are currently - or has been - published (in-force).<br></p>
+<p>The API needs no login and no key, because it only ever returns public data: messages that are
+published, or that were published and have since expired or been cancelled, and publications in
+the categories a system makes public.</p>
 </div>
 <div class="sect2">
 <h3 id="niord-systems"><a class="anchor" href="#niord-systems"></a><a class="link" href="#niord-systems">2.1. Niord Systems</a></h3>
 <div class="paragraph">
-<p>Currently, there are three live Niord systems that may be used for accessing the public REST API.</p>
+<p>The API can be used on the following systems.</p>
 </div>
 <table class="tableblock frame-all grid-all stretch">
 <colgroup>
@@ -611,46 +629,139 @@ messages that are currently - or has been - published (in-force).<br></p>
 </thead>
 <tbody>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">DMA Alpha Site</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="https://niord.t-dma.dk">niord.t-dma.dk</a></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Used for alpha testing the Niord system. Contains junk data as well as production data
-from the Danish Maritime Authority.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Production</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="https://niord.brs2.dk" target="_blank" rel="noopener">niord.brs2.dk</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The production system of the Danish Emergency Management Agency.</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">DMA Prod Site</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="https://niord.dma.dk">niord.dma.dk</a></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Used in production by the the Danish Maritime Authority.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Staging</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="https://niord.staging.brs2.dk" target="_blank" rel="noopener">niord.staging.brs2.dk</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A test system, used to try out new versions before they reach production. It may hold test
+messages besides copies of real ones, so it is not a source of nautical information.</p></td>
 </tr>
 </tbody>
 </table>
-<div class="sect3">
-<h4 id="swagger-integration"><a class="anchor" href="#swagger-integration"></a><a class="link" href="#swagger-integration">2.1.1. Swagger Integration</a></h4>
 <div class="paragraph">
-<p>The Niord Public REST API is integrated with <a href="http://swagger.io">Swagger</a>, which provides a web-based UI
-for inspecting and testing the REST API on a live system.</p>
-</div>
-<div class="paragraph">
-<p>The Swagger API is available at */swagger/swagger-ui.html/.</p>
-</div>
-<div class="paragraph">
-<p>Example: <a href="https://niord.dma.dk/swagger/swagger-ui.html/" target="_blank" rel="noopener">DMA Niord Swagger Page</a>.</p>
-</div>
+<p>The public site of each system, <a href="https://nautiskinformation.brs2.dk" target="_blank" rel="noopener">nautiskinformation.brs2.dk</a>
+and <a href="https://nautiskinformation.staging.brs2.dk" target="_blank" rel="noopener">nautiskinformation.staging.brs2.dk</a>, passes
+requests for <code>/rest/public/v1/</code> on to its system, so the API can be reached under either host.</p>
 </div>
 </div>
 <div class="sect2">
-<h3 id="niord-message-model"><a class="anchor" href="#niord-message-model"></a><a class="link" href="#niord-message-model">2.2. Niord Message Model</a></h3>
+<h3 id="using-the-api"><a class="anchor" href="#using-the-api"></a><a class="link" href="#using-the-api">2.2. Using the API</a></h3>
 <div class="paragraph">
-<p>The Niord Message Model, returned by the public REST API, is the combined model used to represent
-Navigational Warnings and Notices to Mariners.</p>
+<p>All endpoints are below the path <code>/rest/public/v1</code> of a system, for example
+<code>https://niord.brs2.dk/rest/public/v1/messages</code>. Some general rules:</p>
 </div>
-<div class="paragraph">
-<p>The data model is detailed in the <a href="../model/model.html">Niord Message Model</a> document.</p>
+<div class="ulist">
+<ul>
+<li>
+<p>Every endpoint answers <code>GET</code> requests (and <code>HEAD</code>). There is nothing to create, change or delete.</p>
+</li>
+<li>
+<p>The answers are JSON in UTF-8, written as the <a href="../model/model.html#json-conventions">message
+model</a> describes: a field without a value is left out, and dates are numbers unless the request
+asks for text (see the <code>dateFormat</code> parameter below).</p>
+</li>
+<li>
+<p>A list endpoint returns every match in one answer. There is no paging.</p>
+</li>
+<li>
+<p>The API sends no CORS headers (Cross-Origin Resource Sharing), so a script in a web page on
+another site cannot read its answers in the browser. A website that shows Niord data fetches it
+from its own server, as the public site does.</p>
+</li>
+<li>
+<p>A parameter that can be repeated is given once for each value, for example
+<code>mainType=NW&amp;mainType=NM</code>.</p>
+</li>
+<li>
+<p>Every system serves a machine-readable description of the API, an OpenAPI document, and an
+interactive page that shows it (Swagger UI): see <a href="#openapi">OpenAPI document and Swagger UI</a>.
+This document, the <a href="../model/model.html">message model</a> and the <a href="#xsd">XML Schema</a> remain
+the full description.</p>
+</li>
+</ul>
 </div>
 </div>
 <div class="sect2">
-<h3 id="rest-api"><a class="anchor" href="#rest-api"></a><a class="link" href="#rest-api">2.3. REST API</a></h3>
+<h3 id="openapi"><a class="anchor" href="#openapi"></a><a class="link" href="#openapi">2.3. OpenAPI document and Swagger UI</a></h3>
 <div class="paragraph">
-<p>There are two main REST endpoints for fetching Niord messages:</p>
+<p>Every system describes its API in an <a href="https://spec.openapis.org/oas/v3.0.3" target="_blank" rel="noopener">OpenAPI</a> document
+(version 3.0.3, JSON), and has a page that shows the document and can try out each endpoint:</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 40%;">
+<col style="width: 60%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Address</th>
+<th class="tableblock halign-left valign-top">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">/rest/public/v1/openapi.json</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The OpenAPI document: the seven endpoints with their parameters and answers, and the model of
+the messages, publications and areas they return. A client, or the code of one, can be generated
+from it.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">/rest/public/v1/swagger-ui</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The Swagger UI page, which shows the document in a browser. Its <em>Try it out</em> button sends a
+request to the system the page was opened on and shows the answer.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>Both are below <code>/rest/public/v1</code>, so like the API they can be reached on a system and on its
+public site. On the staging system the document is at
+<a href="https://niord.staging.brs2.dk/rest/public/v1/openapi.json" target="_blank" rel="noopener">niord.staging.brs2.dk/rest/public/v1/openapi.json</a>
+and the page at
+<a href="https://niord.staging.brs2.dk/rest/public/v1/swagger-ui" target="_blank" rel="noopener">niord.staging.brs2.dk/rest/public/v1/swagger-ui</a>.
+They need no login, and the document is the same on every system that runs the same version of
+Niord: it describes the API, not the data of a system. The address of the page has no <code>/</code> at the
+end.</p>
+</div>
+<div class="paragraph">
+<p>A system has the document and the page from the version of Niord that introduced them. A system
+that still runs the earlier Niord has neither at these addresses; its own description is at the
+addresses named at the end of this section.</p>
+</div>
+<div class="paragraph">
+<p>Two things to know when a client is generated from the document:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>The document describes every date as a text (a <code>date-time</code> string), which is what the API
+sends when a request says <code>dateFormat=ISO_8601</code>. By default the API sends dates as numbers (see
+the <a href="#common-parameters"><code>dateFormat</code> parameter</a>), which most generated clients cannot read as
+dates. A generated client should therefore send <code>dateFormat=ISO_8601</code> with every request that
+takes the parameter.</p>
+</li>
+<li>
+<p>The document names no host: its server address is the path <code>/rest/public/v1</code>, and the paths
+of the endpoints are written below it (<code>/messages</code>, not <code>/rest/public/v1/messages</code>). The base
+URL a generated client is given is therefore the address of the system it is to call, from the
+table of <a href="#niord-systems">systems</a>, followed by <code>/rest/public/v1</code>: for example
+<code>https://niord.staging.brs2.dk/rest/public/v1</code>.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>The earlier Niord had its API description at <code>/swagger</code> and its Swagger UI page at
+<code>/swagger/swagger-ui.html</code>. On a system that has the document and the page above (not on its
+public site), those two addresses redirect to them.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="endpoints"><a class="anchor" href="#endpoints"></a><a class="link" href="#endpoints">2.4. Endpoints</a></h3>
+<div class="paragraph">
+<p>The API has seven endpoints. (The two addresses that describe the API itself are under
+<a href="#openapi">OpenAPI document and Swagger UI</a>.)</p>
 </div>
 <table class="tableblock frame-all grid-all stretch">
 <colgroup>
@@ -665,30 +776,305 @@ Navigational Warnings and Notices to Mariners.</p>
 </thead>
 <tbody>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">/rest/public/v1/message/{messageId}</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Used for fetching individual public (published, cancelled or expired) Niord messages by their ID.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#messages">/rest/public/v1/messages</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Searches the messages, by default those in force now.</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">/rest/public/v1/messages</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Used for searching lists of public (published, cancelled or expired) Niord messages by various parameters.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#message">/rest/public/v1/message/{messageId}</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Returns one message by its id or its short id, the id readers know it by, such as <code>NM-775-26</code>
+(see <a href="../model/model.html#message">Message</a> in the message model).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#publications">/rest/public/v1/publications</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Lists the publications that are current, or that were current in a given period.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#publication">/rest/public/v1/publication/{publicationId}</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Returns one publication by its id.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#area">/rest/public/v1/area/{areaId}</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Returns one area by its id or its MRN (Maritime Resource Name, a globally unique name such as
+<code>urn:mrn:iho:country:dk</code>; see <a href="../model/model.html#area">Area</a> in the message model), with its
+parent areas. The MRN is matched without regard to case.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#sub-areas">/rest/public/v1/area/{areaId}/sub-areas</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Lists the areas directly below an area.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#xsd">/rest/public/v1/xsd/{schemaFile}</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Returns the XML Schema of the message model.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="sect3">
+<h4 id="common-parameters"><a class="anchor" href="#common-parameters"></a><a class="link" href="#common-parameters">2.4.1. Common parameters</a></h4>
+<div class="paragraph">
+<p>Most endpoints take some of the following parameters. Each endpoint&#8217;s table says which.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16%;">
+<col style="width: 12%;">
+<col style="width: 14%;">
+<col style="width: 58%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Parameter</th>
+<th class="tableblock halign-left valign-top">Type</th>
+<th class="tableblock halign-left valign-top">Default</th>
+<th class="tableblock halign-left valign-top">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">lang</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">String</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">none</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A two-letter ISO 639-1 language code, for example <code>en</code>.<br>
+With it, every list of localized texts (<code>descs</code>) in the answer holds only the entry in that
+language. Where a message, area or publication has no text in that language, the list holds the
+first entry it has instead, with that entry&#8217;s own language code, so a client can tell.<br>
+The names in the GeoJSON properties of a message are not filtered; the <code>language</code> property of each
+feature says which language was asked for.<br>
+Without <code>lang</code>, every language is returned.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">externalize</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Boolean</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>true</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Whether to turn the links in the answer into full addresses on the system&#8217;s own host.<br>
+For a message, this covers the attachment paths and the links in the HTML of the message parts
+that point at the message&#8217;s own files. Without it, an attachment path is the path of the file in
+the system&#8217;s repository (<code>messages/...</code>), served under <code>/rest/repo/file/</code>.<br>
+For a publication, this covers the <code>link</code> of each description that is not already a full address.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">dateFormat</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">String</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>UNIX_EPOCH</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">How dates are written: <code>UNIX_EPOCH</code>, a number of milliseconds since 1 January 1970 UTC, or
+<code>ISO_8601</code>, a text such as <code>"2026-08-18T08:13:26.000+00:00"</code>.<br>
+The ISO form is there for clients generated from a schema, which often cannot read the numbers:
+a client generated from the <a href="#openapi">OpenAPI document</a> should send <code>dateFormat=ISO_8601</code>.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sect3">
+<h4 id="messages"><a class="anchor" href="#messages"></a><a class="link" href="#messages">2.4.2. /rest/public/v1/messages</a></h4>
+<div class="paragraph">
+<p>Searches the messages. Without any parameter, it returns the messages in force now (status
+<code>PUBLISHED</code>) in the domains the system publishes by default. A <em>domain</em> is the producing system&#8217;s
+grouping of message series, for example one domain for the navigational warnings and one for the
+notices to mariners.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16%;">
+<col style="width: 12%;">
+<col style="width: 14%;">
+<col style="width: 58%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Parameter</th>
+<th class="tableblock halign-left valign-top">Type</th>
+<th class="tableblock halign-left valign-top">Example</th>
+<th class="tableblock halign-left valign-top">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">lang</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">String</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>en</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">See <a href="#common-parameters">Common parameters</a>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">domain</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">String, repeatable</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>niord-nm</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The domains to return messages from. The messages of every message series of the domains are
+returned. When every domain named is limited to certain areas, only messages in those areas are
+returned; the same holds for categories.<br>
+An unknown domain gives no messages.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">messageSeries</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">String, repeatable</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>dma-nm</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The message series to return messages from, in addition to those of the domains named.<br>
+When neither <code>domain</code>, <code>messageSeries</code> nor <code>publication</code> is given, the domains the system
+publishes by default are used.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">publication</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">String, repeatable</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>baed1efd-7e10-4b22-a2ee-e5ae2a6d6381</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The ids of publications whose messages to return, such as one issue of the weekly Notices to
+Mariners. The answer then holds the messages of the publications, whether they are still in force,
+expired or cancelled.<br>
+The id must be that of a publication that <a href="#publication">/publication/{publicationId}</a> returns.
+One more kind is accepted here: an issue of a publication series that has since been withdrawn
+from the public list. That endpoint answers <code>404</code> for a withdrawn issue, but its messages can still
+be fetched here, so a citation of it keeps working. Any other id is refused (see
+<a href="#errors">Error answers</a>).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">areaId</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">String, repeatable</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>urn:mrn:iho:country:dk</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Only messages in these areas or their sub-areas. An area is named by its id (a number) or its
+MRN, as for <a href="#area">/area/{areaId}</a>; the MRN is matched without regard to case. An area that does
+not exist matches no message.<br>
+When every domain searched, those named or else those the system publishes by default, is itself
+limited to areas (see <code>domain</code>), the areas of the domains are added to the ones named here, and a
+message in any of them is returned. <code>areaId</code> then widens the answer rather than narrowing it.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">mainType</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">String, repeatable</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>NM</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Only messages of this main type, <code>NW</code> or <code>NM</code>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">wkt</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">String</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>POLYGON((10 54, 13 54, 13 56, 10 56, 10 54))</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Only messages whose geometry crosses or lies inside this area, written as
+<a href="https://en.wikipedia.org/wiki/Well-known_text_representation_of_geometry" target="_blank" rel="noopener">Well-Known Text</a> with
+longitude before latitude. Messages without a geometry are returned as well, since they may
+concern the area. A text that is not valid WKT is ignored.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">externalize</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Boolean</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>true</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">See <a href="#common-parameters">Common parameters</a>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">dateFormat</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">String</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>UNIX_EPOCH</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">See <a href="#common-parameters">Common parameters</a>.</p></td>
 </tr>
 </tbody>
 </table>
 <div class="paragraph">
-<p>The REST endpoints are detailed in the remainder of this section.</p>
+<p>The messages come in the order the first domain named keeps its messages in, which is usually the
+order of the area tree. The search lists only messages written by an editor; a message the system
+made by itself is left out.</p>
+</div>
+<div class="paragraph">
+<p>The search takes no free text and does not use the server&#8217;s text index, so its answer is complete
+in the minutes after a restart of the server too, when that index is being built again.</p>
+</div>
+<div class="paragraph">
+<p>The answer is a list of messages, each one as described in the
+<a href="../model/model.html#message">message model</a>. An example, taken from a test system and
+shortened (one message, one chart, and the position table cut), with the publication and the
+source replaced by invented ones:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="CodeRay highlight"><code data-lang="bash">curl 'https://niord.staging.brs2.dk/rest/public/v1/messages?lang=en&amp;mainType=NM'</code></pre>
+</div>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="CodeRay highlight"><code data-lang="json">[
+  {
+    <span class="key"><span class="delimiter">&quot;</span><span class="content">id</span><span class="delimiter">&quot;</span></span>: <span class="string"><span class="delimiter">&quot;</span><span class="content">5489fde1-d067-46be-9212-363337046587</span><span class="delimiter">&quot;</span></span>,
+    <span class="key"><span class="delimiter">&quot;</span><span class="content">created</span><span class="delimiter">&quot;</span></span>: <span class="integer">1787053480000</span>,
+    <span class="key"><span class="delimiter">&quot;</span><span class="content">updated</span><span class="delimiter">&quot;</span></span>: <span class="integer">1787115206000</span>,
+    <span class="key"><span class="delimiter">&quot;</span><span class="content">messageSeries</span><span class="delimiter">&quot;</span></span>: { <span class="key"><span class="delimiter">&quot;</span><span class="content">seriesId</span><span class="delimiter">&quot;</span></span>: <span class="string"><span class="delimiter">&quot;</span><span class="content">dma-nm</span><span class="delimiter">&quot;</span></span> },
+    <span class="key"><span class="delimiter">&quot;</span><span class="content">number</span><span class="delimiter">&quot;</span></span>: <span class="integer">775</span>,
+    <span class="key"><span class="delimiter">&quot;</span><span class="content">shortId</span><span class="delimiter">&quot;</span></span>: <span class="string"><span class="delimiter">&quot;</span><span class="content">NM-775-26</span><span class="delimiter">&quot;</span></span>,
+    <span class="key"><span class="delimiter">&quot;</span><span class="content">mainType</span><span class="delimiter">&quot;</span></span>: <span class="string"><span class="delimiter">&quot;</span><span class="content">NM</span><span class="delimiter">&quot;</span></span>,
+    <span class="key"><span class="delimiter">&quot;</span><span class="content">type</span><span class="delimiter">&quot;</span></span>: <span class="string"><span class="delimiter">&quot;</span><span class="content">TEMPORARY_NOTICE</span><span class="delimiter">&quot;</span></span>,
+    <span class="key"><span class="delimiter">&quot;</span><span class="content">status</span><span class="delimiter">&quot;</span></span>: <span class="string"><span class="delimiter">&quot;</span><span class="content">PUBLISHED</span><span class="delimiter">&quot;</span></span>,
+    <span class="key"><span class="delimiter">&quot;</span><span class="content">areas</span><span class="delimiter">&quot;</span></span>: [
+      {
+        <span class="key"><span class="delimiter">&quot;</span><span class="content">id</span><span class="delimiter">&quot;</span></span>: <span class="integer">466</span>,
+        <span class="key"><span class="delimiter">&quot;</span><span class="content">active</span><span class="delimiter">&quot;</span></span>: <span class="value">true</span>,
+        <span class="key"><span class="delimiter">&quot;</span><span class="content">parent</span><span class="delimiter">&quot;</span></span>: {
+          <span class="key"><span class="delimiter">&quot;</span><span class="content">id</span><span class="delimiter">&quot;</span></span>: <span class="integer">453</span>,
+          <span class="key"><span class="delimiter">&quot;</span><span class="content">mrn</span><span class="delimiter">&quot;</span></span>: <span class="string"><span class="delimiter">&quot;</span><span class="content">urn:mrn:iho:country:dk</span><span class="delimiter">&quot;</span></span>,
+          <span class="key"><span class="delimiter">&quot;</span><span class="content">active</span><span class="delimiter">&quot;</span></span>: <span class="value">true</span>,
+          <span class="key"><span class="delimiter">&quot;</span><span class="content">descs</span><span class="delimiter">&quot;</span></span>: [ { <span class="key"><span class="delimiter">&quot;</span><span class="content">lang</span><span class="delimiter">&quot;</span></span>: <span class="string"><span class="delimiter">&quot;</span><span class="content">en</span><span class="delimiter">&quot;</span></span>, <span class="key"><span class="delimiter">&quot;</span><span class="content">name</span><span class="delimiter">&quot;</span></span>: <span class="string"><span class="delimiter">&quot;</span><span class="content">Denmark</span><span class="delimiter">&quot;</span></span> } ]
+        },
+        <span class="key"><span class="delimiter">&quot;</span><span class="content">descs</span><span class="delimiter">&quot;</span></span>: [ { <span class="key"><span class="delimiter">&quot;</span><span class="content">lang</span><span class="delimiter">&quot;</span></span>: <span class="string"><span class="delimiter">&quot;</span><span class="content">en</span><span class="delimiter">&quot;</span></span>, <span class="key"><span class="delimiter">&quot;</span><span class="content">name</span><span class="delimiter">&quot;</span></span>: <span class="string"><span class="delimiter">&quot;</span><span class="content">The Baltic Sea</span><span class="delimiter">&quot;</span></span> } ]
+      }
+    ],
+    <span class="key"><span class="delimiter">&quot;</span><span class="content">charts</span><span class="delimiter">&quot;</span></span>: [
+      { <span class="key"><span class="delimiter">&quot;</span><span class="content">chartNumber</span><span class="delimiter">&quot;</span></span>: <span class="string"><span class="delimiter">&quot;</span><span class="content">189</span><span class="delimiter">&quot;</span></span>, <span class="key"><span class="delimiter">&quot;</span><span class="content">internationalNumber</span><span class="delimiter">&quot;</span></span>: <span class="integer">1336</span>, <span class="key"><span class="delimiter">&quot;</span><span class="content">active</span><span class="delimiter">&quot;</span></span>: <span class="value">true</span>, <span class="key"><span class="delimiter">&quot;</span><span class="content">scale</span><span class="delimiter">&quot;</span></span>: <span class="integer">100000</span> }
+    ],
+    <span class="key"><span class="delimiter">&quot;</span><span class="content">publishDateFrom</span><span class="delimiter">&quot;</span></span>: <span class="integer">1787115206000</span>,
+    <span class="key"><span class="delimiter">&quot;</span><span class="content">followUpDate</span><span class="delimiter">&quot;</span></span>: <span class="integer">1792360800000</span>,
+    <span class="key"><span class="delimiter">&quot;</span><span class="content">references</span><span class="delimiter">&quot;</span></span>: [ { <span class="key"><span class="delimiter">&quot;</span><span class="content">messageId</span><span class="delimiter">&quot;</span></span>: <span class="string"><span class="delimiter">&quot;</span><span class="content">NM-497-26</span><span class="delimiter">&quot;</span></span>, <span class="key"><span class="delimiter">&quot;</span><span class="content">type</span><span class="delimiter">&quot;</span></span>: <span class="string"><span class="delimiter">&quot;</span><span class="content">REPETITION_NEW_TIME</span><span class="delimiter">&quot;</span></span> } ],
+    <span class="key"><span class="delimiter">&quot;</span><span class="content">originalInformation</span><span class="delimiter">&quot;</span></span>: <span class="value">true</span>,
+    <span class="key"><span class="delimiter">&quot;</span><span class="content">parts</span><span class="delimiter">&quot;</span></span>: [
+      {
+        <span class="key"><span class="delimiter">&quot;</span><span class="content">indexNo</span><span class="delimiter">&quot;</span></span>: <span class="integer">0</span>,
+        <span class="key"><span class="delimiter">&quot;</span><span class="content">type</span><span class="delimiter">&quot;</span></span>: <span class="string"><span class="delimiter">&quot;</span><span class="content">DETAILS</span><span class="delimiter">&quot;</span></span>,
+        <span class="key"><span class="delimiter">&quot;</span><span class="content">eventDates</span><span class="delimiter">&quot;</span></span>: [ { <span class="key"><span class="delimiter">&quot;</span><span class="content">allDay</span><span class="delimiter">&quot;</span></span>: <span class="value">false</span>, <span class="key"><span class="delimiter">&quot;</span><span class="content">fromDate</span><span class="delimiter">&quot;</span></span>: <span class="integer">1787115206000</span> } ],
+        <span class="key"><span class="delimiter">&quot;</span><span class="content">geometry</span><span class="delimiter">&quot;</span></span>: {
+          <span class="key"><span class="delimiter">&quot;</span><span class="content">type</span><span class="delimiter">&quot;</span></span>: <span class="string"><span class="delimiter">&quot;</span><span class="content">FeatureCollection</span><span class="delimiter">&quot;</span></span>,
+          <span class="key"><span class="delimiter">&quot;</span><span class="content">id</span><span class="delimiter">&quot;</span></span>: <span class="string"><span class="delimiter">&quot;</span><span class="content">79e867af-9831-42ef-8f6c-7313d46953c0</span><span class="delimiter">&quot;</span></span>,
+          <span class="key"><span class="delimiter">&quot;</span><span class="content">features</span><span class="delimiter">&quot;</span></span>: [
+            {
+              <span class="key"><span class="delimiter">&quot;</span><span class="content">type</span><span class="delimiter">&quot;</span></span>: <span class="string"><span class="delimiter">&quot;</span><span class="content">Feature</span><span class="delimiter">&quot;</span></span>,
+              <span class="key"><span class="delimiter">&quot;</span><span class="content">id</span><span class="delimiter">&quot;</span></span>: <span class="string"><span class="delimiter">&quot;</span><span class="content">9f67fa3f-921f-4c25-b107-98b99ecbea14</span><span class="delimiter">&quot;</span></span>,
+              <span class="key"><span class="delimiter">&quot;</span><span class="content">geometry</span><span class="delimiter">&quot;</span></span>: {
+                <span class="key"><span class="delimiter">&quot;</span><span class="content">type</span><span class="delimiter">&quot;</span></span>: <span class="string"><span class="delimiter">&quot;</span><span class="content">Polygon</span><span class="delimiter">&quot;</span></span>,
+                <span class="key"><span class="delimiter">&quot;</span><span class="content">coordinates</span><span class="delimiter">&quot;</span></span>: [ [ [<span class="float">14.689933333333334</span>, <span class="float">55.09811666666667</span>],
+                                   [<span class="float">14.689733333333333</span>, <span class="float">55.09968333333333</span>],
+                                   [<span class="float">14.688</span>, <span class="float">55.09961666666667</span>],
+                                   [<span class="float">14.687316666666666</span>, <span class="float">55.09721666666667</span>],
+                                   [<span class="float">14.689933333333334</span>, <span class="float">55.09811666666667</span>] ] ]
+              },
+              <span class="key"><span class="delimiter">&quot;</span><span class="content">properties</span><span class="delimiter">&quot;</span></span>: { <span class="key"><span class="delimiter">&quot;</span><span class="content">language</span><span class="delimiter">&quot;</span></span>: <span class="string"><span class="delimiter">&quot;</span><span class="content">en</span><span class="delimiter">&quot;</span></span>, <span class="key"><span class="delimiter">&quot;</span><span class="content">startCoordIndex</span><span class="delimiter">&quot;</span></span>: <span class="integer">1</span> }
+            }
+          ]
+        },
+        <span class="key"><span class="delimiter">&quot;</span><span class="content">descs</span><span class="delimiter">&quot;</span></span>: [
+          {
+            <span class="key"><span class="delimiter">&quot;</span><span class="content">lang</span><span class="delimiter">&quot;</span></span>: <span class="string"><span class="delimiter">&quot;</span><span class="content">en</span><span class="delimiter">&quot;</span></span>,
+            <span class="key"><span class="delimiter">&quot;</span><span class="content">subject</span><span class="delimiter">&quot;</span></span>: <span class="string"><span class="delimiter">&quot;</span><span class="content">Construction works</span><span class="delimiter">&quot;</span></span>,
+            <span class="key"><span class="delimiter">&quot;</span><span class="content">details</span><span class="delimiter">&quot;</span></span>: <span class="string"><span class="delimiter">&quot;</span><span class="content">&lt;p&gt;&lt;strong&gt;In the period 31 August - 16 October 2026,&lt;/strong&gt; construction works&amp;nbsp;will be carried out in an area bounded by a line through positions 1) - 4).&lt;/p&gt;</span><span class="char">\n</span><span class="content">&lt;table class=</span><span class="char">\&quot;</span><span class="content">position-table</span><span class="char">\&quot;</span><span class="content">&gt;</span><span class="char">\n</span><span class="content">&lt;tbody&gt;</span><span class="char">\n</span><span class="content">&lt;tr&gt;</span><span class="char">\n</span><span class="content">&lt;td class=</span><span class="char">\&quot;</span><span class="content">pos-index</span><span class="char">\&quot;</span><span class="content">&gt;1)&lt;/td&gt;</span><span class="char">\n</span><span class="content">&lt;td class=</span><span class="char">\&quot;</span><span class="content">pos-col</span><span class="char">\&quot;</span><span class="content">&gt;55&amp;deg; 05.887'N - 014&amp;deg; 41.396'E&lt;/td&gt;</span><span class="char">\n</span><span class="content">&lt;/tr&gt;</span><span class="char">\n</span><span class="content">...&lt;/tbody&gt;</span><span class="char">\n</span><span class="content">&lt;/table&gt;</span><span class="char">\n</span><span class="content">&lt;p&gt;&lt;span&gt;Rafts and divers&amp;nbsp;will be used.&lt;/span&gt;&lt;/p&gt;</span><span class="char">\n</span><span class="content">&lt;p&gt;Mariners are requested to pass with caution.&lt;/p&gt;</span><span class="delimiter">&quot;</span></span>
+          }
+        ],
+        <span class="key"><span class="delimiter">&quot;</span><span class="content">hideSubject</span><span class="delimiter">&quot;</span></span>: <span class="value">true</span>
+      }
+    ],
+    <span class="key"><span class="delimiter">&quot;</span><span class="content">descs</span><span class="delimiter">&quot;</span></span>: [
+      {
+        <span class="key"><span class="delimiter">&quot;</span><span class="content">lang</span><span class="delimiter">&quot;</span></span>: <span class="string"><span class="delimiter">&quot;</span><span class="content">en</span><span class="delimiter">&quot;</span></span>,
+        <span class="key"><span class="delimiter">&quot;</span><span class="content">title</span><span class="delimiter">&quot;</span></span>: <span class="string"><span class="delimiter">&quot;</span><span class="content">Denmark. The Baltic Sea. Rønne. Vesthavnen. Construction works.</span><span class="delimiter">&quot;</span></span>,
+        <span class="key"><span class="delimiter">&quot;</span><span class="content">vicinity</span><span class="delimiter">&quot;</span></span>: <span class="string"><span class="delimiter">&quot;</span><span class="content">Rønne. Vesthavnen.</span><span class="delimiter">&quot;</span></span>,
+        <span class="key"><span class="delimiter">&quot;</span><span class="content">publication</span><span class="delimiter">&quot;</span></span>: <span class="string"><span class="delimiter">&quot;</span><span class="content">&lt;a publication=</span><span class="char">\&quot;</span><span class="content">f3a2a685-fe2e-48f7-98de-f6459c6667bb</span><span class="char">\&quot;</span><span class="content"> href=</span><span class="char">\&quot;</span><span class="content">https://www.example.org/pilot</span><span class="char">\&quot;</span><span class="content"> target=</span><span class="char">\&quot;</span><span class="content">_blank</span><span class="char">\&quot;</span><span class="content">&gt;Harbour pilot, section 4.&lt;/a&gt;</span><span class="delimiter">&quot;</span></span>,
+        <span class="key"><span class="delimiter">&quot;</span><span class="content">source</span><span class="delimiter">&quot;</span></span>: <span class="string"><span class="delimiter">&quot;</span><span class="content">Port authority 18 August 2026</span><span class="delimiter">&quot;</span></span>
+      }
+    ]
+  }
+]</code></pre>
+</div>
+</div>
 </div>
 <div class="sect3">
-<h4 id="restpublicv1messagemessageid"><a class="anchor" href="#restpublicv1messagemessageid"></a><a class="link" href="#restpublicv1messagemessageid">2.3.1. /rest/public/v1/message/{messageId}</a></h4>
+<h4 id="message"><a class="anchor" href="#message"></a><a class="link" href="#message">2.4.3. /rest/public/v1/message/{messageId}</a></h4>
 <div class="paragraph">
-<p>This REST endpoint is used for fetching individual public (published, cancelled or expired) Niord messages
-by their ID. Parameters:</p>
+<p>Returns one message that is public, that is, published, expired or cancelled.</p>
 </div>
 <table class="tableblock frame-all grid-all stretch">
 <colgroup>
-<col style="width: 11.1111%;">
-<col style="width: 11.1111%;">
-<col style="width: 11.1111%;">
-<col style="width: 66.6667%;">
+<col style="width: 16%;">
+<col style="width: 12%;">
+<col style="width: 14%;">
+<col style="width: 58%;">
 </colgroup>
 <thead>
 <tr>
@@ -701,46 +1087,53 @@ by their ID. Parameters:</p>
 <tbody>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">messageId</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">String</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">NM-03-17</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">The message UID or short ID.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">String, in the path</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>NM-775-26</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The id of the message (a UUID) or its short id.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">lang</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">String</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">en</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Two-letter ISO 639-1 language code.<br>
-If defined, the returned message data will be filtered to only include the give language variant.<br>
-If un-specified, all language variants are returned.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>en</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">See <a href="#common-parameters">Common parameters</a>.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">externalize</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">boolean</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">true</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Whether to rewrite all embedded links and paths to be absolute URL&#8217;s.<br>
-Default value is <em>true</em>.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Boolean</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>true</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">See <a href="#common-parameters">Common parameters</a>.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">dateFormat</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">String</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">UNIX_EPOCH</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">The date format to use for JSON date-time encoding. Either <em>UNIX_EPOCH</em> (default) or <em>ISO_8601</em>.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>UNIX_EPOCH</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">See <a href="#common-parameters">Common parameters</a>.</p></td>
 </tr>
 </tbody>
 </table>
+<div class="paragraph">
+<p>The answer is one message, in the same form as in the list of <a href="#messages">/messages</a>. When no
+public message has the id, the answer is <code>404</code> with the text <code>No message found with ID: &lt;id&gt;</code>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="CodeRay highlight"><code data-lang="bash">curl 'https://niord.staging.brs2.dk/rest/public/v1/message/NM-775-26?lang=en'</code></pre>
+</div>
+</div>
 </div>
 <div class="sect3">
-<h4 id="restpublicv1messages"><a class="anchor" href="#restpublicv1messages"></a><a class="link" href="#restpublicv1messages">2.3.2. /rest/public/v1/messages</a></h4>
+<h4 id="publications"><a class="anchor" href="#publications"></a><a class="link" href="#publications">2.4.4. /rest/public/v1/publications</a></h4>
 <div class="paragraph">
-<p>This REST endpoint is used for searching lists of public (published, cancelled or expired) Niord messages
-by various parameters:</p>
+<p>Lists the publications in the categories the system makes public: published issues of publication
+series, such as the weekly Notices to Mariners, and the other publications in use.
+Without <code>from</code> and <code>to</code>, the answer holds the publications that are current now.</p>
 </div>
 <table class="tableblock frame-all grid-all stretch">
 <colgroup>
-<col style="width: 11.1111%;">
-<col style="width: 11.1111%;">
-<col style="width: 11.1111%;">
-<col style="width: 66.6667%;">
+<col style="width: 16%;">
+<col style="width: 12%;">
+<col style="width: 14%;">
+<col style="width: 58%;">
 </colgroup>
 <thead>
 <tr>
@@ -754,77 +1147,426 @@ by various parameters:</p>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">lang</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">String</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">en</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Two-letter ISO 639-1 language code.<br>
-If defined, the returned message data will be filtered to only include the give language variant.<br>
-If un-specified, all language variants are returned.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>en</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">See <a href="#common-parameters">Common parameters</a>.</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">domain</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">String[]</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">niord-nm</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">List of domain ID&#8217;s.<br>
-Each Niord system organizes messages into domains, e.g. for Navigational Warnings, Notices to Mariners,
-Firing Exercises, Almanacs, etc.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">from</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Number</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>1735689600000</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The start of a period, in milliseconds since 1 January 1970 UTC. Only publications that were
+still current at or after this time are returned.</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">messageSeries</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">String[]</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">dma-nm</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">List of message series ID&#8217;s.<br>
-Each message is associated with a message series, as defined by the producing Niord system.<br>
-As an example, there may be separate messages series for local navigational warnings and
-other navigational warnings.</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">publication</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">String[]</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">642fda24-1b38-46b8-9003-8b79be079b1c</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Some messages may have been published in <em>publications</em>, such as a weekly NtM.
-The <em>publication</em> parameter can be used to filter by specific publications.</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">areaId</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">String[]</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">urn:mrn:iho:country:dk</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Messages may be associated with one or more area, as defined by the producing Niord System.<br>
-The <em>areaId</em> parameter can be used to filter messages by areas using either the internal ID or the MRN
-of the areas.</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">mainType</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">String[]</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">NM</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Used to filter messages by their main type, i.e. "NM" or "NW".</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">wkt</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">String</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">POLYGON((7 54, 7 57, 13 56, 13 57, 7 54))</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Used to filter messages by their geographical extent.<br>
-The geometry must be specified in the <a href="https://en.wikipedia.org/wiki/Well-known_text" target="_blank" rel="noopener">Well-known text</a> format.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">to</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Number</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>1767225599999</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The end of a period, in milliseconds since 1 January 1970 UTC. Only publications that were
+current at or before this time are returned.<br>
+With both <code>from</code> and <code>to</code>, the answer holds the publications that were current at some time in
+the period. With only one of them, the period has no limit on the other side.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">externalize</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">boolean</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">true</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Whether to rewrite all embedded links and paths to be absolute URL&#8217;s.<br>
-Default value is <em>true</em>.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Boolean</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>true</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">See <a href="#common-parameters">Common parameters</a>.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">dateFormat</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">String</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">UNIX_EPOCH</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">The date format to use for JSON date-time encoding. Either <em>UNIX_EPOCH</em> (default) or <em>ISO_8601</em>.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>UNIX_EPOCH</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">See <a href="#common-parameters">Common parameters</a>.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>The publications come ordered by category (the category&#8217;s <code>priority</code>, lowest first), then with the
+newest first, as described in the <a href="../model/model.html#publication">publication model</a>. An
+example, taken from a test system and shortened to one publication:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="CodeRay highlight"><code data-lang="bash">curl 'https://niord.staging.brs2.dk/rest/public/v1/publications?lang=en'</code></pre>
+</div>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="CodeRay highlight"><code data-lang="json">[
+  {
+    <span class="key"><span class="delimiter">&quot;</span><span class="content">publicationId</span><span class="delimiter">&quot;</span></span>: <span class="string"><span class="delimiter">&quot;</span><span class="content">baed1efd-7e10-4b22-a2ee-e5ae2a6d6381</span><span class="delimiter">&quot;</span></span>,
+    <span class="key"><span class="delimiter">&quot;</span><span class="content">created</span><span class="delimiter">&quot;</span></span>: <span class="integer">1789479119721</span>,
+    <span class="key"><span class="delimiter">&quot;</span><span class="content">updated</span><span class="delimiter">&quot;</span></span>: <span class="integer">1789479184590</span>,
+    <span class="key"><span class="delimiter">&quot;</span><span class="content">category</span><span class="delimiter">&quot;</span></span>: {
+      <span class="key"><span class="delimiter">&quot;</span><span class="content">categoryId</span><span class="delimiter">&quot;</span></span>: <span class="string"><span class="delimiter">&quot;</span><span class="content">dk-dma-weekly-nm-publications</span><span class="delimiter">&quot;</span></span>,
+      <span class="key"><span class="delimiter">&quot;</span><span class="content">priority</span><span class="delimiter">&quot;</span></span>: <span class="integer">10</span>,
+      <span class="key"><span class="delimiter">&quot;</span><span class="content">publish</span><span class="delimiter">&quot;</span></span>: <span class="value">true</span>,
+      <span class="key"><span class="delimiter">&quot;</span><span class="content">descs</span><span class="delimiter">&quot;</span></span>: [ { <span class="key"><span class="delimiter">&quot;</span><span class="content">lang</span><span class="delimiter">&quot;</span></span>: <span class="string"><span class="delimiter">&quot;</span><span class="content">en</span><span class="delimiter">&quot;</span></span>, <span class="key"><span class="delimiter">&quot;</span><span class="content">name</span><span class="delimiter">&quot;</span></span>: <span class="string"><span class="delimiter">&quot;</span><span class="content">Notices to Mariners</span><span class="delimiter">&quot;</span></span> } ]
+    },
+    <span class="key"><span class="delimiter">&quot;</span><span class="content">type</span><span class="delimiter">&quot;</span></span>: <span class="string"><span class="delimiter">&quot;</span><span class="content">MESSAGE_REPORT</span><span class="delimiter">&quot;</span></span>,
+    <span class="key"><span class="delimiter">&quot;</span><span class="content">publishDateFrom</span><span class="delimiter">&quot;</span></span>: <span class="integer">1789479184379</span>,
+    <span class="key"><span class="delimiter">&quot;</span><span class="content">descs</span><span class="delimiter">&quot;</span></span>: [
+      {
+        <span class="key"><span class="delimiter">&quot;</span><span class="content">lang</span><span class="delimiter">&quot;</span></span>: <span class="string"><span class="delimiter">&quot;</span><span class="content">en</span><span class="delimiter">&quot;</span></span>,
+        <span class="key"><span class="delimiter">&quot;</span><span class="content">title</span><span class="delimiter">&quot;</span></span>: <span class="string"><span class="delimiter">&quot;</span><span class="content">NtM Week 38 - 2026</span><span class="delimiter">&quot;</span></span>,
+        <span class="key"><span class="delimiter">&quot;</span><span class="content">link</span><span class="delimiter">&quot;</span></span>: <span class="string"><span class="delimiter">&quot;</span><span class="content">https://niord.staging.brs2.dk/rest/repo/file/publications/baed1efd-7e10-4b22-a2ee-e5ae2a6d6381/NtM-Week-38-2026.pdf</span><span class="delimiter">&quot;</span></span>,
+        <span class="key"><span class="delimiter">&quot;</span><span class="content">fileName</span><span class="delimiter">&quot;</span></span>: <span class="string"><span class="delimiter">&quot;</span><span class="content">NtM-Week-38-2026.pdf</span><span class="delimiter">&quot;</span></span>
+      }
+    ]
+  }
+]</code></pre>
+</div>
+</div>
+</div>
+<div class="sect3">
+<h4 id="publication"><a class="anchor" href="#publication"></a><a class="link" href="#publication">2.4.5. /rest/public/v1/publication/{publicationId}</a></h4>
+<div class="paragraph">
+<p>Returns one public publication: a published issue of a publication series, or another publication
+in use, in a category the system makes public.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16%;">
+<col style="width: 12%;">
+<col style="width: 14%;">
+<col style="width: 58%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Parameter</th>
+<th class="tableblock halign-left valign-top">Type</th>
+<th class="tableblock halign-left valign-top">Example</th>
+<th class="tableblock halign-left valign-top">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">publicationId</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">String, in the path</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>baed1efd-7e10-4b22-a2ee-e5ae2a6d6381</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The id of the publication.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">lang</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">String</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>en</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">See <a href="#common-parameters">Common parameters</a>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">externalize</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Boolean</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>true</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">See <a href="#common-parameters">Common parameters</a>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">dateFormat</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">String</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>UNIX_EPOCH</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">See <a href="#common-parameters">Common parameters</a>.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>The answer is one publication, in the same form as in the list of <a href="#publications">/publications</a>.
+When no public publication has the id, the answer is <code>404</code> with the text
+<code>No publication found with ID: &lt;id&gt;</code>. The answer is the same for an id that never existed and for
+a publication that is not public, so it reveals nothing about publications that are not public.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="area"><a class="anchor" href="#area"></a><a class="link" href="#area">2.4.6. /rest/public/v1/area/{areaId}</a></h4>
+<div class="paragraph">
+<p>Returns one area with its parent areas, up to the top of the area tree.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16%;">
+<col style="width: 12%;">
+<col style="width: 14%;">
+<col style="width: 58%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Parameter</th>
+<th class="tableblock halign-left valign-top">Type</th>
+<th class="tableblock halign-left valign-top">Example</th>
+<th class="tableblock halign-left valign-top">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">areaId</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">String, in the path</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>urn:mrn:iho:country:dk</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The id of the area (a number) or its MRN, matched without regard to case.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">lang</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">String</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>en</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">See <a href="#common-parameters">Common parameters</a>.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>The answer is one area as described in the <a href="../model/model.html#area">message model</a>. When no
+area has the id, the answer is <code>404</code> with the text <code>No area found with ID: &lt;id&gt;</code>. An example from a
+test system:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="CodeRay highlight"><code data-lang="bash">curl 'https://niord.staging.brs2.dk/rest/public/v1/area/urn:mrn:iho:country:dk?lang=en'</code></pre>
+</div>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="CodeRay highlight"><code data-lang="json">{ <span class="key"><span class="delimiter">&quot;</span><span class="content">id</span><span class="delimiter">&quot;</span></span>: <span class="integer">453</span>, <span class="key"><span class="delimiter">&quot;</span><span class="content">mrn</span><span class="delimiter">&quot;</span></span>: <span class="string"><span class="delimiter">&quot;</span><span class="content">urn:mrn:iho:country:dk</span><span class="delimiter">&quot;</span></span>, <span class="key"><span class="delimiter">&quot;</span><span class="content">active</span><span class="delimiter">&quot;</span></span>: <span class="value">true</span>,
+  <span class="key"><span class="delimiter">&quot;</span><span class="content">descs</span><span class="delimiter">&quot;</span></span>: [ { <span class="key"><span class="delimiter">&quot;</span><span class="content">lang</span><span class="delimiter">&quot;</span></span>: <span class="string"><span class="delimiter">&quot;</span><span class="content">en</span><span class="delimiter">&quot;</span></span>, <span class="key"><span class="delimiter">&quot;</span><span class="content">name</span><span class="delimiter">&quot;</span></span>: <span class="string"><span class="delimiter">&quot;</span><span class="content">Denmark</span><span class="delimiter">&quot;</span></span> } ] }</code></pre>
+</div>
+</div>
+</div>
+<div class="sect3">
+<h4 id="sub-areas"><a class="anchor" href="#sub-areas"></a><a class="link" href="#sub-areas">2.4.7. /rest/public/v1/area/{areaId}/sub-areas</a></h4>
+<div class="paragraph">
+<p>Lists the areas directly below an area, in the order of the area tree. Only areas in use
+(<code>"active": true</code>) are listed, and the areas are given without their parents.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16%;">
+<col style="width: 12%;">
+<col style="width: 14%;">
+<col style="width: 58%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Parameter</th>
+<th class="tableblock halign-left valign-top">Type</th>
+<th class="tableblock halign-left valign-top">Example</th>
+<th class="tableblock halign-left valign-top">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">areaId</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">String, in the path</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>urn:mrn:iho:country:dk</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The id of the area (a number) or its MRN, matched without regard to case.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">lang</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">String</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>en</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">See <a href="#common-parameters">Common parameters</a>.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>When no area has the id, the answer is <code>404</code> with the text <code>No area found with ID: &lt;id&gt;</code>. An
+example from a test system, shortened to three areas:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="CodeRay highlight"><code data-lang="bash">curl 'https://niord.staging.brs2.dk/rest/public/v1/area/urn:mrn:iho:country:dk/sub-areas?lang=en'</code></pre>
+</div>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="CodeRay highlight"><code data-lang="json">[
+  { <span class="key"><span class="delimiter">&quot;</span><span class="content">id</span><span class="delimiter">&quot;</span></span>: <span class="integer">466</span>, <span class="key"><span class="delimiter">&quot;</span><span class="content">active</span><span class="delimiter">&quot;</span></span>: <span class="value">true</span>, <span class="key"><span class="delimiter">&quot;</span><span class="content">descs</span><span class="delimiter">&quot;</span></span>: [ { <span class="key"><span class="delimiter">&quot;</span><span class="content">lang</span><span class="delimiter">&quot;</span></span>: <span class="string"><span class="delimiter">&quot;</span><span class="content">en</span><span class="delimiter">&quot;</span></span>, <span class="key"><span class="delimiter">&quot;</span><span class="content">name</span><span class="delimiter">&quot;</span></span>: <span class="string"><span class="delimiter">&quot;</span><span class="content">The Baltic Sea</span><span class="delimiter">&quot;</span></span> } ] },
+  { <span class="key"><span class="delimiter">&quot;</span><span class="content">id</span><span class="delimiter">&quot;</span></span>: <span class="integer">473</span>, <span class="key"><span class="delimiter">&quot;</span><span class="content">active</span><span class="delimiter">&quot;</span></span>: <span class="value">true</span>, <span class="key"><span class="delimiter">&quot;</span><span class="content">descs</span><span class="delimiter">&quot;</span></span>: [ { <span class="key"><span class="delimiter">&quot;</span><span class="content">lang</span><span class="delimiter">&quot;</span></span>: <span class="string"><span class="delimiter">&quot;</span><span class="content">en</span><span class="delimiter">&quot;</span></span>, <span class="key"><span class="delimiter">&quot;</span><span class="content">name</span><span class="delimiter">&quot;</span></span>: <span class="string"><span class="delimiter">&quot;</span><span class="content">The Sound</span><span class="delimiter">&quot;</span></span> } ] },
+  { <span class="key"><span class="delimiter">&quot;</span><span class="content">id</span><span class="delimiter">&quot;</span></span>: <span class="integer">479</span>, <span class="key"><span class="delimiter">&quot;</span><span class="content">active</span><span class="delimiter">&quot;</span></span>: <span class="value">true</span>, <span class="key"><span class="delimiter">&quot;</span><span class="content">descs</span><span class="delimiter">&quot;</span></span>: [ { <span class="key"><span class="delimiter">&quot;</span><span class="content">lang</span><span class="delimiter">&quot;</span></span>: <span class="string"><span class="delimiter">&quot;</span><span class="content">en</span><span class="delimiter">&quot;</span></span>, <span class="key"><span class="delimiter">&quot;</span><span class="content">name</span><span class="delimiter">&quot;</span></span>: <span class="string"><span class="delimiter">&quot;</span><span class="content">The Waters South of Zealand</span><span class="delimiter">&quot;</span></span> } ] }
+]</code></pre>
+</div>
+</div>
+</div>
+<div class="sect3">
+<h4 id="xsd"><a class="anchor" href="#xsd"></a><a class="link" href="#xsd">2.4.8. /rest/public/v1/xsd/{schemaFile}</a></h4>
+<div class="paragraph">
+<p>Returns the XML Schema (XSD) of the message model, made from the same classes as the JSON
+answers. It describes the structure of a message and the classes it holds, including the GeoJSON
+classes; the publication model is not part of it.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16%;">
+<col style="width: 12%;">
+<col style="width: 14%;">
+<col style="width: 58%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Parameter</th>
+<th class="tableblock halign-left valign-top">Type</th>
+<th class="tableblock halign-left valign-top">Example</th>
+<th class="tableblock halign-left valign-top">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">schemaFile</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">String, in the path</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>schema2.xsd</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>schema2.xsd</code> is the main schema. It imports <code>schema1.xsd</code>, which defines the nested lists of
+numbers that coordinates are made of.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>The answer is XML (<code>application/xml</code>). Any other file name is refused with <code>400</code> (see
+<a href="#errors">Error answers</a>).</p>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="errors"><a class="anchor" href="#errors"></a><a class="link" href="#errors">2.5. Error answers</a></h3>
+<div class="paragraph">
+<p>The API answers an error with one of the following.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 12%;">
+<col style="width: 30%;">
+<col style="width: 58%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Status</th>
+<th class="tableblock halign-left valign-top">Body</th>
+<th class="tableblock halign-left valign-top">When</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">400</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A JSON problem description (<code>application/problem+json</code>), for example
+<code>{"title":"Bad Request","status":400,&#8203;"detail":"Failed to convert 'mainType' with value: 'XX'",&#8203;"instance":&#8203;"/rest/public/v1/messages"}</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A parameter has a value of the wrong kind: a <code>mainType</code> other than <code>NW</code> or <code>NM</code>, a <code>dateFormat</code>
+other than the two allowed, a <code>from</code> or <code>to</code> that is not a number, or an XSD file name other than
+<code>schema1.xsd</code> and <code>schema2.xsd</code>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">400</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A JSON object with a code and a text, for example
+<code>{"code":"PUBLICATION_UNRESOLVABLE",&#8203;"message":"Unresolvable publication id(s): &lt;id&gt;"}</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The <code>publication</code> parameter of <a href="#messages">/messages</a> names an id it does not accept: one that
+does not exist, or a publication that is not public (see the parameter). The text is the same
+whatever the reason. If one id of several is refused, the whole request is.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">404</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A line of plain text, for example <code>No message found with ID: &lt;id&gt;</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The message, publication or area asked for does not exist or is not public. The answer&#8217;s
+<code>Content-Type</code> header says <code>application/json</code> all the same, so a client should check the status
+before it reads the body as JSON.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">500</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">An error description</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Something went wrong in the system. Try again later.</p></td>
 </tr>
 </tbody>
 </table>
 </div>
+<div class="sect2">
+<h3 id="examples"><a class="anchor" href="#examples"></a><a class="link" href="#examples">2.6. Examples</a></h3>
+<div class="paragraph">
+<p>Each Niord system chooses its own ids for domains, message series and areas. The ids in the
+parameter tables above are those of the sample data the base product comes with. It has five
+domains, of which two are published by default: <code>niord-nw</code> (navigational warnings, with the message
+series <code>dma-nw</code> and <code>dma-nw-local</code>) and <code>niord-nm</code> (notices to mariners, with the series <code>dma-nm</code>).
+The other three are <code>niord-fa</code> (firing areas), <code>niord-almanac</code> and <code>niord-annex</code>. These ids work
+only on a system that runs the sample data: a production system has ids of its own, and a domain
+it does not know gives an empty answer. A client can learn the ids a system uses from its messages
+(<code>messageSeries.seriesId</code>, and the <code>id</code> and <code>mrn</code> of the areas), or ask the operator of the
+system. The examples below therefore write a domain id as <code>&lt;domainId&gt;</code>.</p>
+</div>
+<div class="paragraph">
+<p>Fetch the messages in force in the domains the system publishes by default, in English only:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="CodeRay highlight"><code data-lang="bash">curl 'https://niord.brs2.dk/rest/public/v1/messages?lang=en'</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Fetch the messages in force in one domain, for example <code>niord-nm</code> on a system with the sample
+data, in English only:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="CodeRay highlight"><code data-lang="bash">curl 'https://niord.brs2.dk/rest/public/v1/messages?lang=en&amp;domain=&lt;domainId&gt;'</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Fetch the navigational warnings in force, in every language the system has:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="CodeRay highlight"><code data-lang="bash">curl 'https://niord.brs2.dk/rest/public/v1/messages?mainType=NW'</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Fetch the messages in force in and around a sea area, with dates as text:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="CodeRay highlight"><code data-lang="bash">curl -G 'https://niord.brs2.dk/rest/public/v1/messages' \
+     --data-urlencode 'wkt=POLYGON((10 54, 13 54, 13 56, 10 56, 10 54))' \
+     --data-urlencode 'lang=en' --data-urlencode 'dateFormat=ISO_8601'</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Fetch the publications that were current in 2025, then the messages of one of them:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="CodeRay highlight"><code data-lang="bash">curl 'https://niord.brs2.dk/rest/public/v1/publications?lang=en&amp;from=1735689600000&amp;to=1767225599999'
+curl 'https://niord.brs2.dk/rest/public/v1/messages?lang=en&amp;publication=&lt;publicationId&gt;'</code></pre>
+</div>
+</div>
+<div style="page-break-after: always;"></div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="other-public-outputs"><a class="anchor" href="#other-public-outputs"></a><a class="link" href="#other-public-outputs">3. Other Public Outputs</a></h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Besides the REST API, a Niord system serves a few other things without a login. They are made for
+Niord&#8217;s own applications rather than as an interface for other systems, so their form may change
+more easily than that of the API; they are described here so that a client knows what the links it
+receives lead to.</p>
 </div>
 <div class="sect2">
-<h3 id="examples"><a class="anchor" href="#examples"></a><a class="link" href="#examples">2.4. Examples</a></h3>
+<h3 id="repository-files"><a class="anchor" href="#repository-files"></a><a class="link" href="#repository-files">3.1. Files of messages and publications</a></h3>
 <div class="paragraph">
-<p>The DMA Niord production system currently use the following domains (among others):</p>
+<p>The attachments of a message, the pictures and files its text links to, and the documents of
+publications are files in the system&#8217;s repository, served under <code>/rest/repo/file/</code>. These are the
+addresses the <code>path</code> of an attachment and the <code>link</code> of a publication lead to (see the <code>externalize</code>
+parameter in <a href="#common-parameters">Common parameters</a>). A client fetches them with a plain <code>GET</code>.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="message-pdf"><a class="anchor" href="#message-pdf"></a><a class="link" href="#message-pdf">3.2. A message as PDF</a></h3>
+<div class="paragraph">
+<p><code>/rest/message-reports/message/{messageId}.pdf</code> returns one message as a PDF document, laid out
+with the system&#8217;s standard report. The message is named by its id or its short id, and the
+parameter <code>lang</code> (for example <code>lang=en</code>) chooses the language. Only a public message can be
+fetched; for any other id the answer is an error.</p>
+</div>
+<div class="paragraph">
+<p>The public site&#8217;s print button in a message&#8217;s window opens this address.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="list-pdf"><a class="anchor" href="#list-pdf"></a><a class="link" href="#list-pdf">3.3. A list of messages as PDF</a></h3>
+<div class="paragraph">
+<p><code>/rest/message-reports/report.pdf</code> returns a list of messages as a PDF document, with at most 1,000
+messages. Without a login it is always laid out with the system&#8217;s <em>public</em> report, which a request
+may name with <code>report=public</code>; naming any other report is refused with <code>403</code>. The following
+parameters
+choose the messages, as on the public site&#8217;s print button:</p>
 </div>
 <table class="tableblock frame-all grid-all stretch">
 <colgroup>
@@ -833,46 +1575,96 @@ Default value is <em>true</em>.</p></td>
 </colgroup>
 <thead>
 <tr>
-<th class="tableblock halign-left valign-top">Domain ID</th>
+<th class="tableblock halign-left valign-top">Parameter</th>
 <th class="tableblock halign-left valign-top">Description</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">niord-nw</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">All Danish navigational warnings are produced in the "niord-nw" domain.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">lang</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The language of the document, for example <code>en</code>.</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">niord-nm</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">All Danish Notices to Mariners are produced in the "niord-nm" domain.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">mainType</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>NW</code> or <code>NM</code>, repeatable. Without it, both.</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">niord-fa</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">All Danish firing areas are defined as miscellaneous Notices to Mariners in the "niord-fa" domain.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">area</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The id of an area, repeatable. Note that this parameter is called <code>area</code> here, not <code>areaId</code> as in
+the REST API.</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">niord-fe</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">The actual firing exercises are maintained as local navigational warnings in the "niord-fe" domain.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">messageSeries</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The id of a message series, repeatable. Name the series of the messages wanted: without it, the
+list holds the published messages of every series, including series the public site does not
+show.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">publication</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The id of a publication, to print the messages of that publication.</p></td>
 </tr>
 </tbody>
 </table>
 <div class="paragraph">
-<p>Fetch all in-force Danish NM&#8217;s - only return English translation:</p>
+<p>Example:</p>
 </div>
 <div class="listingblock">
 <div class="content">
-<pre class="CodeRay highlight"><code data-lang="bash">curl -X GET --header 'Accept: application/json' \
-   'https://niord.dma.dk/rest/public/v1/messages?lang=en&amp;domain=niord-nm'</code></pre>
+<pre class="CodeRay highlight"><code data-lang="bash">curl -o messages.pdf \
+  'https://niord.brs2.dk/rest/message-reports/report.pdf?report=public&amp;lang=en&amp;mainType=NM&amp;messageSeries=dma-nm'</code></pre>
 </div>
 </div>
 <div class="paragraph">
-<p>Fetch all in-force Danish NW&#8217;s, including firing exercises. Return all translations of the messages:</p>
+<p>Making a PDF takes time, so a system makes only a few at once for callers without a login. When
+it is busy, it answers <code>503</code> at once, with the header <code>Retry-After: 10</code>, and the client should try
+again after that many seconds. On the system&#8217;s own host the body of that answer is the usual error
+description (<code>application/problem+json</code>). On the public site&#8217;s own host it is instead a page for a
+reader (<code>text/html</code>), which says that documents are being prepared for others; it carries the same
+status and <code>Retry-After</code>, and may not be cached. Any other error of the two PDF addresses is
+likewise a page for a reader there, which says that the document failed to load; it carries the
+error&#8217;s status (<code>400</code>, <code>403</code>, <code>404</code>, <code>500</code>, or <code>502</code> and <code>504</code> when the system does not answer) and
+may not be cached. A client that saves the answer to a file, as the example above does, should
+check the status: with <code>--fail</code>, <code>curl</code> ends with an error on such an answer rather than taking it
+for the document.</p>
 </div>
-<div class="listingblock">
-<div class="content">
-<pre class="CodeRay highlight"><code data-lang="bash">curl -X GET --header 'Accept: application/json' \
-   'https://niord.dma.dk/rest/public/v1/messages?domain=niord-nw&amp;domain=niord-fe'</code></pre>
+<div class="paragraph">
+<p>On the public site&#8217;s own host (for example nautiskinformation.brs2.dk), both PDF addresses are
+held to the requests the site itself makes, and any other request is refused with <code>403</code> (and the
+same page for a reader):</p>
 </div>
+<div class="ulist">
+<ul>
+<li>
+<p>A list accepts only the parameters named above, with letters, digits, <code>.</code>, <code>_</code> and <code>-</code> in their
+values, and exactly one <code>report=public</code>.</p>
+</li>
+<li>
+<p>One message needs exactly one parameter, <code>lang</code>, whose value is made of the same characters: a
+request without it is refused there, although the system&#8217;s own host accepts one. The message id
+in the path may not hold <code>..</code> or an encoded dot, slash, backslash, percent sign, semicolon or
+null character.</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="map-image"><a class="anchor" href="#map-image"></a><a class="link" href="#map-image">3.4. A map of a message</a></h3>
+<div class="paragraph">
+<p><code>/rest/message-map-image/{id}.png</code> returns a small map of the geometry of a message as a PNG
+picture, as the administration application shows it beside a message in its lists. The message is
+named by its <code>id</code> (the UUID, not the short id). An unknown id is answered with <code>404</code>.</p>
+</div>
+<div class="paragraph">
+<p>When an editor has given the message a picture of its own instead of the drawn map, the answer is
+a redirect (<code>307 Temporary Redirect</code>) to that file under <code>/rest/repo/file/</code>, so a client must
+follow redirects. Otherwise the map is drawn the first time it is asked for after the message was
+last changed, which can take a moment, and kept afterwards. For a message without a geometry, and
+whenever the map cannot be drawn, the picture is a placeholder, and the answer then carries the
+header <code>X-Niord-Map-Image: placeholder</code>.</p>
+</div>
+<div class="paragraph">
+<p>The map is served from the system&#8217;s own host only (for example niord.brs2.dk), not through the
+public site.</p>
 </div>
 </div>
 </div>
@@ -880,7 +1672,7 @@ Default value is <em>true</em>.</p></td>
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2023-11-22 17:08:07 +0530
+Last updated 2026-12-03 09:24:07 UTC
 </div>
 </div>
 <script type="text/x-mathjax-config">
@@ -906,6 +1698,6 @@ MathJax.Hub.Register.StartupHook("AsciiMath Jax Ready", function () {
   })
 })
 </script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/MathJax.js?config=TeX-MML-AM_HTMLorMML"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/MathJax.js?config=TeX-MML-AM_CHTML"></script>
 </body>
 </html>

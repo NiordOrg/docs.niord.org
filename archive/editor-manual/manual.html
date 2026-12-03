@@ -1,0 +1,3445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex">
+<!--[if IE]><meta http-equiv="X-UA-Compatible" content="IE=edge"><![endif]-->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="generator" content="Asciidoctor 1.5.5">
+<title>Niord System User Manual for Editors</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CDroid+Sans+Mono:400,700">
+<style>
+/* Asciidoctor default stylesheet | MIT License | http://asciidoctor.org */
+/* Remove comment around @import statement below when using as a custom stylesheet */
+/*@import "https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CDroid+Sans+Mono:400,700";*/
+article,aside,details,figcaption,figure,footer,header,hgroup,main,nav,section,summary{display:block}
+audio,canvas,video{display:inline-block}
+audio:not([controls]){display:none;height:0}
+[hidden],template{display:none}
+script{display:none!important}
+html{font-family:sans-serif;-ms-text-size-adjust:100%;-webkit-text-size-adjust:100%}
+a{background:transparent}
+a:focus{outline:thin dotted}
+a:active,a:hover{outline:0}
+h1{font-size:2em;margin:.67em 0}
+abbr[title]{border-bottom:1px dotted}
+b,strong{font-weight:bold}
+dfn{font-style:italic}
+hr{-moz-box-sizing:content-box;box-sizing:content-box;height:0}
+mark{background:#ff0;color:#000}
+code,kbd,pre,samp{font-family:monospace;font-size:1em}
+pre{white-space:pre-wrap}
+q{quotes:"\201C" "\201D" "\2018" "\2019"}
+small{font-size:80%}
+sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}
+sup{top:-.5em}
+sub{bottom:-.25em}
+img{border:0}
+svg:not(:root){overflow:hidden}
+figure{margin:0}
+fieldset{border:1px solid silver;margin:0 2px;padding:.35em .625em .75em}
+legend{border:0;padding:0}
+button,input,select,textarea{font-family:inherit;font-size:100%;margin:0}
+button,input{line-height:normal}
+button,select{text-transform:none}
+button,html input[type="button"],input[type="reset"],input[type="submit"]{-webkit-appearance:button;cursor:pointer}
+button[disabled],html input[disabled]{cursor:default}
+input[type="checkbox"],input[type="radio"]{box-sizing:border-box;padding:0}
+input[type="search"]{-webkit-appearance:textfield;-moz-box-sizing:content-box;-webkit-box-sizing:content-box;box-sizing:content-box}
+input[type="search"]::-webkit-search-cancel-button,input[type="search"]::-webkit-search-decoration{-webkit-appearance:none}
+button::-moz-focus-inner,input::-moz-focus-inner{border:0;padding:0}
+textarea{overflow:auto;vertical-align:top}
+table{border-collapse:collapse;border-spacing:0}
+*,*:before,*:after{-moz-box-sizing:border-box;-webkit-box-sizing:border-box;box-sizing:border-box}
+html,body{font-size:100%}
+body{background:#fff;color:rgba(0,0,0,.8);padding:0;margin:0;font-family:"Noto Serif","DejaVu Serif",serif;font-weight:400;font-style:normal;line-height:1;position:relative;cursor:auto;tab-size:4;-moz-osx-font-smoothing:grayscale;-webkit-font-smoothing:antialiased}
+a:hover{cursor:pointer}
+img,object,embed{max-width:100%;height:auto}
+object,embed{height:100%}
+img{-ms-interpolation-mode:bicubic}
+.left{float:left!important}
+.right{float:right!important}
+.text-left{text-align:left!important}
+.text-right{text-align:right!important}
+.text-center{text-align:center!important}
+.text-justify{text-align:justify!important}
+.hide{display:none}
+img,object,svg{display:inline-block;vertical-align:middle}
+textarea{height:auto;min-height:50px}
+select{width:100%}
+.center{margin-left:auto;margin-right:auto}
+.spread{width:100%}
+p.lead,.paragraph.lead>p,#preamble>.sectionbody>.paragraph:first-of-type p{font-size:1.21875em;line-height:1.6}
+.subheader,.admonitionblock td.content>.title,.audioblock>.title,.exampleblock>.title,.imageblock>.title,.listingblock>.title,.literalblock>.title,.stemblock>.title,.openblock>.title,.paragraph>.title,.quoteblock>.title,table.tableblock>.title,.verseblock>.title,.videoblock>.title,.dlist>.title,.olist>.title,.ulist>.title,.qlist>.title,.hdlist>.title{line-height:1.45;color:#7a2518;font-weight:400;margin-top:0;margin-bottom:.25em}
+div,dl,dt,dd,ul,ol,li,h1,h2,h3,#toctitle,.sidebarblock>.content>.title,h4,h5,h6,pre,form,p,blockquote,th,td{margin:0;padding:0;direction:ltr}
+a{color:#2156a5;text-decoration:underline;line-height:inherit}
+a:hover,a:focus{color:#1d4b8f}
+a img{border:none}
+p{font-family:inherit;font-weight:400;font-size:1em;line-height:1.6;margin-bottom:1.25em;text-rendering:optimizeLegibility}
+p aside{font-size:.875em;line-height:1.35;font-style:italic}
+h1,h2,h3,#toctitle,.sidebarblock>.content>.title,h4,h5,h6{font-family:"Open Sans","DejaVu Sans",sans-serif;font-weight:300;font-style:normal;color:#ba3925;text-rendering:optimizeLegibility;margin-top:1em;margin-bottom:.5em;line-height:1.0125em}
+h1 small,h2 small,h3 small,#toctitle small,.sidebarblock>.content>.title small,h4 small,h5 small,h6 small{font-size:60%;color:#e99b8f;line-height:0}
+h1{font-size:2.125em}
+h2{font-size:1.6875em}
+h3,#toctitle,.sidebarblock>.content>.title{font-size:1.375em}
+h4,h5{font-size:1.125em}
+h6{font-size:1em}
+hr{border:solid #ddddd8;border-width:1px 0 0;clear:both;margin:1.25em 0 1.1875em;height:0}
+em,i{font-style:italic;line-height:inherit}
+strong,b{font-weight:bold;line-height:inherit}
+small{font-size:60%;line-height:inherit}
+code{font-family:"Droid Sans Mono","DejaVu Sans Mono",monospace;font-weight:400;color:rgba(0,0,0,.9)}
+ul,ol,dl{font-size:1em;line-height:1.6;margin-bottom:1.25em;list-style-position:outside;font-family:inherit}
+ul,ol,ul.no-bullet,ol.no-bullet{margin-left:1.5em}
+ul li ul,ul li ol{margin-left:1.25em;margin-bottom:0;font-size:1em}
+ul.square li ul,ul.circle li ul,ul.disc li ul{list-style:inherit}
+ul.square{list-style-type:square}
+ul.circle{list-style-type:circle}
+ul.disc{list-style-type:disc}
+ul.no-bullet{list-style:none}
+ol li ul,ol li ol{margin-left:1.25em;margin-bottom:0}
+dl dt{margin-bottom:.3125em;font-weight:bold}
+dl dd{margin-bottom:1.25em}
+abbr,acronym{text-transform:uppercase;font-size:90%;color:rgba(0,0,0,.8);border-bottom:1px dotted #ddd;cursor:help}
+abbr{text-transform:none}
+blockquote{margin:0 0 1.25em;padding:.5625em 1.25em 0 1.1875em;border-left:1px solid #ddd}
+blockquote cite{display:block;font-size:.9375em;color:rgba(0,0,0,.6)}
+blockquote cite:before{content:"\2014 \0020"}
+blockquote cite a,blockquote cite a:visited{color:rgba(0,0,0,.6)}
+blockquote,blockquote p{line-height:1.6;color:rgba(0,0,0,.85)}
+@media only screen and (min-width:768px){h1,h2,h3,#toctitle,.sidebarblock>.content>.title,h4,h5,h6{line-height:1.2}
+h1{font-size:2.75em}
+h2{font-size:2.3125em}
+h3,#toctitle,.sidebarblock>.content>.title{font-size:1.6875em}
+h4{font-size:1.4375em}}
+table{background:#fff;margin-bottom:1.25em;border:solid 1px #dedede}
+table thead,table tfoot{background:#f7f8f7;font-weight:bold}
+table thead tr th,table thead tr td,table tfoot tr th,table tfoot tr td{padding:.5em .625em .625em;font-size:inherit;color:rgba(0,0,0,.8);text-align:left}
+table tr th,table tr td{padding:.5625em .625em;font-size:inherit;color:rgba(0,0,0,.8)}
+table tr.even,table tr.alt,table tr:nth-of-type(even){background:#f8f8f7}
+table thead tr th,table tfoot tr th,table tbody tr td,table tr td,table tfoot tr td{display:table-cell;line-height:1.6}
+h1,h2,h3,#toctitle,.sidebarblock>.content>.title,h4,h5,h6{line-height:1.2;word-spacing:-.05em}
+h1 strong,h2 strong,h3 strong,#toctitle strong,.sidebarblock>.content>.title strong,h4 strong,h5 strong,h6 strong{font-weight:400}
+.clearfix:before,.clearfix:after,.float-group:before,.float-group:after{content:" ";display:table}
+.clearfix:after,.float-group:after{clear:both}
+*:not(pre)>code{font-size:.9375em;font-style:normal!important;letter-spacing:0;padding:.1em .5ex;word-spacing:-.15em;background-color:#f7f7f8;-webkit-border-radius:4px;border-radius:4px;line-height:1.45;text-rendering:optimizeSpeed;word-wrap:break-word}
+*:not(pre)>code.nobreak{word-wrap:normal}
+*:not(pre)>code.nowrap{white-space:nowrap}
+pre,pre>code{line-height:1.45;color:rgba(0,0,0,.9);font-family:"Droid Sans Mono","DejaVu Sans Mono",monospace;font-weight:400;text-rendering:optimizeSpeed}
+em em{font-style:normal}
+strong strong{font-weight:400}
+.keyseq{color:rgba(51,51,51,.8)}
+kbd{font-family:"Droid Sans Mono","DejaVu Sans Mono",monospace;display:inline-block;color:rgba(0,0,0,.8);font-size:.65em;line-height:1.45;background-color:#f7f7f7;border:1px solid #ccc;-webkit-border-radius:3px;border-radius:3px;-webkit-box-shadow:0 1px 0 rgba(0,0,0,.2),0 0 0 .1em white inset;box-shadow:0 1px 0 rgba(0,0,0,.2),0 0 0 .1em #fff inset;margin:0 .15em;padding:.2em .5em;vertical-align:middle;position:relative;top:-.1em;white-space:nowrap}
+.keyseq kbd:first-child{margin-left:0}
+.keyseq kbd:last-child{margin-right:0}
+.menuseq,.menu{color:rgba(0,0,0,.8)}
+b.button:before,b.button:after{position:relative;top:-1px;font-weight:400}
+b.button:before{content:"[";padding:0 3px 0 2px}
+b.button:after{content:"]";padding:0 2px 0 3px}
+p a>code:hover{color:rgba(0,0,0,.9)}
+#header,#content,#footnotes,#footer{width:100%;margin-left:auto;margin-right:auto;margin-top:0;margin-bottom:0;max-width:62.5em;*zoom:1;position:relative;padding-left:.9375em;padding-right:.9375em}
+#header:before,#header:after,#content:before,#content:after,#footnotes:before,#footnotes:after,#footer:before,#footer:after{content:" ";display:table}
+#header:after,#content:after,#footnotes:after,#footer:after{clear:both}
+#content{margin-top:1.25em}
+#content:before{content:none}
+#header>h1:first-child{color:rgba(0,0,0,.85);margin-top:2.25rem;margin-bottom:0}
+#header>h1:first-child+#toc{margin-top:8px;border-top:1px solid #ddddd8}
+#header>h1:only-child,body.toc2 #header>h1:nth-last-child(2){border-bottom:1px solid #ddddd8;padding-bottom:8px}
+#header .details{border-bottom:1px solid #ddddd8;line-height:1.45;padding-top:.25em;padding-bottom:.25em;padding-left:.25em;color:rgba(0,0,0,.6);display:-ms-flexbox;display:-webkit-flex;display:flex;-ms-flex-flow:row wrap;-webkit-flex-flow:row wrap;flex-flow:row wrap}
+#header .details span:first-child{margin-left:-.125em}
+#header .details span.email a{color:rgba(0,0,0,.85)}
+#header .details br{display:none}
+#header .details br+span:before{content:"\00a0\2013\00a0"}
+#header .details br+span.author:before{content:"\00a0\22c5\00a0";color:rgba(0,0,0,.85)}
+#header .details br+span#revremark:before{content:"\00a0|\00a0"}
+#header #revnumber{text-transform:capitalize}
+#header #revnumber:after{content:"\00a0"}
+#content>h1:first-child:not([class]){color:rgba(0,0,0,.85);border-bottom:1px solid #ddddd8;padding-bottom:8px;margin-top:0;padding-top:1rem;margin-bottom:1.25rem}
+#toc{border-bottom:1px solid #efefed;padding-bottom:.5em}
+#toc>ul{margin-left:.125em}
+#toc ul.sectlevel0>li>a{font-style:italic}
+#toc ul.sectlevel0 ul.sectlevel1{margin:.5em 0}
+#toc ul{font-family:"Open Sans","DejaVu Sans",sans-serif;list-style-type:none}
+#toc li{line-height:1.3334;margin-top:.3334em}
+#toc a{text-decoration:none}
+#toc a:active{text-decoration:underline}
+#toctitle{color:#7a2518;font-size:1.2em}
+@media only screen and (min-width:768px){#toctitle{font-size:1.375em}
+body.toc2{padding-left:15em;padding-right:0}
+#toc.toc2{margin-top:0!important;background-color:#f8f8f7;position:fixed;width:15em;left:0;top:0;border-right:1px solid #efefed;border-top-width:0!important;border-bottom-width:0!important;z-index:1000;padding:1.25em 1em;height:100%;overflow:auto}
+#toc.toc2 #toctitle{margin-top:0;margin-bottom:.8rem;font-size:1.2em}
+#toc.toc2>ul{font-size:.9em;margin-bottom:0}
+#toc.toc2 ul ul{margin-left:0;padding-left:1em}
+#toc.toc2 ul.sectlevel0 ul.sectlevel1{padding-left:0;margin-top:.5em;margin-bottom:.5em}
+body.toc2.toc-right{padding-left:0;padding-right:15em}
+body.toc2.toc-right #toc.toc2{border-right-width:0;border-left:1px solid #efefed;left:auto;right:0}}
+@media only screen and (min-width:1280px){body.toc2{padding-left:20em;padding-right:0}
+#toc.toc2{width:20em}
+#toc.toc2 #toctitle{font-size:1.375em}
+#toc.toc2>ul{font-size:.95em}
+#toc.toc2 ul ul{padding-left:1.25em}
+body.toc2.toc-right{padding-left:0;padding-right:20em}}
+#content #toc{border-style:solid;border-width:1px;border-color:#e0e0dc;margin-bottom:1.25em;padding:1.25em;background:#f8f8f7;-webkit-border-radius:4px;border-radius:4px}
+#content #toc>:first-child{margin-top:0}
+#content #toc>:last-child{margin-bottom:0}
+#footer{max-width:100%;background-color:rgba(0,0,0,.8);padding:1.25em}
+#footer-text{color:rgba(255,255,255,.8);line-height:1.44}
+.sect1{padding-bottom:.625em}
+@media only screen and (min-width:768px){.sect1{padding-bottom:1.25em}}
+.sect1+.sect1{border-top:1px solid #efefed}
+#content h1>a.anchor,h2>a.anchor,h3>a.anchor,#toctitle>a.anchor,.sidebarblock>.content>.title>a.anchor,h4>a.anchor,h5>a.anchor,h6>a.anchor{position:absolute;z-index:1001;width:1.5ex;margin-left:-1.5ex;display:block;text-decoration:none!important;visibility:hidden;text-align:center;font-weight:400}
+#content h1>a.anchor:before,h2>a.anchor:before,h3>a.anchor:before,#toctitle>a.anchor:before,.sidebarblock>.content>.title>a.anchor:before,h4>a.anchor:before,h5>a.anchor:before,h6>a.anchor:before{content:"\00A7";font-size:.85em;display:block;padding-top:.1em}
+#content h1:hover>a.anchor,#content h1>a.anchor:hover,h2:hover>a.anchor,h2>a.anchor:hover,h3:hover>a.anchor,#toctitle:hover>a.anchor,.sidebarblock>.content>.title:hover>a.anchor,h3>a.anchor:hover,#toctitle>a.anchor:hover,.sidebarblock>.content>.title>a.anchor:hover,h4:hover>a.anchor,h4>a.anchor:hover,h5:hover>a.anchor,h5>a.anchor:hover,h6:hover>a.anchor,h6>a.anchor:hover{visibility:visible}
+#content h1>a.link,h2>a.link,h3>a.link,#toctitle>a.link,.sidebarblock>.content>.title>a.link,h4>a.link,h5>a.link,h6>a.link{color:#ba3925;text-decoration:none}
+#content h1>a.link:hover,h2>a.link:hover,h3>a.link:hover,#toctitle>a.link:hover,.sidebarblock>.content>.title>a.link:hover,h4>a.link:hover,h5>a.link:hover,h6>a.link:hover{color:#a53221}
+.audioblock,.imageblock,.literalblock,.listingblock,.stemblock,.videoblock{margin-bottom:1.25em}
+.admonitionblock td.content>.title,.audioblock>.title,.exampleblock>.title,.imageblock>.title,.listingblock>.title,.literalblock>.title,.stemblock>.title,.openblock>.title,.paragraph>.title,.quoteblock>.title,table.tableblock>.title,.verseblock>.title,.videoblock>.title,.dlist>.title,.olist>.title,.ulist>.title,.qlist>.title,.hdlist>.title{text-rendering:optimizeLegibility;text-align:left;font-family:"Noto Serif","DejaVu Serif",serif;font-size:1rem;font-style:italic}
+table.tableblock>caption.title{white-space:nowrap;overflow:visible;max-width:0}
+.paragraph.lead>p,#preamble>.sectionbody>.paragraph:first-of-type p{color:rgba(0,0,0,.85)}
+table.tableblock #preamble>.sectionbody>.paragraph:first-of-type p{font-size:inherit}
+.admonitionblock>table{border-collapse:separate;border:0;background:none;width:100%}
+.admonitionblock>table td.icon{text-align:center;width:80px}
+.admonitionblock>table td.icon img{max-width:none}
+.admonitionblock>table td.icon .title{font-weight:bold;font-family:"Open Sans","DejaVu Sans",sans-serif;text-transform:uppercase}
+.admonitionblock>table td.content{padding-left:1.125em;padding-right:1.25em;border-left:1px solid #ddddd8;color:rgba(0,0,0,.6)}
+.admonitionblock>table td.content>:last-child>:last-child{margin-bottom:0}
+.exampleblock>.content{border-style:solid;border-width:1px;border-color:#e6e6e6;margin-bottom:1.25em;padding:1.25em;background:#fff;-webkit-border-radius:4px;border-radius:4px}
+.exampleblock>.content>:first-child{margin-top:0}
+.exampleblock>.content>:last-child{margin-bottom:0}
+.sidebarblock{border-style:solid;border-width:1px;border-color:#e0e0dc;margin-bottom:1.25em;padding:1.25em;background:#f8f8f7;-webkit-border-radius:4px;border-radius:4px}
+.sidebarblock>:first-child{margin-top:0}
+.sidebarblock>:last-child{margin-bottom:0}
+.sidebarblock>.content>.title{color:#7a2518;margin-top:0;text-align:center}
+.exampleblock>.content>:last-child>:last-child,.exampleblock>.content .olist>ol>li:last-child>:last-child,.exampleblock>.content .ulist>ul>li:last-child>:last-child,.exampleblock>.content .qlist>ol>li:last-child>:last-child,.sidebarblock>.content>:last-child>:last-child,.sidebarblock>.content .olist>ol>li:last-child>:last-child,.sidebarblock>.content .ulist>ul>li:last-child>:last-child,.sidebarblock>.content .qlist>ol>li:last-child>:last-child{margin-bottom:0}
+.literalblock pre,.listingblock pre:not(.highlight),.listingblock pre[class="highlight"],.listingblock pre[class^="highlight "],.listingblock pre.CodeRay,.listingblock pre.prettyprint{background:#f7f7f8}
+.sidebarblock .literalblock pre,.sidebarblock .listingblock pre:not(.highlight),.sidebarblock .listingblock pre[class="highlight"],.sidebarblock .listingblock pre[class^="highlight "],.sidebarblock .listingblock pre.CodeRay,.sidebarblock .listingblock pre.prettyprint{background:#f2f1f1}
+.literalblock pre,.literalblock pre[class],.listingblock pre,.listingblock pre[class]{-webkit-border-radius:4px;border-radius:4px;word-wrap:break-word;padding:1em;font-size:.8125em}
+.literalblock pre.nowrap,.literalblock pre[class].nowrap,.listingblock pre.nowrap,.listingblock pre[class].nowrap{overflow-x:auto;white-space:pre;word-wrap:normal}
+@media only screen and (min-width:768px){.literalblock pre,.literalblock pre[class],.listingblock pre,.listingblock pre[class]{font-size:.90625em}}
+@media only screen and (min-width:1280px){.literalblock pre,.literalblock pre[class],.listingblock pre,.listingblock pre[class]{font-size:1em}}
+.literalblock.output pre{color:#f7f7f8;background-color:rgba(0,0,0,.9)}
+.listingblock pre.highlightjs{padding:0}
+.listingblock pre.highlightjs>code{padding:1em;-webkit-border-radius:4px;border-radius:4px}
+.listingblock pre.prettyprint{border-width:0}
+.listingblock>.content{position:relative}
+.listingblock code[data-lang]:before{display:none;content:attr(data-lang);position:absolute;font-size:.75em;top:.425rem;right:.5rem;line-height:1;text-transform:uppercase;color:#999}
+.listingblock:hover code[data-lang]:before{display:block}
+.listingblock.terminal pre .command:before{content:attr(data-prompt);padding-right:.5em;color:#999}
+.listingblock.terminal pre .command:not([data-prompt]):before{content:"$"}
+table.pyhltable{border-collapse:separate;border:0;margin-bottom:0;background:none}
+table.pyhltable td{vertical-align:top;padding-top:0;padding-bottom:0;line-height:1.45}
+table.pyhltable td.code{padding-left:.75em;padding-right:0}
+pre.pygments .lineno,table.pyhltable td:not(.code){color:#999;padding-left:0;padding-right:.5em;border-right:1px solid #ddddd8}
+pre.pygments .lineno{display:inline-block;margin-right:.25em}
+table.pyhltable .linenodiv{background:none!important;padding-right:0!important}
+.quoteblock{margin:0 1em 1.25em 1.5em;display:table}
+.quoteblock>.title{margin-left:-1.5em;margin-bottom:.75em}
+.quoteblock blockquote,.quoteblock blockquote p{color:rgba(0,0,0,.85);font-size:1.15rem;line-height:1.75;word-spacing:.1em;letter-spacing:0;font-style:italic;text-align:justify}
+.quoteblock blockquote{margin:0;padding:0;border:0}
+.quoteblock blockquote:before{content:"\201c";float:left;font-size:2.75em;font-weight:bold;line-height:.6em;margin-left:-.6em;color:#7a2518;text-shadow:0 1px 2px rgba(0,0,0,.1)}
+.quoteblock blockquote>.paragraph:last-child p{margin-bottom:0}
+.quoteblock .attribution{margin-top:.5em;margin-right:.5ex;text-align:right}
+.quoteblock .quoteblock{margin-left:0;margin-right:0;padding:.5em 0;border-left:3px solid rgba(0,0,0,.6)}
+.quoteblock .quoteblock blockquote{padding:0 0 0 .75em}
+.quoteblock .quoteblock blockquote:before{display:none}
+.verseblock{margin:0 1em 1.25em 1em}
+.verseblock pre{font-family:"Open Sans","DejaVu Sans",sans;font-size:1.15rem;color:rgba(0,0,0,.85);font-weight:300;text-rendering:optimizeLegibility}
+.verseblock pre strong{font-weight:400}
+.verseblock .attribution{margin-top:1.25rem;margin-left:.5ex}
+.quoteblock .attribution,.verseblock .attribution{font-size:.9375em;line-height:1.45;font-style:italic}
+.quoteblock .attribution br,.verseblock .attribution br{display:none}
+.quoteblock .attribution cite,.verseblock .attribution cite{display:block;letter-spacing:-.025em;color:rgba(0,0,0,.6)}
+.quoteblock.abstract{margin:0 0 1.25em 0;display:block}
+.quoteblock.abstract blockquote,.quoteblock.abstract blockquote p{text-align:left;word-spacing:0}
+.quoteblock.abstract blockquote:before,.quoteblock.abstract blockquote p:first-of-type:before{display:none}
+table.tableblock{max-width:100%;border-collapse:separate}
+table.tableblock td>.paragraph:last-child p>p:last-child,table.tableblock th>p:last-child,table.tableblock td>p:last-child{margin-bottom:0}
+table.tableblock,th.tableblock,td.tableblock{border:0 solid #dedede}
+table.grid-all th.tableblock,table.grid-all td.tableblock{border-width:0 1px 1px 0}
+table.grid-all tfoot>tr>th.tableblock,table.grid-all tfoot>tr>td.tableblock{border-width:1px 1px 0 0}
+table.grid-cols th.tableblock,table.grid-cols td.tableblock{border-width:0 1px 0 0}
+table.grid-all *>tr>.tableblock:last-child,table.grid-cols *>tr>.tableblock:last-child{border-right-width:0}
+table.grid-rows th.tableblock,table.grid-rows td.tableblock{border-width:0 0 1px 0}
+table.grid-all tbody>tr:last-child>th.tableblock,table.grid-all tbody>tr:last-child>td.tableblock,table.grid-all thead:last-child>tr>th.tableblock,table.grid-rows tbody>tr:last-child>th.tableblock,table.grid-rows tbody>tr:last-child>td.tableblock,table.grid-rows thead:last-child>tr>th.tableblock{border-bottom-width:0}
+table.grid-rows tfoot>tr>th.tableblock,table.grid-rows tfoot>tr>td.tableblock{border-width:1px 0 0 0}
+table.frame-all{border-width:1px}
+table.frame-sides{border-width:0 1px}
+table.frame-topbot{border-width:1px 0}
+th.halign-left,td.halign-left{text-align:left}
+th.halign-right,td.halign-right{text-align:right}
+th.halign-center,td.halign-center{text-align:center}
+th.valign-top,td.valign-top{vertical-align:top}
+th.valign-bottom,td.valign-bottom{vertical-align:bottom}
+th.valign-middle,td.valign-middle{vertical-align:middle}
+table thead th,table tfoot th{font-weight:bold}
+tbody tr th{display:table-cell;line-height:1.6;background:#f7f8f7}
+tbody tr th,tbody tr th p,tfoot tr th,tfoot tr th p{color:rgba(0,0,0,.8);font-weight:bold}
+p.tableblock>code:only-child{background:none;padding:0}
+p.tableblock{font-size:1em}
+td>div.verse{white-space:pre}
+ol{margin-left:1.75em}
+ul li ol{margin-left:1.5em}
+dl dd{margin-left:1.125em}
+dl dd:last-child,dl dd:last-child>:last-child{margin-bottom:0}
+ol>li p,ul>li p,ul dd,ol dd,.olist .olist,.ulist .ulist,.ulist .olist,.olist .ulist{margin-bottom:.625em}
+ul.unstyled,ol.unnumbered,ul.checklist,ul.none{list-style-type:none}
+ul.unstyled,ol.unnumbered,ul.checklist{margin-left:.625em}
+ul.checklist li>p:first-child>.fa-square-o:first-child,ul.checklist li>p:first-child>.fa-check-square-o:first-child{width:1em;font-size:.85em}
+ul.checklist li>p:first-child>input[type="checkbox"]:first-child{width:1em;position:relative;top:1px}
+ul.inline{margin:0 auto .625em auto;margin-left:-1.375em;margin-right:0;padding:0;list-style:none;overflow:hidden}
+ul.inline>li{list-style:none;float:left;margin-left:1.375em;display:block}
+ul.inline>li>*{display:block}
+.unstyled dl dt{font-weight:400;font-style:normal}
+ol.arabic{list-style-type:decimal}
+ol.decimal{list-style-type:decimal-leading-zero}
+ol.loweralpha{list-style-type:lower-alpha}
+ol.upperalpha{list-style-type:upper-alpha}
+ol.lowerroman{list-style-type:lower-roman}
+ol.upperroman{list-style-type:upper-roman}
+ol.lowergreek{list-style-type:lower-greek}
+.hdlist>table,.colist>table{border:0;background:none}
+.hdlist>table>tbody>tr,.colist>table>tbody>tr{background:none}
+td.hdlist1,td.hdlist2{vertical-align:top;padding:0 .625em}
+td.hdlist1{font-weight:bold;padding-bottom:1.25em}
+.literalblock+.colist,.listingblock+.colist{margin-top:-.5em}
+.colist>table tr>td:first-of-type{padding:0 .75em;line-height:1}
+.colist>table tr>td:last-of-type{padding:.25em 0}
+.thumb,.th{line-height:0;display:inline-block;border:solid 4px #fff;-webkit-box-shadow:0 0 0 1px #ddd;box-shadow:0 0 0 1px #ddd}
+.imageblock.left,.imageblock[style*="float: left"]{margin:.25em .625em 1.25em 0}
+.imageblock.right,.imageblock[style*="float: right"]{margin:.25em 0 1.25em .625em}
+.imageblock>.title{margin-bottom:0}
+.imageblock.thumb,.imageblock.th{border-width:6px}
+.imageblock.thumb>.title,.imageblock.th>.title{padding:0 .125em}
+.image.left,.image.right{margin-top:.25em;margin-bottom:.25em;display:inline-block;line-height:0}
+.image.left{margin-right:.625em}
+.image.right{margin-left:.625em}
+a.image{text-decoration:none;display:inline-block}
+a.image object{pointer-events:none}
+sup.footnote,sup.footnoteref{font-size:.875em;position:static;vertical-align:super}
+sup.footnote a,sup.footnoteref a{text-decoration:none}
+sup.footnote a:active,sup.footnoteref a:active{text-decoration:underline}
+#footnotes{padding-top:.75em;padding-bottom:.75em;margin-bottom:.625em}
+#footnotes hr{width:20%;min-width:6.25em;margin:-.25em 0 .75em 0;border-width:1px 0 0 0}
+#footnotes .footnote{padding:0 .375em 0 .225em;line-height:1.3334;font-size:.875em;margin-left:1.2em;text-indent:-1.05em;margin-bottom:.2em}
+#footnotes .footnote a:first-of-type{font-weight:bold;text-decoration:none}
+#footnotes .footnote:last-of-type{margin-bottom:0}
+#content #footnotes{margin-top:-.625em;margin-bottom:0;padding:.75em 0}
+.gist .file-data>table{border:0;background:#fff;width:100%;margin-bottom:0}
+.gist .file-data>table td.line-data{width:99%}
+div.unbreakable{page-break-inside:avoid}
+.big{font-size:larger}
+.small{font-size:smaller}
+.underline{text-decoration:underline}
+.overline{text-decoration:overline}
+.line-through{text-decoration:line-through}
+.aqua{color:#00bfbf}
+.aqua-background{background-color:#00fafa}
+.black{color:#000}
+.black-background{background-color:#000}
+.blue{color:#0000bf}
+.blue-background{background-color:#0000fa}
+.fuchsia{color:#bf00bf}
+.fuchsia-background{background-color:#fa00fa}
+.gray{color:#606060}
+.gray-background{background-color:#7d7d7d}
+.green{color:#006000}
+.green-background{background-color:#007d00}
+.lime{color:#00bf00}
+.lime-background{background-color:#00fa00}
+.maroon{color:#600000}
+.maroon-background{background-color:#7d0000}
+.navy{color:#000060}
+.navy-background{background-color:#00007d}
+.olive{color:#606000}
+.olive-background{background-color:#7d7d00}
+.purple{color:#600060}
+.purple-background{background-color:#7d007d}
+.red{color:#bf0000}
+.red-background{background-color:#fa0000}
+.silver{color:#909090}
+.silver-background{background-color:#bcbcbc}
+.teal{color:#006060}
+.teal-background{background-color:#007d7d}
+.white{color:#bfbfbf}
+.white-background{background-color:#fafafa}
+.yellow{color:#bfbf00}
+.yellow-background{background-color:#fafa00}
+span.icon>.fa{cursor:default}
+.admonitionblock td.icon [class^="fa icon-"]{font-size:2.5em;text-shadow:1px 1px 2px rgba(0,0,0,.5);cursor:default}
+.admonitionblock td.icon .icon-note:before{content:"\f05a";color:#19407c}
+.admonitionblock td.icon .icon-tip:before{content:"\f0eb";text-shadow:1px 1px 2px rgba(155,155,0,.8);color:#111}
+.admonitionblock td.icon .icon-warning:before{content:"\f071";color:#bf6900}
+.admonitionblock td.icon .icon-caution:before{content:"\f06d";color:#bf3400}
+.admonitionblock td.icon .icon-important:before{content:"\f06a";color:#bf0000}
+.conum[data-value]{display:inline-block;color:#fff!important;background-color:rgba(0,0,0,.8);-webkit-border-radius:100px;border-radius:100px;text-align:center;font-size:.75em;width:1.67em;height:1.67em;line-height:1.67em;font-family:"Open Sans","DejaVu Sans",sans-serif;font-style:normal;font-weight:bold}
+.conum[data-value] *{color:#fff!important}
+.conum[data-value]+b{display:none}
+.conum[data-value]:after{content:attr(data-value)}
+pre .conum[data-value]{position:relative;top:-.125em}
+b.conum *{color:inherit!important}
+.conum:not([data-value]):empty{display:none}
+dt,th.tableblock,td.content,div.footnote{text-rendering:optimizeLegibility}
+h1,h2,p,td.content,span.alt{letter-spacing:-.01em}
+p strong,td.content strong,div.footnote strong{letter-spacing:-.005em}
+p,blockquote,dt,td.content,span.alt{font-size:1.0625rem}
+p{margin-bottom:1.25rem}
+.sidebarblock p,.sidebarblock dt,.sidebarblock td.content,p.tableblock{font-size:1em}
+.exampleblock>.content{background-color:#fffef7;border-color:#e0e0dc;-webkit-box-shadow:0 1px 4px #e0e0dc;box-shadow:0 1px 4px #e0e0dc}
+.print-only{display:none!important}
+@media print{@page{margin:1.25cm .75cm}
+*{-webkit-box-shadow:none!important;box-shadow:none!important;text-shadow:none!important}
+a{color:inherit!important;text-decoration:underline!important}
+a.bare,a[href^="#"],a[href^="mailto:"]{text-decoration:none!important}
+a[href^="http:"]:not(.bare):after,a[href^="https:"]:not(.bare):after{content:"(" attr(href) ")";display:inline-block;font-size:.875em;padding-left:.25em}
+abbr[title]:after{content:" (" attr(title) ")"}
+pre,blockquote,tr,img,object,svg{page-break-inside:avoid}
+thead{display:table-header-group}
+svg{max-width:100%}
+p,blockquote,dt,td.content{font-size:1em;orphans:3;widows:3}
+h2,h3,#toctitle,.sidebarblock>.content>.title{page-break-after:avoid}
+#toc,.sidebarblock,.exampleblock>.content{background:none!important}
+#toc{border-bottom:1px solid #ddddd8!important;padding-bottom:0!important}
+.sect1{padding-bottom:0!important}
+.sect1+.sect1{border:0!important}
+#header>h1:first-child{margin-top:1.25rem}
+body.book #header{text-align:center}
+body.book #header>h1:first-child{border:0!important;margin:2.5em 0 1em 0}
+body.book #header .details{border:0!important;display:block;padding:0!important}
+body.book #header .details span:first-child{margin-left:0!important}
+body.book #header .details br{display:block}
+body.book #header .details br+span:before{content:none!important}
+body.book #toc{border:0!important;text-align:left!important;padding:0!important;margin:0!important}
+body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-break-before:always}
+.listingblock code[data-lang]:before{display:block}
+#footer{background:none!important;padding:0 .9375em}
+#footer-text{color:rgba(0,0,0,.6)!important;font-size:.9em}
+.hide-on-print{display:none!important}
+.print-only{display:block!important}
+.hide-for-print{display:none!important}
+.show-for-print{display:inherit!important}}
+</style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.6.3/css/font-awesome.min.css">
+<style>
+/* Stylesheet for CodeRay to match GitHub theme | MIT License | http://foundation.zurb.com */
+/*pre.CodeRay {background-color:#f7f7f8;}*/
+.CodeRay .line-numbers{border-right:1px solid #d8d8d8;padding:0 0.5em 0 .25em}
+.CodeRay span.line-numbers{display:inline-block;margin-right:.5em;color:rgba(0,0,0,.3)}
+.CodeRay .line-numbers strong{color:rgba(0,0,0,.4)}
+table.CodeRay{border-collapse:separate;border-spacing:0;margin-bottom:0;border:0;background:none}
+table.CodeRay td{vertical-align: top;line-height:1.45}
+table.CodeRay td.line-numbers{text-align:right}
+table.CodeRay td.line-numbers>pre{padding:0;color:rgba(0,0,0,.3)}
+table.CodeRay td.code{padding:0 0 0 .5em}
+table.CodeRay td.code>pre{padding:0}
+.CodeRay .debug{color:#fff !important;background:#000080 !important}
+.CodeRay .annotation{color:#007}
+.CodeRay .attribute-name{color:#000080}
+.CodeRay .attribute-value{color:#700}
+.CodeRay .binary{color:#509}
+.CodeRay .comment{color:#998;font-style:italic}
+.CodeRay .char{color:#04d}
+.CodeRay .char .content{color:#04d}
+.CodeRay .char .delimiter{color:#039}
+.CodeRay .class{color:#458;font-weight:bold}
+.CodeRay .complex{color:#a08}
+.CodeRay .constant,.CodeRay .predefined-constant{color:#008080}
+.CodeRay .color{color:#099}
+.CodeRay .class-variable{color:#369}
+.CodeRay .decorator{color:#b0b}
+.CodeRay .definition{color:#099}
+.CodeRay .delimiter{color:#000}
+.CodeRay .doc{color:#970}
+.CodeRay .doctype{color:#34b}
+.CodeRay .doc-string{color:#d42}
+.CodeRay .escape{color:#666}
+.CodeRay .entity{color:#800}
+.CodeRay .error{color:#808}
+.CodeRay .exception{color:inherit}
+.CodeRay .filename{color:#099}
+.CodeRay .function{color:#900;font-weight:bold}
+.CodeRay .global-variable{color:#008080}
+.CodeRay .hex{color:#058}
+.CodeRay .integer,.CodeRay .float{color:#099}
+.CodeRay .include{color:#555}
+.CodeRay .inline{color:#000}
+.CodeRay .inline .inline{background:#ccc}
+.CodeRay .inline .inline .inline{background:#bbb}
+.CodeRay .inline .inline-delimiter{color:#d14}
+.CodeRay .inline-delimiter{color:#d14}
+.CodeRay .important{color:#555;font-weight:bold}
+.CodeRay .interpreted{color:#b2b}
+.CodeRay .instance-variable{color:#008080}
+.CodeRay .label{color:#970}
+.CodeRay .local-variable{color:#963}
+.CodeRay .octal{color:#40e}
+.CodeRay .predefined{color:#369}
+.CodeRay .preprocessor{color:#579}
+.CodeRay .pseudo-class{color:#555}
+.CodeRay .directive{font-weight:bold}
+.CodeRay .type{font-weight:bold}
+.CodeRay .predefined-type{color:inherit}
+.CodeRay .reserved,.CodeRay .keyword {color:#000;font-weight:bold}
+.CodeRay .key{color:#808}
+.CodeRay .key .delimiter{color:#606}
+.CodeRay .key .char{color:#80f}
+.CodeRay .value{color:#088}
+.CodeRay .regexp .delimiter{color:#808}
+.CodeRay .regexp .content{color:#808}
+.CodeRay .regexp .modifier{color:#808}
+.CodeRay .regexp .char{color:#d14}
+.CodeRay .regexp .function{color:#404;font-weight:bold}
+.CodeRay .string{color:#d20}
+.CodeRay .string .string .string{background:#ffd0d0}
+.CodeRay .string .content{color:#d14}
+.CodeRay .string .char{color:#d14}
+.CodeRay .string .delimiter{color:#d14}
+.CodeRay .shell{color:#d14}
+.CodeRay .shell .delimiter{color:#d14}
+.CodeRay .symbol{color:#990073}
+.CodeRay .symbol .content{color:#a60}
+.CodeRay .symbol .delimiter{color:#630}
+.CodeRay .tag{color:#008080}
+.CodeRay .tag-special{color:#d70}
+.CodeRay .variable{color:#036}
+.CodeRay .insert{background:#afa}
+.CodeRay .delete{background:#faa}
+.CodeRay .change{color:#aaf;background:#007}
+.CodeRay .head{color:#f8f;background:#505}
+.CodeRay .insert .insert{color:#080}
+.CodeRay .delete .delete{color:#800}
+.CodeRay .change .change{color:#66f}
+.CodeRay .head .head{color:#f4f}
+</style>
+</head>
+<body class="book toc2 toc-left">
+<div id="earlier-niord-note" role="note" style="margin:0;padding:10px 16px;background:#fff8dc;border-bottom:1px solid #d9c36a;color:#222;font:16px/1.4 Arial,Helvetica,sans-serif;">This is the manual of the earlier Niord, kept as it was last published. The current guide: <a href="../../editor-manual/manual.html" style="color:#0b4f9c;text-decoration:underline;">User Manual for Editors</a>.</div>
+<div id="header">
+<h1>Niord System User Manual for Editors</h1>
+<div id="toc" class="toc2">
+<div id="toctitle">Table of Contents</div>
+<ul class="sectlevel1">
+<li><a href="#introduction">1. Introduction</a></li>
+<li><a href="#editors-manual">2. Editors Manual</a></li>
+<li><a href="#home">3. Home</a>
+<ul class="sectlevel2">
+<li><a href="#out-of-date-warning">3.1. Out-of-Date Warning</a></li>
+<li><a href="#login">3.2. Login</a></li>
+<li><a href="#domain-selection">3.3. Domain Selection</a></li>
+<li><a href="#language-selection">3.4. Language Selection</a></li>
+</ul>
+</li>
+<li><a href="#messages">4. Messages</a>
+<ul class="sectlevel2">
+<li><a href="#view-modes">4.1. View Modes</a></li>
+<li><a href="#message-selection">4.2. Message Selection</a></li>
+<li><a href="#message-filtering">4.3. Message Filtering</a></li>
+<li><a href="#message-actions">4.4. Message Actions</a></li>
+<li><a href="#message-details">4.5. Message Details</a></li>
+<li><a href="#message-tags">4.6. Message Tags</a></li>
+</ul>
+</li>
+<li><a href="#editor">5. Editor</a>
+<ul class="sectlevel2">
+<li><a href="#blank-editor-page">5.1. Blank Editor Page</a></li>
+<li><a href="#edit-editor-page">5.2. Edit Editor Page</a></li>
+<li><a href="#status-editor-page">5.3. Status Editor Page</a></li>
+<li><a href="#comments-editor-page">5.4. Comments Editor Page</a></li>
+<li><a href="#history-editor-page">5.5. History Editor Page</a></li>
+<li><a href="#editor-actions">5.6. Editor Actions</a></li>
+</ul>
+</li>
+<li><a href="#position-editor">6. Position Editor</a>
+<ul class="sectlevel2">
+<li><a href="#geojson">6.1. GeoJSON</a></li>
+<li><a href="#text-editor">6.2. Text Editor</a></li>
+<li><a href="#graphical-editor">6.3. Graphical Editor</a></li>
+</ul>
+</li>
+<li><a href="#message-template-execution">7. Message Template Execution</a>
+<ul class="sectlevel2">
+<li><a href="#template-selection-dialog">7.1. Template Selection Dialog</a></li>
+<li><a href="#template-execution-dialog">7.2. Template Execution Dialog</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</div>
+<div id="content">
+<div id="preamble">
+<div class="sectionbody">
+<div style="page-break-after: always;"></div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="introduction"><a class="anchor" href="#introduction"></a><a class="link" href="#introduction">1. Introduction</a></h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Niord (Nautical Information Directory) is a system for producing and publishing
+Navigational Warnings (<em>NW</em>) and Notices to Mariners T&amp;P (<em>NM</em>).</p>
+</div>
+<div class="paragraph">
+<p>It was originally developed as part of the <a href="http://efficiensea2.org">EfficienSea2</a> EU project
+and subsequently implemented as a production system for the
+<a href="http://www.dma.dk/">Danish Maritime Authority</a>.</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="images/EfficienSea2.png" alt="EfficienSea2" width="200">
+</div>
+</div>
+<div class="paragraph">
+<p>Some of the main features of Niord area:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Niord provides an advanced and highly customizable production system for NW and NM T&amp;P.</p>
+</li>
+<li>
+<p>It includes a plug-in architecture for NW and NM message promulgation via e.g. mailing lists
+and Twitter.</p>
+</li>
+<li>
+<p>Niord also integrates with the <a href="http://maritimecloud.net">Maritime Cloud</a> by defining a
+Maritime Cloud Service Specification and making NW &amp; NM messages accessible via a
+<a href="../public-api/api.html">Public REST API</a></p>
+</li>
+<li>
+<p>The <a href="../public-model/model.html">combined NW &amp; NM message model</a> adopted by Niord has
+been devised to make data future-compatible with the upcoming IHO S-124 specification.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="editors-manual"><a class="anchor" href="#editors-manual"></a><a class="link" href="#editors-manual">2. Editors Manual</a></h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>A user in Niord always works in the context of a <em>current domain</em>.
+Domains are used to separate NW &amp; NM messages into more manageable lists -
+you could e.g. have a domain for NW messages, a domain for NM messages, a domain
+for firing exercises (also NWs), or indeed domains for separate regions with
+separate time-zones, etc.</p>
+</div>
+<div class="paragraph">
+<p>A user has separate roles in each domain. The available roles are:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><em>User</em>: The <em>user</em> role can be assigned to e.g. case officers that should have access
+to see, proof-read and comment on un-published NW and NM messages.</p>
+</li>
+<li>
+<p><em>Editor</em>: Editors compose and manage the life cycle of an NW or NM message.</p>
+</li>
+<li>
+<p><em>Admin</em>: An administrator of a domain will have additional access to e.g. manage the base data
+(sea charts, publications, etc.) of the Niord system.</p>
+</li>
+<li>
+<p><em>Sysadmin</em>: A very special role that should be held only by the person(s) actually setting
+up and managing the Niord system.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>The roles listed above are hierarchical in the sense that a <em>sysadmin</em> can do anything an <em>admin</em>
+can do, who in turn can do anything an <em>editor</em> can do, and so forth.</p>
+</div>
+<div class="paragraph">
+<p>This document serves as a user manual for <em>editors</em> of a domain.</p>
+</div>
+<div class="admonitionblock caution">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-caution" title="Caution"></i>
+</td>
+<td class="content">
+Please use a newish Chrome, Safari or Firefox browser when using Niord.
+</td>
+</tr>
+</table>
+</div>
+<div style="page-break-after: always;"></div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="home"><a class="anchor" href="#home"></a><a class="link" href="#home">3. Home</a></h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The <em>Home</em> page of Niord is little more than a splash screen that displays a map with
+the list of in-force NW and NM messages of the currently selected domain.</p>
+</div>
+<div class="paragraph">
+<p>The page shares its main menu (top) with all other pages.
+This chapter details the common functionality of the Niord system, such as log-in,
+domain and language selection; all accessible via the main menu.</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="images/Home.png" alt="Home" width="600">
+</div>
+</div>
+<div class="sect2">
+<h3 id="out-of-date-warning"><a class="anchor" href="#out-of-date-warning"></a><a class="link" href="#out-of-date-warning">3.1. Out-of-Date Warning</a></h3>
+<div class="paragraph">
+<p>To provide a better user experience, Niord make use of the
+<a href="https://en.wikipedia.org/wiki/Cache_manifest_in_HTML5">HTML 5 Application Cache</a> to store a local copy
+of the Niord web application in the browser.</p>
+</div>
+<div class="paragraph">
+<p>If Niord has been updated, and the locally cached version of the web application is out-of-date, the user
+will see the following error message on the <em>Home</em> page:</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="images/NiordOutOfDate.png" alt="Out-of-date Warning" width="300">
+</div>
+</div>
+<div class="paragraph">
+<p>Depending on the type of web browser, the user should clear her local browser cache and reload the Niord website.
+In e.g. Chrome, use Ctrl-F5 and restart Chrome. In Firefox, you can remove the out-dated local copy under
+Preferences &#8594; Advanced &#8594; Network &#8594; Offline Web Content and User Data.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="login"><a class="anchor" href="#login"></a><a class="link" href="#login">3.2. Login</a></h3>
+<div class="paragraph">
+<p>Prior to logging in to Niord, the user should contact a Niord administrator to ensure
+that she is a registered user and has the proper roles assigned for the respective domains.</p>
+</div>
+<div class="paragraph">
+<p>In order to log in, click the <em>Login</em> link of the main menu, or the <em>Login</em> button of the
+Home page.</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="images/Log-In.png" alt="Login" width="400">
+</div>
+</div>
+<div class="paragraph">
+<p>The actual login mechanism is configured by a Niord system administrator. The set-up used
+by the Danish Maritime Authority (DMA) is as follows:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>When the user is an employee working within the DMA network (either <em>in situ</em> or via VPN),
+she can click the "DMA" button on the login page.
+Since Niord is integrated with the DMA ADFS, the user
+may then use the usual DMA work place credentials for authentication.</p>
+</li>
+<li>
+<p>Outside the DMA network, or indeed for Niord users that are not DMA employees, the user
+can log in using a pre-assigned username and password.
+For added security, the user will subsequently be asked for a <em>one-time code</em>
+as provided by the <em>Google Authenticator</em> App on their mobile phone.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Once the user has successfully logged in, the main menu <em>Login</em> link will be replaced with
+a user menu, containing the options to log out and edit the user profile - including setting
+a new password.</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="images/ProfileMenu.png" alt="Profile Menu" width="200">
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="domain-selection"><a class="anchor" href="#domain-selection"></a><a class="link" href="#domain-selection">3.3. Domain Selection</a></h3>
+<div class="paragraph">
+<p>As described in the <a href="#editors-manual">Editors Manual</a> section, you always work within a current <em>domain</em> in Niord.
+The current domain is selected from the domain menu:</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="images/DomainMenu.png" alt="Domain Menu" width="200">
+</div>
+</div>
+<div class="paragraph">
+<p>Next to each domain name, there is a symbol that indicates if the user can edit messages of that
+domain (pencil symbol), or only view public messages (eye symbol).</p>
+</div>
+<div class="paragraph">
+<p>The current domain selection is stored in a cookie in the web-browser, and so, will also be
+the selected domain next time the user access Niord.</p>
+</div>
+<div class="paragraph">
+<p>To make the current domain selection more visible to the user, each domain is assigned a colour
+that is displayed in the main menu (green for NM in this example).</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="language-selection"><a class="anchor" href="#language-selection"></a><a class="link" href="#language-selection">3.4. Language Selection</a></h3>
+<div class="paragraph">
+<p>Niord can be configured to support any number of website languages (i.e. the language used for
+menus, text and labels in the Niord website) and any number of NW-NM message
+model languages (i.e. the languages that the produced NW and NM messages include).
+Typically, however, a Niord system supports two languages; the local language and English.</p>
+</div>
+<div class="paragraph">
+<p>The currently selected website language is selected from the Language menu:</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="images/LanguageMenu.png" alt="Language Menu" width="200">
+</div>
+</div>
+<div class="paragraph">
+<p>As with the current domain selection, the current language selection is stored in a cookie
+in the web-browser, and so, will also be the selected language next time the user access Niord.</p>
+</div>
+<div style="page-break-after: always;"></div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="messages"><a class="anchor" href="#messages"></a><a class="link" href="#messages">4. Messages</a></h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The <em>Messages</em> page of Niord is always accessible via the main menu. It lists the NW and NM
+messages of the system according to the selected filter criteria, sorting and view mode.</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="images/Messages.png" alt="Messages" width="600">
+</div>
+</div>
+<div class="sect2">
+<h3 id="view-modes"><a class="anchor" href="#view-modes"></a><a class="link" href="#view-modes">4.1. View Modes</a></h3>
+<div class="paragraph">
+<p>The current selection of messages can be displayed in four different view modes:
+<em>Table</em>, <em>Grid</em>, <em>Details</em> and <em>Map</em>, any of which may be selected in the
+Messages sub-menu.</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="images/ViewModes.png" alt="Messages" width="300">
+</div>
+</div>
+<div class="sect3">
+<h4 id="table-view-mode"><a class="anchor" href="#table-view-mode"></a><a class="link" href="#table-view-mode">4.1.1. Table View Mode</a></h4>
+<div class="paragraph">
+<p>The default view mode is the <em>Table</em> view mode, where the filtered list of messages is
+presented in a compact table-like list. See example above.</p>
+</div>
+<div class="paragraph">
+<p>The user can easily sort the message list by either message ID, date or area by clicking
+the respective column name in the header row. Click the same header name to toggle
+between ascending and descending sort order.</p>
+</div>
+<div class="paragraph">
+<p>The date column can either display the publish dates, the event dates or the follow-up dates
+of the messages. Click the ellipsis in the header menu to switch between the date types.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="grid-view-mode"><a class="anchor" href="#grid-view-mode"></a><a class="link" href="#grid-view-mode">4.1.2. Grid View Mode</a></h4>
+<div class="paragraph">
+<p>When selecting the <em>Grid</em> view mode, messages are listed in a semi-compact fashion with an
+auto-generated thumbnail image for each message.</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="images/GridViewMode.png" alt="Grid View Mode" width="600">
+</div>
+</div>
+</div>
+<div class="sect3">
+<h4 id="details-view-mode"><a class="anchor" href="#details-view-mode"></a><a class="link" href="#details-view-mode">4.1.3. Details View Mode</a></h4>
+<div class="paragraph">
+<p>In the the <em>Details</em> view mode, each message is listed in detail, similarly to when
+a message is displayed in the <a href="#message-details">Message Details</a> dialog.</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="images/DetailsViewMode.png" alt="Details View Mode" width="600">
+</div>
+</div>
+</div>
+<div class="sect3">
+<h4 id="map-view-mode"><a class="anchor" href="#map-view-mode"></a><a class="link" href="#map-view-mode">4.1.4. Map View Mode</a></h4>
+<div class="paragraph">
+<p>In the <em>Map</em> view mode, all messages are displayed in a map. The list of messages will always be
+filtered according to the current bounding box of the map.</p>
+</div>
+<div class="paragraph">
+<p>There is a <em>Search Result</em> panel in the top-left part of the map which contains a compact textual listing
+of the current set of messages.
+By default, this panel is collapsed, but the user may click the toggle-expand/collapse button in the
+panel header to show/hide the message list.</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="images/MapViewMode.png" alt="Map View Mode" width="600">
+</div>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="message-selection"><a class="anchor" href="#message-selection"></a><a class="link" href="#message-selection">4.2. Message Selection</a></h3>
+<div class="paragraph">
+<p>Irrespective of the view mode, each message of a messages list can be <em>selected</em> by clicking
+the <span class="image"><img src="images/SelectionButton.png" alt="Selection" width="20"></span> selection icon. And de-selected by clicking the icon again.</p>
+</div>
+<div class="paragraph">
+<p>The current message selection is available at the <em>Selection</em> sub-page:</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="images/MessageSelection.png" alt="Message Selection" width="600">
+</div>
+</div>
+<div class="paragraph">
+<p>The selection list is persistent throughout the browser session, in the sense that you can
+perform multiple message searches, and thus build up the selection list as appropriate.</p>
+</div>
+<div class="paragraph">
+<p>The purpose of supporting message selection, is to be able to perform certain actions on a
+more specific set of messages than those matching the current filtering criteria.
+Actions that can be applied to a selected set of messages include printing PDF reports,
+sending e-mails with messages, assigning messages to (and removing from) message tags, etc.
+These actions are detailed in the <a href="#message-actions">Message Actions</a> section.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="message-filtering"><a class="anchor" href="#message-filtering"></a><a class="link" href="#message-filtering">4.3. Message Filtering</a></h3>
+<div class="paragraph">
+<p>When a user first enters the <em>Messages</em> page, the default set of messages being displayed consists
+of all published (in-force) messages associated with the currently selected domain.</p>
+</div>
+<div class="paragraph">
+<p>The way to search for other types of messages is by applying a combination of message filters,
+available from the <em>Filter</em> menu:</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="images/MessageFiltering.png" alt="Message Filtering" width="600">
+</div>
+</div>
+<div class="paragraph">
+<p>Whenever a message filter is updated, the resulting list of messages will automatically be updated,
+and also, the address (URL) of the browser will be updated, so that you can in effect bookmark a specific
+message filter.</p>
+</div>
+<div class="paragraph">
+<p>The filters will be detailed individually below.</p>
+</div>
+<div class="sect3">
+<h4 id="domain-filter"><a class="anchor" href="#domain-filter"></a><a class="link" href="#domain-filter">4.3.1. Domain Filter</a></h4>
+<div class="imageblock">
+<div class="content">
+<img src="images/MessageFilterDomain.png" alt="Domain Filter" width="240">
+</div>
+</div>
+<div class="paragraph">
+<p>The <em>Domain</em> filter allows the user to search messages of another domain without switching the current
+domain selection. This is very useful, if you e.g. wish to base a new Notice to Mariner on a copy of
+an existing Navigational Warning.</p>
+</div>
+<div class="paragraph">
+<p>As an important security constraint, when filtering on messages from a different domain only
+public messages will be included in the search result.
+Public messages are those whose status are either <em>Published</em>, <em>Cancelled</em> or <em>Expired</em>.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="message-series-filter"><a class="anchor" href="#message-series-filter"></a><a class="link" href="#message-series-filter">4.3.2. Message Series Filter</a></h4>
+<div class="imageblock">
+<div class="content">
+<img src="images/MessageFilterSeries.png" alt="Mesage Series" width="400">
+</div>
+</div>
+<div class="paragraph">
+<p>The messages of a domain will always be associated with a <em>message series</em> of that domain, which e.g.
+defines the message ID naming and numbering scheme, etc. As an example, an "NW" domain might
+have separate message series for local and coastal navigational warnings.</p>
+</div>
+<div class="paragraph">
+<p>When applying the <em>Message Series</em> filter, the user gets to select which message series of the current
+domain to show messages for.</p>
+</div>
+<div class="paragraph">
+<p>If a domain filter has been applied, as described in the previous section, the user can filter by the
+message series of that domain instead.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="text-filter"><a class="anchor" href="#text-filter"></a><a class="link" href="#text-filter">4.3.3. Text Filter</a></h4>
+<div class="imageblock">
+<div class="content">
+<img src="images/MessageFilterText.png" alt="Text" width="400">
+</div>
+</div>
+<div class="paragraph">
+<p>The <em>Text</em> allows the user to filter across all textual contents of a message, i.e. message title,
+details, areas, categories, charts, ID, etc.</p>
+</div>
+<div class="paragraph">
+<p>The text filter supports a Google-like syntax, as described below:</p>
+</div>
+<table class="tableblock frame-all grid-all spread">
+<colgroup>
+<col style="width: 30%;">
+<col style="width: 70%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Type</th>
+<th class="tableblock halign-left valign-top">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">"light buoy"</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Use quotes to filter on exact sentence matches.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">+light -buoy</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Use + for terms that must be included and - for terms that must be excluded.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Københa*</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Use * for partial term matches.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sect3">
+<h4 id="type-filter"><a class="anchor" href="#type-filter"></a><a class="link" href="#type-filter">4.3.4. Type Filter</a></h4>
+<div class="imageblock">
+<div class="content">
+<img src="images/MessageFilterType.png" alt="Type" width="400">
+</div>
+</div>
+<div class="paragraph">
+<p>The <em>Type</em> filter allows the user to filter on one or more message types.</p>
+</div>
+<div class="paragraph">
+<p>If the current domain supports Navigational Warnings, the types include <em>Local</em>, <em>Coastal</em>,
+<em>Subarea</em> and <em>Navarea</em>. Depending on the system configuration of the domain, only a subset
+of these types may be available.</p>
+</div>
+<div class="paragraph">
+<p>If the current domain supports Notices to Mariners, the types include <em>Preliminary</em>, <em>Temporary</em>,
+<em>Permanent</em> and <em>Miscellaneous</em>. Depending on the system configuration of the domain, only a subset
+of these types may be available.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="status-filter"><a class="anchor" href="#status-filter"></a><a class="link" href="#status-filter">4.3.5. Status Filter</a></h4>
+<div class="imageblock">
+<div class="content">
+<img src="images/MessageFilterStatus.png" alt="Status" width="400">
+</div>
+</div>
+<div class="paragraph">
+<p>By default, the <em>Messages</em> page will display all published (in-force) messages of the current domain.
+The <em>Status</em> filter allows the user to select any combination of statuses to filter on.</p>
+</div>
+<div class="paragraph">
+<p>As an important security constraint, only users with the <em>editor</em> (or <em>admin</em> or <em>sysadmin</em>) role
+can filter on all statuses.</p>
+</div>
+<div class="paragraph">
+<p>Users with a <em>User</em> role, or indeed, users that have not logged in, can only filter on public statuses,
+defined as either <em>Published</em>, <em>Cancelled</em> or <em>Expired</em>.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="tag-filter"><a class="anchor" href="#tag-filter"></a><a class="link" href="#tag-filter">4.3.6. Tag Filter</a></h4>
+<div class="imageblock">
+<div class="content">
+<img src="images/MessageFilterTag.png" alt="Tag" width="400">
+</div>
+</div>
+<div class="paragraph">
+<p><em>Message Tags</em> plays an important role in Niord, as they may be used to persistently group
+sets of messages. A more detailed description can be found in the <a href="#message-tags">Message Tags</a> section.</p>
+</div>
+<div class="paragraph">
+<p>The <em>Tags</em> filter can be used to filter the search result to messages belonging to on one or more message tags.
+Clicking the <span class="image"><img src="images/TagButton.png" alt="Tag" width="20"></span> button will open the Message Tag dialog,
+for easy selection of message tags.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="publication-filter"><a class="anchor" href="#publication-filter"></a><a class="link" href="#publication-filter">4.3.7. Publication Filter</a></h4>
+<div class="imageblock">
+<div class="content">
+<img src="images/MessageFilterPublication.png" alt="Publication" width="400">
+</div>
+</div>
+<div class="paragraph">
+<p>Niord allows administrators to define <em>publications</em> such as weekly Notices to Mariners digests.
+These publications are based on lists of messages. The <em>Publication</em> filter thus allows the user
+to filter on messages belonging to one or more publications.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="promulgation-filter"><a class="anchor" href="#promulgation-filter"></a><a class="link" href="#promulgation-filter">4.3.8. Promulgation Filter</a></h4>
+<div class="imageblock">
+<div class="content">
+<img src="images/MessageFilterPromulgation.png" alt="Promulgation Type" width="400">
+</div>
+</div>
+<div class="paragraph">
+<p>Niord allows system administrators to define <em>promulgation types</em>, such as NAVTEX, SafetyNET
+and Twitter, which may be associated with messages. Please refer to <a href="#promulgation-editor-field">Promulgation Editor Field</a>.
+The <em>Promulgation</em> filter thus allows the user to filter on messages associated with one or more
+promulgation types.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="user-filter"><a class="anchor" href="#user-filter"></a><a class="link" href="#user-filter">4.3.9. User Filter</a></h4>
+<div class="imageblock">
+<div class="content">
+<img src="images/MessageFilterUser.png" alt="User" width="400">
+</div>
+</div>
+<div class="paragraph">
+<p>The <em>User</em> filter allows the user to filter messages on any of the registered users in Niord, and
+whether the selected user originally created a message, has ever updated a message, or indeed, is the
+last person to edit the message.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="comments-filter"><a class="anchor" href="#comments-filter"></a><a class="link" href="#comments-filter">4.3.10. Comments Filter</a></h4>
+<div class="imageblock">
+<div class="content">
+<img src="images/MessageFilterComments.png" alt="Comments" width="400">
+</div>
+</div>
+<div class="paragraph">
+<p>The process of composing a new NW or NM message often involves multiple users that write up the message
+and proof-read it. To aid this process, users may submit new <em>comments</em> to a message,
+and acknowledge existing comments.</p>
+</div>
+<div class="paragraph">
+<p>The <em>Comments</em> filter allows the user to filter on messages with different types of comments, such as
+comments that the user has submitted, unacknowledged comments, and unacknowledged comments by the current user.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="reference-filter"><a class="anchor" href="#reference-filter"></a><a class="link" href="#reference-filter">4.3.11. Reference Filter</a></h4>
+<div class="imageblock">
+<div class="content">
+<img src="images/MessageFilterReference.png" alt="Reference" width="400">
+</div>
+</div>
+<div class="paragraph">
+<p>A message may be associated with a list of <em>references</em> to other messages. The references are typed to
+indicate if the message e.g. represents a "cancellation" of the referenced message, an "updated repetition",
+and so forth.</p>
+</div>
+<div class="paragraph">
+<p>The <em>Reference</em> filter allows the user to search messages by reference hierarchies. The filter consists of
+a <em>message ID</em> field and a numeric <em>Level</em> field.</p>
+</div>
+<div class="paragraph">
+<p>The message specified by the message ID will be the base message of the filter. With a level set to "0"
+only that particular message will be in the search result.</p>
+</div>
+<div class="paragraph">
+<p>If the level is "1", all messages directly referencing the base message or directly referenced from the base
+message will be included.</p>
+</div>
+<div class="paragraph">
+<p>If the level is "2", all messages referencing any of the level "1" messages or referenced from any of
+the level "1" messages will be included.</p>
+</div>
+<div class="paragraph">
+<p>And so forth&#8230;&#8203;</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="chart-filter"><a class="anchor" href="#chart-filter"></a><a class="link" href="#chart-filter">4.3.12. Chart Filter</a></h4>
+<div class="imageblock">
+<div class="content">
+<img src="images/MessageFilterChart.png" alt="Chart" width="400">
+</div>
+</div>
+<div class="paragraph">
+<p>The <em>Chart</em> filter allows the user to filter on messages that are associated with any of a list
+of sea charts.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="area-filter"><a class="anchor" href="#area-filter"></a><a class="link" href="#area-filter">4.3.13. Area Filter</a></h4>
+<div class="imageblock">
+<div class="content">
+<img src="images/MessageFilterArea.png" alt="Area" width="400">
+</div>
+</div>
+<div class="paragraph">
+<p>Areas are defined in a hierarchical tree by administrators.</p>
+</div>
+<div class="paragraph">
+<p>The <em>Area</em> filter allows the user to filter on messages that are associated with any of a list
+of areas including s-areas of the selected areas.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="category-filter"><a class="anchor" href="#category-filter"></a><a class="link" href="#category-filter">4.3.14. Category Filter</a></h4>
+<div class="imageblock">
+<div class="content">
+<img src="images/MessageFilterCategory.png" alt="Category" width="400">
+</div>
+</div>
+<div class="paragraph">
+<p>Categories are defined in a hierarchical tree by administrators.</p>
+</div>
+<div class="paragraph">
+<p>The <em>Category</em> filter allows the user to filter on messages that are associated with any of a list
+of categories including sub-categories of the selected categories.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="date-filter"><a class="anchor" href="#date-filter"></a><a class="link" href="#date-filter">4.3.15. Date Filter</a></h4>
+<div class="imageblock">
+<div class="content">
+<img src="images/MessageFilterDate.png" alt="Date" width="400">
+</div>
+</div>
+<div class="paragraph">
+<p>The <em>Date</em> filter allows the user to filter on date ranges.
+The date type menu has the following options:</p>
+</div>
+<table class="tableblock frame-all grid-all spread">
+<colgroup>
+<col style="width: 30%;">
+<col style="width: 70%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Date Type</th>
+<th class="tableblock halign-left valign-top">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Publish Date</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The publish date interval of a message must overlap the specified date interval.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Publish From</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The message must have been published within the specified date interval.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Event Dates</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The event date intervals of a message must overlap the specified date interval.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Created Date</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The message must have been created within the specified date interval.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Last Updated Date</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The message must have been last updated within the specified date interval.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sect3">
+<h4 id="clear-filter"><a class="anchor" href="#clear-filter"></a><a class="link" href="#clear-filter">4.3.16. Clear Filter</a></h4>
+<div class="paragraph">
+<p>The <em>Clear Filter</em> function of the <em>Filter</em> menu will clear any current filter.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="save-filter"><a class="anchor" href="#save-filter"></a><a class="link" href="#save-filter">4.3.17. Save Filter</a></h4>
+<div class="paragraph">
+<p>The <em>Save Filter</em> function of the <em>Filter</em> menu will allow the user to save often-used filter
+combinations.</p>
+</div>
+<div class="paragraph">
+<p>These saved filters will appear at the top of the <em>Filter</em> menu for easy access.</p>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="message-actions"><a class="anchor" href="#message-actions"></a><a class="link" href="#message-actions">4.4. Message Actions</a></h3>
+<div class="paragraph">
+<p>The <em>Action</em> menu lists the operations that can be performed on the current list of messages, or the
+current selection of messages.</p>
+</div>
+<div class="paragraph">
+<p>The number of actions present in the menu depends on whether any messages are currently selected, and
+whether the user is an editor or administrator.</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="images/MessageActions.png" alt="Message Actions" width="600">
+</div>
+</div>
+<div class="paragraph">
+<p>The actions will be detailed individually below.</p>
+</div>
+<div class="sect3">
+<h4 id="print-messages"><a class="anchor" href="#print-messages"></a><a class="link" href="#print-messages">4.4.1. Print Action</a></h4>
+<div class="imageblock">
+<div class="content">
+<img src="images/PrintDialog.png" alt="Print Dialog" width="300">
+</div>
+</div>
+<div class="paragraph">
+<p>Enacting "Print&#8230;&#8203;" will print the current message list. The print dialog allows
+the user to adjust page size and direction.</p>
+</div>
+<div class="paragraph">
+<p>More importantly, it allows the user to select a print report from the <em>Report</em> menu.
+The set of available reports and their design is configured by a system administrator
+on a per-domain basis.</p>
+</div>
+<div class="paragraph">
+<p>All domains include a "Standard" and a "Draft" report. The "Standard" report will print all
+details of the messages. The "Draft" report will print all language variants of all
+messages including additional fields, that makes the report useful for e.g. proof
+reading messages.</p>
+</div>
+<div class="paragraph">
+<p>Additionally, a domain for Notices to Mariners will typically include reports for
+printing the NM list as a weekly NM digest, and a report for printing the
+active T&amp;P messages.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="print-selection-action"><a class="anchor" href="#print-selection-action"></a><a class="link" href="#print-selection-action">4.4.2. Print Selection Action</a></h4>
+<div class="paragraph">
+<p>Similar to the <a href="#print-messages">Print Action</a>, except that only the current selection of messages get printed.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="report-action"><a class="anchor" href="#report-action"></a><a class="link" href="#report-action">4.4.3. Report Action</a></h4>
+<div class="imageblock">
+<div class="content">
+<img src="images/MailingListReportDialog.png" alt="Mailing List Report Dialog" width="600">
+</div>
+</div>
+<div class="paragraph">
+<p>Niord can be configured to send reports on a scheduled basis to mailing list recipients - please
+refer to the <a href="../admin-manual/manual.html#mailing-lists">Mailing Lists</a> chapter.</p>
+</div>
+<div class="paragraph">
+<p>Sometimes, however, it can be necessary to pull one such report outside its normal schedule.
+The <em>Report</em> action will open a dialog window with a list of all the mailing list reports that
+can be executed on-demand. The user can click the "Execute" button and see the result below.</p>
+</div>
+<div class="paragraph">
+<p>If the result needs to be e.g. printed out, the user can choose the "New Window" function to
+open the result in a separate window.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="e-mail-selection-action"><a class="anchor" href="#e-mail-selection-action"></a><a class="link" href="#e-mail-selection-action">4.4.4. E-mail Selection Action</a></h4>
+<div class="imageblock">
+<div class="content">
+<img src="images/MailDialog.png" alt="Email Dialog" width="400">
+</div>
+</div>
+<div class="paragraph">
+<p>The <em>E-mail Selection</em> action is only available when one or more messages have been selected.
+A dialog will prompt the user to fill out the recipient, email subject and an optional message
+to the recipients.</p>
+</div>
+<div class="paragraph">
+<p>When clicking <em>Send Mail</em>, a mail is constructed and sent along, that contains the details
+of the currently selected messages.</p>
+</div>
+<div class="paragraph">
+<p>The function can be useful when e.g. following up on the work described in a Notice to Mariner.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="add-selection-to-tag-action"><a class="anchor" href="#add-selection-to-tag-action"></a><a class="link" href="#add-selection-to-tag-action">4.4.5. Add Selection to Tag Action</a></h4>
+<div class="paragraph">
+<p>The <em>Add Selection to Tag</em> action is only available when one or more messages have been selected.</p>
+</div>
+<div class="paragraph">
+<p>It will open the Message Tag Dialog and allow the user to select a message tag the
+currently selected messages should be added to.</p>
+</div>
+<div class="paragraph">
+<p>Message Tags are described in detail in the <a href="#message-tags">Message Tags</a> section.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="remove-selection-from-tag-action"><a class="anchor" href="#remove-selection-from-tag-action"></a><a class="link" href="#remove-selection-from-tag-action">4.4.6. Remove Selection from Tag Action</a></h4>
+<div class="paragraph">
+<p>The <em>Remove Selection from Tag</em> action is only available when one or more messages have been selected.</p>
+</div>
+<div class="paragraph">
+<p>It will open the Message Tag Dialog and allow the user to select a message tag the
+currently selected messages should be removed from.</p>
+</div>
+<div class="paragraph">
+<p>Message Tags are described in detail in the <a href="#message-tags">Message Tags</a> section.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="select-all-action"><a class="anchor" href="#select-all-action"></a><a class="link" href="#select-all-action">4.4.7. Select All Action</a></h4>
+<div class="paragraph">
+<p>Will select all messages in the message list. Please refer to the <a href="#message-selection">Message Selection</a> section.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="clear-selection-action"><a class="anchor" href="#clear-selection-action"></a><a class="link" href="#clear-selection-action">4.4.8. Clear Selection Action</a></h4>
+<div class="paragraph">
+<p>Will clear the current message selection. Please refer to the <a href="#message-selection">Message Selection</a> section.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="compare-messages"><a class="anchor" href="#compare-messages"></a><a class="link" href="#compare-messages">4.4.9. Compare Action</a></h4>
+<div class="imageblock">
+<div class="content">
+<img src="images/ComparisonDialog.png" alt="Message Comparison Dialog" width="600">
+</div>
+</div>
+<div class="paragraph">
+<p>The <em>Compare</em> action is only available when precisely two messages have been selected.</p>
+</div>
+<div class="paragraph">
+<p>The <em>Message 1</em> and <em>Message 2</em> fields allows the user to specify the ID of the two messages
+to compare. The ID may either be the <em>short ID</em> of the message (e.g. "NM-077-16") or
+the UID of the message (a system-specific UID that all messages have,
+even unpublished messages).</p>
+</div>
+<div class="paragraph">
+<p>Next, the user may toggle between which language variant to compare.</p>
+</div>
+<div class="paragraph">
+<p>By default, the details of the two selected messages are displayed side-by-side (see above).
+Alternatively, the user can choose to display the textual changes between the messages:</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="images/ComparisonDialogChanges.png" alt="Message Comparison Changes" width="500">
+</div>
+</div>
+<div class="paragraph">
+<p>Colour-coding is used to flag additions (green) a deletions (red) between the two messages.</p>
+</div>
+<div class="paragraph">
+<p>Lastly, the use can choose to inspect the changes of the underlying message data:</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="images/ComparisonDialogData.png" alt="Message Comparison Data" width="500">
+</div>
+</div>
+<div class="paragraph">
+<p>The data-comparison function is somewhat specialized, but also incredible useful, and
+targeted advanced users. Color coding is again applied to flag changed data (yellow),
+added data (green) and removed data (red) between the two messages.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="export-action"><a class="anchor" href="#export-action"></a><a class="link" href="#export-action">4.4.10. Export Action</a></h4>
+<div class="paragraph">
+<p>Enacting the <em>Export</em> action, will export the current message list as a zip-archive.
+The exported zip-archive has a format that is compatible with the <em>Import</em> function
+which is only available to administrators.</p>
+</div>
+<div class="paragraph">
+<p>The exported data will include any files attached to the messages (used primarily by
+Notices to Mariners).</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="export-selection-action"><a class="anchor" href="#export-selection-action"></a><a class="link" href="#export-selection-action">4.4.11. Export Selection Action</a></h4>
+<div class="paragraph">
+<p>The <em>Export Selection</em> action is analogous to the <a href="#export-action">Export Action</a> except that
+it only exports the currently selected list of messages.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="import-action"><a class="anchor" href="#import-action"></a><a class="link" href="#import-action">4.4.12. Import Action</a></h4>
+<div class="imageblock">
+<div class="content">
+<img src="images/ImportDialog.png" alt="Message Import Dialog" width="400">
+</div>
+</div>
+<div class="paragraph">
+<p>The <em>Import</em> action is only available to administrators, as it is quite advanced and disruptive.
+It imports a zip-archive, as generated by the <a href="#export-action">Export Action</a>.</p>
+</div>
+<div class="paragraph">
+<p>The Import dialog options allows the administrator to adjust the behaviour of the import.</p>
+</div>
+<table class="tableblock frame-all grid-all spread">
+<colgroup>
+<col style="width: 30%;">
+<col style="width: 70%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Setting</th>
+<th class="tableblock halign-left valign-top">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">UID Handling</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Either choose to assign new UIDs to the imported messages or preserve the UID of
+the imported messages, but ignore messages that have UIDs that already exist in the system.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Status Handling</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Either force all imported messages to have a <em>Draft</em> status, or preserve
+their exported status.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Base Data Handling</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">If the imported messages reference base data (e.g. areas, categories or
+sea charts) that does not exist in the system, either create the base data, or ignore it.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Message Series Handling</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Either choose to preserve the message series of an imported message
+(if it is valid for the current domain), or force imported messages to use the
+specified message series.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Tag</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">If a message tag is specified, all imported messages will be assigned to it.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sect3">
+<h4 id="update-selection-status-action"><a class="anchor" href="#update-selection-status-action"></a><a class="link" href="#update-selection-status-action">4.4.13. Update Selection Status Action</a></h4>
+<div class="imageblock">
+<div class="content">
+<img src="images/StatusUpdateDialog.png" alt="Status Update Dialog" width="600">
+</div>
+</div>
+<div class="paragraph">
+<p>The <em>Update Selection Status</em> action is only available to administrators, and only if one or more
+messages have been selected.</p>
+</div>
+<div class="paragraph">
+<p>The operation allows the administrator to perform bulk-updates of message statuses, that
+you can normally only perform message-by-message on the Editor Status page.</p>
+</div>
+<div class="paragraph">
+<p>For all the selected messages, there is a <em>New Status</em> menu where the administrator can select
+any of the valid status transitions.</p>
+</div>
+<div class="paragraph">
+<p>All status changes are applied when the "Save Changes" button is clicked.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="sort-area-action"><a class="anchor" href="#sort-area-action"></a><a class="link" href="#sort-area-action">4.4.14. Sort Area Action</a></h4>
+<div class="imageblock">
+<div class="content">
+<img src="images/SortMessagesDialog.png" alt="Sort Messages by Area Dialog" width="600">
+</div>
+</div>
+<div class="paragraph">
+<p>The <em>Sort Area</em> action allows the user to perform fine-grained persistent sorting
+of the messages of a certain area.</p>
+</div>
+<div class="paragraph">
+<p>An alternative way of accessing the <em>Sort Area</em> dialog is by clicking the "Sort&#8230;&#8203;" link
+next to the area name in the message list (when the messages area sorted by area):</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="images/SortAreaLink.png" alt="Sort Messages by Area Link" width="300">
+</div>
+</div>
+<div class="paragraph">
+<p>The sorting of messages by area is a fairly advanced topic. By default, messages adheres to
+the sorting of the area tree, as defined by an administrator:</p>
+</div>
+<div class="imageblock" style="float: left">
+<div class="content">
+<img src="images/AreaTree.png" alt="Sample Area Tree" width="200">
+</div>
+</div>
+<div class="paragraph">
+<p>In this example, "Denmark" is sorted before "Faroe Islands", and within "Denmark", "The Baltic Sea"
+is sorted before "The Sound", etc.</p>
+</div>
+<div class="paragraph">
+<p>However, it is possible to adjust this sorting administratively. So, for instance, all messages
+associated with "The Baltic Sea" or any of its sub-areas will be sorted clockwise around
+the position 54° 30&#8217;N - 012° 00&#8217;E starting at a bearing of 180°.</p>
+</div>
+<div class="paragraph">
+<p>Similarly, all messages associated with "The Sound" or any of its sub-areas will be
+sorted North-to-South.</p>
+</div>
+<div class="paragraph">
+<p>And so forth&#8230;&#8203;</p>
+</div>
+<div class="paragraph">
+<p>This automated sorting of messages by area can then be overridden manually by using
+the <em>Sort Area</em> action.
+Once an area has been selected, all the messages of the area can be re-arranged by dragging a
+message to its proper position using the <span class="image"><img src="images/DragHandle.png" alt="Drag Handle" width="20"></span> drag handle.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="message-list-sort-selection"><a class="anchor" href="#message-list-sort-selection"></a><a class="link" href="#message-list-sort-selection">4.4.15. Message List Sort Selection</a></h4>
+<div class="paragraph">
+<p>The last four items of the <em>Action</em> menu let the user select which message field to sort by.
+This include: <em>Area</em>, <em>ID</em>, <em>Event Dates</em>, <em>Publish Date</em> and <em>Follow-up Date</em>.</p>
+</div>
+<div class="paragraph">
+<p>Choosing the same sort field multiple times, will toggle between ascending and descending order.</p>
+</div>
+<div class="paragraph">
+<p>A small arrow will indicate the current sort field and whether ascending or descending order
+is used.</p>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="message-details"><a class="anchor" href="#message-details"></a><a class="link" href="#message-details">4.5. Message Details</a></h3>
+<div class="imageblock">
+<div class="content">
+<img src="images/MessageDetailsDialog.png" alt="Message Details Dialog" width="600">
+</div>
+</div>
+<div class="paragraph">
+<p>Messages on the <em>Messages</em> page can be inspected in the <em>Message Details Dialog</em>.</p>
+</div>
+<div class="paragraph">
+<p>Depending on the current view mode, the user clicks the message title, the message thumbnail icon,
+or the message map symbol to open the details dialog.</p>
+</div>
+<div class="paragraph">
+<p>In the top of the details dialog, the user can inspect the message positions and areas on a map.
+Below that, the textual details of the message is presented.
+Bottommost, a row of buttons allows the user to navigate the previous/next message in the list,
+to select or de-select the message, and an action menu with message-specific actions.</p>
+</div>
+<div class="paragraph">
+<p>If the user clicks on a referenced message in the message details, the clicked message will be
+presented instead, and the previous/next navigation buttons will change to a "Back" history button.</p>
+</div>
+<div class="paragraph">
+<p>The <em>Action</em> menu will contain <em>Edit</em> and <em>Copy</em> actions, along with some of the actions detailed
+in the <em>Message Actions</em> section that are message specific.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="message-tags"><a class="anchor" href="#message-tags"></a><a class="link" href="#message-tags">4.6. Message Tags</a></h3>
+<div class="imageblock">
+<div class="content">
+<img src="images/MessageTagsDialog.png" alt="Message Tags Dialog" width="600">
+</div>
+</div>
+<div class="paragraph">
+<p><em>Message Tags</em> plays an important role in Niord, as they may be used to persistently group
+and name sets of messages.</p>
+</div>
+<div class="paragraph">
+<p>The <em>Message Tags</em> are used many places, such as in the <a href="#tag-filter">Tag Filter</a>, the <a href="#import-action">Import Action</a> and
+the Publications maintained by administrators.
+Everywhere tags can be selected, the user may click the <span class="image"><img src="images/TagButton.png" alt="Tag" width="20"></span>
+button to open the Message Tag dialog.</p>
+</div>
+<div class="paragraph">
+<p>Message tags can be either <em>Private</em>, <em>Domain</em>-specific or <em>Public</em>. The <em>Private</em> tags
+can only be managed and used by the user that created them, the <em>Domain</em> tags can be
+maintained and used within the domain they belong to, and the <em>Public</em> tags are available
+to all domains.</p>
+</div>
+<div class="paragraph">
+<p>Tags can also be time-limited. When the user creates a new tag, she can specify an expiry
+date of the tag, after which, the tag (but not the associated messages) will be deleted
+automatically.</p>
+</div>
+<div class="paragraph">
+<p>Furthermore, a message tag can be locked or unlocked.
+As an example, the message tag used to group the NM messages of a weekly
+Notices to Mariners publication, should not be modified once the the digest has been published.
+Hence, editors should not be allowed to add or remove messages to and from the message tag.
+And this will be prevented by locking the message tag.
+Only administrators can unlock a locked message tag.</p>
+</div>
+<div style="page-break-after: always;"></div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="editor"><a class="anchor" href="#editor"></a><a class="link" href="#editor">5. Editor</a></h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The <em>Editor</em> page of Niord is accessible for logged in editors via the main menu.</p>
+</div>
+<div class="paragraph">
+<p>It contains sub-pages for creating and editing NW and NM messages, for managing the lifecycle
+of the messages and for submitting comments to a message.</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="images/Editor.png" alt="Editor" width="800">
+</div>
+</div>
+<div class="sect2">
+<h3 id="blank-editor-page"><a class="anchor" href="#blank-editor-page"></a><a class="link" href="#blank-editor-page">5.1. Blank Editor Page</a></h3>
+<div class="paragraph">
+<p>If the user enters the <em>Editor</em> page directly (as opposed to clicking <em>Edit</em> on a message),
+the <em>Edit</em> page looks similar to this:</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="images/BlankEditorPage.png" alt="Blank Editor Page" width="600">
+</div>
+</div>
+<div class="paragraph">
+<p>If the current domain supports Navigational Warnings, there will be a prominent "New NW" button
+for creating a new blank NW message.</p>
+</div>
+<div class="paragraph">
+<p>Similarly, if the current domain supports Notices to Mariners, there will be a prominent
+"New NM" button for creating a new blank NM message.</p>
+</div>
+<div class="paragraph">
+<p>Depending on how the current domain has been set up administratively, there may also be a
+<em>template execution field</em>. Navigational Warnings in particular often follow a very strict
+template for how to write the messages so that they adhere to the standards for MSI, NAVTEX, etc.
+The field thus allows the user to select and execute a template, such as "Light Unlit".
+Message Templates is an extensive topic, covered in greater detail in the
+<a href="#message-template-execution">Message Template Execution</a> section.</p>
+</div>
+<div class="paragraph">
+<p>Lastly, the blank editor page will list the draft messages that the current user has
+recently edited.</p>
+</div>
+<hr>
+</div>
+<div class="sect2">
+<h3 id="edit-editor-page"><a class="anchor" href="#edit-editor-page"></a><a class="link" href="#edit-editor-page">5.2. Edit Editor Page</a></h3>
+<div class="paragraph">
+<p>When the user has created a new NW or NM message, as described in the previous section, or if
+the user clicks <em>Edit</em> on an existing message, the user will enter the <em>Edit</em> editor sub-page,
+which is the main page for actually editing the fields of a message.
+See image in the beginning of the <a href="#editor">Editor</a> chapter.</p>
+</div>
+<div class="sect3">
+<h4 id="general-edit-page-controls"><a class="anchor" href="#general-edit-page-controls"></a><a class="link" href="#general-edit-page-controls">5.2.1. General Edit Page Controls</a></h4>
+<div class="paragraph">
+<p>If the user enters the <em>Edit</em> editor page by clicking <em>Edit</em> on a message in the messages list,
+there will be a "Back to list" button that will return the user to the <em>Messages</em> page with
+the same message filter applied as when entering the <em>Edit</em> page.</p>
+</div>
+<div class="paragraph">
+<p>The "Clear" button will cancel all changes and return the user to the <a href="#blank-editor-page">Blank Editor Page</a>.</p>
+</div>
+<div class="paragraph">
+<p>If the currently edited message has any unsaved changes, there will be a red <em>Save</em> icon
+next to the "Editor" title:</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="images/EditorDirty.png" alt="Dirty Editor Symbol" width="100">
+</div>
+</div>
+<div class="paragraph">
+<p>At the bottom of the page, there is a "Save Message" button and a "Reload Message" button, which
+will respectively save any changes to the message and reload the message whilst discarding any changes.</p>
+</div>
+<div class="paragraph">
+<p>The rest of the <em>Edit</em> page is dedicated to the list of field editors for all the fields
+that make the message being edited.</p>
+</div>
+<div class="paragraph">
+<p>The list of fields is configured administratively per domain and message type. As an example,
+Notices to Mariners will support fields such as "original information", whereas Navigational Warnings
+may have a field for editing its NAVTEX promulgation.</p>
+</div>
+<div class="paragraph">
+<p>In order to conserve space, all editor fields are "collapsed" by default, showing a read-only
+version of the field value in the currently selected language.
+However, clicking at the field title will expand the field and display the field editor in full.
+See example below withe the <em>Areas</em> editor field in collapsed and expanded mode:</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="images/EditorFieldAreasCollapsed.png" alt="Areas Editor Field Collapsed" width="180">
+</div>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="images/EditorFieldAreas.png" alt="Areas Editor Field Expanded" width="600">
+</div>
+</div>
+<div class="paragraph">
+<p>The editor has extensive support for keyboard navigation. The user can use the arrow-up and
+arrow-down key to shift focus from field title to field title. Use arrow-right to expand the
+editor field currently selected, and arrow-left to collapse the field.
+Use tab, respectively shift-tab, to shift focus between the input fields of a field editor.</p>
+</div>
+<div class="paragraph">
+<p>The remainder of this section will describe the individual editor fields one by one.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="orig-information-editor-field"><a class="anchor" href="#orig-information-editor-field"></a><a class="link" href="#orig-information-editor-field">5.2.2. Orig. Information Editor Field</a></h4>
+<div class="imageblock">
+<div class="content">
+<img src="images/EditorFieldOrigInfo.png" alt="Orig. Information Editor Field" width="600">
+</div>
+</div>
+<div class="paragraph">
+<p>The <em>Orig. Information</em> editor field is typically only present when editing a Notice to Mariners.
+The editor field contains a toggle-button that can be used to flag if the message is based on
+original information or not.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="type-editor-field"><a class="anchor" href="#type-editor-field"></a><a class="link" href="#type-editor-field">5.2.3. Type Editor Field</a></h4>
+<div class="imageblock">
+<div class="content">
+<img src="images/EditorFieldType.png" alt="Type Editor Field" width="600">
+</div>
+</div>
+<div class="paragraph">
+<p>The <em>Type</em> editor field allows the user specify the sub-type of the message.</p>
+</div>
+<div class="paragraph">
+<p>For Navigational Warnings, the types include <em>Local</em>, <em>Coastal</em>,
+<em>Subarea</em> and <em>Navarea</em>. Depending on the system configuration of the domain, only a subset
+of these types may be available.</p>
+</div>
+<div class="paragraph">
+<p>For Notices to Mariners, the types include <em>Preliminary</em>, <em>Temporary</em>,
+<em>Permanent</em> and <em>Miscellaneous</em>. Depending on the system configuration of the domain, only a subset
+of these types may be available.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="id-editor-field"><a class="anchor" href="#id-editor-field"></a><a class="link" href="#id-editor-field">5.2.4. ID Editor Field</a></h4>
+<div class="imageblock">
+<div class="content">
+<img src="images/EditorFieldId.png" alt="ID Editor Field" width="600">
+</div>
+</div>
+<div class="paragraph">
+<p>All messages must be associated with a <em>message series</em>, which are defined administratively for
+each domain.
+The message series are used to group messages and define traits such as the format of the message
+<em>short ID</em>, and the numbering scheme. There are four possible types of numbering schemes:</p>
+</div>
+<table class="tableblock frame-all grid-all spread">
+<colgroup>
+<col style="width: 30%;">
+<col style="width: 70%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Numbering Scheme</th>
+<th class="tableblock halign-left valign-top">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">yearly</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Every message will automatically be assigned a number when they are published.
+The number sequence starts at 1 every 1st of january.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">continuous</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Every message will automatically be assigned a number when they are published.
+The number sequence is never reset.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">manual</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The user manually assigns a number in the <em>ID</em> editor field.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">none</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The message will not be assigned a number.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>The <em>ID</em> editor field lets lets the user select any of the available message series for the
+current domain and message type. Often there will only be one to select from, in which case,
+it will be pre-selected.</p>
+</div>
+<div class="paragraph">
+<p>If the numbering scheme of the selected message series is <em>manual</em>, the <em>ID</em> editor field
+will also have an input field for the user to fill out the message number.</p>
+</div>
+<div class="paragraph">
+<p>Lastly, all messages will automatically be assigned a unique system ID, or <em>UID</em>, upon creation,
+which can also be found in the <em>ID</em> editor field.
+Although the UID is not very end-user friendly, it can be used to uniquely identify messages even
+before they are published.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="title-editor-field"><a class="anchor" href="#title-editor-field"></a><a class="link" href="#title-editor-field">5.2.5. Title Editor Field</a></h4>
+<div class="imageblock">
+<div class="content">
+<img src="images/EditorFieldTitle.png" alt="Title Editor Field" width="600">
+</div>
+</div>
+<div class="paragraph">
+<p>The <em>Title</em> editor field allows the user to specify the main title of the message in all supported
+languages.</p>
+</div>
+<div class="paragraph">
+<p>By default, the "Auto generate" option is checked, in which case the title fields are disabled
+and computed automatically, by concatenating the currently selected <em>areas</em>, <em>vicinity</em> and
+the <em>subject</em> fields of each message parts.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="references-editor-field"><a class="anchor" href="#references-editor-field"></a><a class="link" href="#references-editor-field">5.2.6. References Editor Field</a></h4>
+<div class="imageblock">
+<div class="content">
+<img src="images/EditorFieldReferences.png" alt="References Editor Field" width="600">
+</div>
+</div>
+<div class="paragraph">
+<p>The <em>References</em> editor field allows the user to manage a list of typed references from the edited
+message to other messages. It is mainly used for Notices to Mariners, but could also e.g. be used
+for cancellation references in navigational warnings.</p>
+</div>
+<div class="paragraph">
+<p>Each reference must specify a <em>message ID</em> which may either be the <em>short ID</em> or the <em>UID</em> of the
+referenced message.</p>
+</div>
+<div class="paragraph">
+<p>The reference type is one of <em>reference</em>, <em>repetition</em>, <em>repetition_with_new_time</em>,
+<em>updated_repetition</em>, <em>cancelled</em>, and signals the nature of the relationship between the
+messages.</p>
+</div>
+<div class="paragraph">
+<p>Additionally, the user may add a reference description in all supported languages.</p>
+</div>
+<div class="paragraph">
+<p>In end-user applications, references can e.g. be used to hyperlink between messages.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="publish-date-editor-field"><a class="anchor" href="#publish-date-editor-field"></a><a class="link" href="#publish-date-editor-field">5.2.7. Publish Date Editor Field</a></h4>
+<div class="imageblock">
+<div class="content">
+<img src="images/EditorFieldPublishDate.png" alt="Publish Date Editor Field" width="600">
+</div>
+</div>
+<div class="paragraph">
+<p>Messages can either be scheduled for publication, or published and cancelled manually
+via the <a href="#status-editor-page">Status Editor Page</a>.</p>
+</div>
+<div class="paragraph">
+<p>The <em>Publish Date</em> editor field can be used for assigning a <em>publish from</em> and/or a
+<em>publish to</em> date.
+If a message has the <em>Verified</em> status, the system will automatically publish the message when the
+<em>publish from</em> date is reached. Similarly, if the <em>publish to</em> date is specified for a published
+message, the system will automatically expire the message when that date is reached.</p>
+</div>
+<div class="paragraph">
+<p>The user can also specify a <em>follow-up date</em> in the <em>Publish Date</em> editor field. The <em>follow up</em> date
+can be displayed and sorted by on the <a href="#messages">Messages</a> page.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="areas-editor-field"><a class="anchor" href="#areas-editor-field"></a><a class="link" href="#areas-editor-field">5.2.8. Areas Editor Field</a></h4>
+<div class="imageblock">
+<div class="content">
+<img src="images/EditorFieldAreas.png" alt="Areas Editor Field" width="600">
+</div>
+</div>
+<div class="paragraph">
+<p>The <em>Areas</em> editor field can be used to assign one or more areas to a message. The areas to select
+from are created and managed by administrators in a hierarchical structure - please refer to the
+<a href="../admin-manual/manual.html#areas">Areas</a> admin chapter.</p>
+</div>
+<div class="paragraph">
+<p>So, as an example, the firing area "EK D 371 Marstal Bugt" is a sub-area of "The Baltic Sea", which
+is in turn a sub-area of "Denmark".</p>
+</div>
+<div class="paragraph">
+<p>Selecting an area in the <em>Areas</em> editor field will also implicitly select all parent areas.</p>
+</div>
+<div class="paragraph">
+<p>In addition to the main area input field, the user can also specify a <em>vicinity</em> in all supported
+languages. This is used for the specific location of the hazard (such as a harbour name).</p>
+</div>
+<div class="paragraph">
+<p>If the selected area has an associated geometry, the "Copy Locations" button will copy that
+geometry into the <a href="#positions-editor-field">Positions Editor Field</a> of the message.</p>
+</div>
+<div class="paragraph">
+<p>Alternatively, if no area has been selected but a geometry has been defined for the message, then
+clicking the "Compute from Locations" will attempt to deduce the area from the geometry.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="categories-editor-field"><a class="anchor" href="#categories-editor-field"></a><a class="link" href="#categories-editor-field">5.2.9. Categories Editor Field</a></h4>
+<div class="imageblock">
+<div class="content">
+<img src="images/EditorFieldCategories.png" alt="Categories Editor Field" width="600">
+</div>
+</div>
+<div class="paragraph">
+<p>The <em>Categories</em> editor field can be used to assign one or more categories to a message.
+The categories to select from are created and managed by system administrators in a
+hierarchical structure.</p>
+</div>
+<div class="paragraph">
+<p>Some categories have been defined as executable <em>message templates</em>. If one or more of these
+categories have been selected, the <span class="image"><img src="images/ExecuteTemplateBtn.png" alt="Tag" width="16"></span> will be enabled and
+allow for execution.</p>
+</div>
+<div class="paragraph">
+<p>Navigational Warnings in particular often follow a very strict
+template for how to write the messages so that they adhere to the standards for MSI, NAVTEX, etc.
+The field thus allows the user to select and execute a template, such as "Light Unlit".
+Message Templates is an extensive topic, covered in greater detail in the
+<a href="#message-template-execution">Message Template Execution</a> section.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="message-parts"><a class="anchor" href="#message-parts"></a><a class="link" href="#message-parts">5.2.10. Message Parts</a></h4>
+<div class="paragraph">
+<p>A message consists of a set of common <em>preamble</em> fields and a list of <em>Message Parts</em>,
+where each message part conceptually defines the time, place and description of a hazard.</p>
+</div>
+<div class="paragraph">
+<p>The option for one message to describe multiple message parts is mostly used for Notices to Mariners,
+not so much for Navigational Warnings, which typically only define a single message part.</p>
+</div>
+<div class="paragraph">
+<p>Each message part is headed by a <em>message part header panel</em>:</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="images/MessagePartType.png" alt="Message Part Type" width="600">
+</div>
+</div>
+<div class="paragraph">
+<p>Clicking the plus sign will add a new message part below, and clicking the minus sign will delete
+the given message part. If more than one message part are present, there will also be an arrow-up and
+an arrow-down button in the message part header panel, which may be used to re-arrange the message
+parts.</p>
+</div>
+<div class="paragraph">
+<p>Lastly, the message part header panel allows for the selection of a <em>message part type</em>, such as
+"Details", "Time", "Positions" or "Note".
+The only effect of selecting a message part type, is to hide some of the message part fields.
+The type field can also be used to improve the end-user display of a message by providing
+custom titles for each message part. See the example below where the first message part is labelled
+"Details" and the second one is labelled "Note".</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="images/SampleNM.png" alt="Multi-Message Part NM" width="600">
+</div>
+</div>
+</div>
+<div class="sect3">
+<h4 id="event-dates-editor-field"><a class="anchor" href="#event-dates-editor-field"></a><a class="link" href="#event-dates-editor-field">5.2.11. Event Dates Editor Field</a></h4>
+<div class="imageblock">
+<div class="content">
+<img src="images/EditorFieldEventDates.png" alt="Event Dates Editor Field" width="600">
+</div>
+</div>
+<div class="paragraph">
+<p>Depending on the message part type, each message part can be assigned a list of event dates via
+the <em>Event Dates</em> editor field.</p>
+</div>
+<div class="paragraph">
+<p>Whereas the publication date interval determines when a message is in-force,
+the event dates pertain to the underlying hazard, such as a future firing exercise.</p>
+</div>
+<div class="paragraph">
+<p>For navigational warnings, though, the event dates are typically identical to the publication date.
+Hence, by default, the <em>Event Dates</em> editor field is not displayed for NWs. If needed, the editor
+field can be enabled from the <em>Action</em> menu.</p>
+</div>
+<div class="paragraph">
+<p>If no event dates are specified when a message is published, an event date interval is automatically
+added to the first Details message part, thereby synchronizing the event date interval with the
+publication date interval. This interval is updated when the message is subsequently cancelled
+or expires.</p>
+</div>
+<div class="paragraph">
+<p>The main purpose of event dates, is for clients to be able to use it in route planning, and so forth.</p>
+</div>
+<div class="paragraph">
+<p>The event date intervals has an <em>all-day</em> flag that can be used to switch between specifying
+date-and-time or date only.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="positions-editor-field"><a class="anchor" href="#positions-editor-field"></a><a class="link" href="#positions-editor-field">5.2.12. Positions Editor Field</a></h4>
+<div class="imageblock">
+<div class="content">
+<img src="images/EditorFieldPositions.png" alt="Positions Editor Field" width="600">
+</div>
+</div>
+<div class="paragraph">
+<p>Depending on the message part type, each message part can be assigned a geometrical extent
+in via the <em>Positions</em> editor field.</p>
+</div>
+<div class="paragraph">
+<p>The positions can either be entered as text of via a graphical editor. This is detailed
+further in the <a href="#position-editor">Position Editor</a> chapter.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="subject-editor-field"><a class="anchor" href="#subject-editor-field"></a><a class="link" href="#subject-editor-field">5.2.13. Subject Editor Field</a></h4>
+<div class="imageblock">
+<div class="content">
+<img src="images/EditorFieldSubject.png" alt="Subject Editor Field" width="600">
+</div>
+</div>
+<div class="paragraph">
+<p>Depending on the message part type, each message part can be assigned a subject, i.e. a short
+title for the message part in all supported model languages, via the <em>Subject</em> editor field.</p>
+</div>
+<div class="paragraph">
+<p>When the full message title is auto-computed, as detailed in the <a href="#title-editor-field">Title Editor Field</a> section,
+it will be assembled by concatenating the message area, vicinity and the subjects of all message parts.</p>
+</div>
+<div class="paragraph">
+<p>The <em>Hide Subject</em> checkbox is used to indicate if the subject should be displayed as a heading for
+each message part, when rendering the message details.
+Since the subject of a message part is already likely to be part of the message title, there is often
+no reason to repeat the subject in the message body.
+However, if the message contains multiple message parts, it may improve the legibility, if each message
+part is headed by its subject. See example below:</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="images/SampleNM2.png" alt="Displaying Subjects" width="600">
+</div>
+</div>
+</div>
+<div class="sect3">
+<h4 id="description-editor-field"><a class="anchor" href="#description-editor-field"></a><a class="link" href="#description-editor-field">5.2.14. Description Editor Field</a></h4>
+<div class="imageblock">
+<div class="content">
+<img src="images/EditorFieldDescription.png" alt="Description Editor Field" width="600">
+</div>
+</div>
+<div class="paragraph">
+<p>Depending on the message part type, each message part can be assigned a rich-text description
+in all supported model languages, via the <em>Description</em> editor field.</p>
+</div>
+<div class="paragraph">
+<p>Most of the editor tools are standard text editor tools for controlling e.g. the text style and
+color, alignment, bullet and numbered lists, etc.</p>
+</div>
+<div class="paragraph">
+<p>However, some of the editor tools will be detailed further below.</p>
+</div>
+<div class="sect4">
+<h5 id="span-class-image-img-src-images-texteditortoolfullscreen-png-alt-insert-image-width-18-span-fullscreen"><a class="anchor" href="#span-class-image-img-src-images-texteditortoolfullscreen-png-alt-insert-image-width-18-span-fullscreen"></a><a class="link" href="#span-class-image-img-src-images-texteditortoolfullscreen-png-alt-insert-image-width-18-span-fullscreen"><span class="image"><img src="images/TextEditorToolFullScreen.png" alt="Insert Image" width="18"></span> Fullscreen</a></h5>
+<div class="paragraph">
+<p>Probably the single most important tool, is the <em>Full-Screen</em> tool. It will toggle between showing
+the editor in full-screen mode.</p>
+</div>
+<div class="paragraph">
+<p>For marginally complex message descriptions, editing in the standard layout is plainly too cramped.</p>
+</div>
+</div>
+<div class="sect4">
+<h5 id="insert-link-and-image"><a class="anchor" href="#insert-link-and-image"></a><a class="link" href="#insert-link-and-image"><span class="image"><img src="images/TextEditorToolLinks.png" alt="Insert Links" width="18"></span> Insert/edit Link and <span class="image"><img src="images/TextEditorToolImage.png" alt="Insert Image" width="18"></span> Insert/edit Image</a></h5>
+<div class="paragraph">
+<p>Adding links and images to the rich-text description, ties in with the attachments added to the message
+via the <a href="#attachments-editor-field">Attachments Editor Field</a>. If e.g. the user uploads a PDF or a photo as an attachment to the
+message, the user can subsequently add links to the file in the rich-text description, or indeed, insert
+the image directly in the text.</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="images/TextEditorToolImageDialog.png" alt="Insert Image dialog" width="300">
+</div>
+</div>
+<div class="paragraph">
+<p>In the example above, the <em>Insert/edit image</em> tool was enacted, opening the image dialog.
+Click the <span class="image"><img src="images/TextEditorToolImageAttachment.png" alt="Insert Image" width="18"></span> <em>Source</em> field button
+to select the attached image to insert or edit.</p>
+</div>
+<div class="paragraph">
+<p>The same procedure applies when inserting links to attachments.</p>
+</div>
+</div>
+<div class="sect4">
+<h5 id="span-class-image-img-src-images-texteditortooltable-png-alt-table-tool-width-18-span-table"><a class="anchor" href="#span-class-image-img-src-images-texteditortooltable-png-alt-table-tool-width-18-span-table"></a><a class="link" href="#span-class-image-img-src-images-texteditortooltable-png-alt-table-tool-width-18-span-table"><span class="image"><img src="images/TextEditorToolTable.png" alt="Table Tool" width="18"></span> Table</a></h5>
+<div class="paragraph">
+<p>The <em>Table</em> tool is fairly advanced, with lots of context-dependent functions.
+When the cursor is within a table many of these will be available via a table toolbar above the table.
+Even more options are available in the context menu, when right-clicking in a table. Of special
+interest are the <em>Class</em> options, which can be used to control the appearance of the table, rows and cells:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><em>Table Properties</em>: Select between the classes "None", "No border", "condensed", "No border + condensed",
+"Positions" and "Position table", to change the layout of the entire table.</p>
+</li>
+<li>
+<p><em>Row Properties</em>: You find the <em>Row Properties</em> in the right-click context menu. Select between the classes
+"None" and "Underline" to change the layout of the current or the selected rows.</p>
+</li>
+<li>
+<p><em>Cell Properties</em>: You find the <em>Cell Properties</em> in the right-click context menu. Select between the classes
+"None", "Underline", "Position" and "Pos. Index" to change the layout of the current or the selected cells.</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect4">
+<h5 id="insert-locations"><a class="anchor" href="#insert-locations"></a><a class="link" href="#insert-locations"><span class="image"><img src="images/TextEditorToolLocations.png" alt="Insert Locations Tool" width="18"></span> Insert Locations</a></h5>
+<div class="paragraph">
+<p>The <em>Insert Locations</em> tool is a very useful tool that may be used to format and insert
+the positions defined in the <a href="#positions-editor-field">Positions Editor Field</a> in the rich text description.
+The generated text will adhere to the language of the description field.</p>
+</div>
+<div class="paragraph">
+<p>Clicking the <em>Insert Locations</em> tool will open the <em>Format Message Locations</em> dialog:</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="images/TextEditorToolLocationDialog.png" alt="Format Message Locations Dialog" width="600">
+</div>
+</div>
+<div class="paragraph">
+<p>The <em>Features</em> panel allows the user to select which geographical feature to insert. Message positions
+are defined via geometrical features such as points, polygons, line-strings, etc, each of which will
+define a list of positions. The position list only contain the positions that makes sense in a textual
+description. So for instance, if the geometrical feature is a polygon with holes in, only the
+positions of the exterior ring is included.</p>
+</div>
+<div class="paragraph">
+<p>The <em>Layout</em> panel is used to select a layout template used for rendering the positions, that is, if the
+list of positions should be rendered in a table, a bullet list or as text.
+The user may also select the position format, such as "NAVTEX", "Seconds" or various "Decimal" formats.</p>
+</div>
+<div class="paragraph">
+<p>The <em>Result</em> panel will preview the result.</p>
+</div>
+</div>
+<div class="sect4">
+<h5 id="insert-time"><a class="anchor" href="#insert-time"></a><a class="link" href="#insert-time"><span class="image"><img src="images/TextEditorToolTime.png" alt="Insert Time Tool" width="18"></span> Insert Time</a></h5>
+<div class="paragraph">
+<p>The <em>Insert Time</em> tool may be used to format and insert the event time intervals defined in
+the <a href="#event-dates-editor-field">Event Dates Editor Field</a> in the rich text description. The generated text will adhere to the
+language of the description field.</p>
+</div>
+<div class="paragraph">
+<p>Clicking the <em>Insert Time</em> tool will open the <em>Format Message Time</em> dialog:</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="images/TextEditorToolTimeDialog.png" alt="Format Message Time Dialog" width="400">
+</div>
+</div>
+<div class="paragraph">
+<p>The <em>Time Intervals</em> panel allows the user to select which of the event date intervals to format and insert.</p>
+</div>
+<div class="paragraph">
+<p>The <em>Layout</em> panel let the user select whether or not to include the time-zone in the formatted text.</p>
+</div>
+<div class="paragraph">
+<p>The <em>Result</em> panel will preview the result.</p>
+</div>
+</div>
+</div>
+<div class="sect3">
+<h4 id="attachments-editor-field"><a class="anchor" href="#attachments-editor-field"></a><a class="link" href="#attachments-editor-field">5.2.15. Attachments Editor Field</a></h4>
+<div class="imageblock">
+<div class="content">
+<img src="images/EditorFieldAttachments.png" alt="Attachments Editor Field" width="600">
+</div>
+</div>
+<div class="paragraph">
+<p>The <em>Attachments Editor Field</em> can be used to associate files, such as PDFs and photos, with a message.</p>
+</div>
+<div class="paragraph">
+<p>If a message has an associated list of attachments, the attachments can be viewed and downloaded
+by end-users when viewing the message details. See example below:</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="images/SampleNM3.png" alt="Message Attachments" width="600">
+</div>
+</div>
+<div class="paragraph">
+<p>Attachments can also be linked or inserted directly in the rich-text description field of a message part,
+as described in the <a href="#insert-link-and-image"><span class="image"><img src="images/TextEditorToolLinks.png" alt="Insert Links" width="18"></span> Insert/edit Link and <span class="image"><img src="images/TextEditorToolImage.png" alt="Insert Image" width="18"></span> Insert/edit Image</a> sub-section.</p>
+</div>
+<div class="paragraph">
+<p>A new file is attached to a message by clicking the "Browse&#8230;&#8203;" button and selecting the file, or by
+dragging the file into the dotted-line panel surrounding the "Browse&#8230;&#8203;" button.</p>
+</div>
+<div class="paragraph">
+<p>An existing attachment can be deleted by clicking the trash icon next to the attachment.</p>
+</div>
+<div class="paragraph">
+<p>An additional caption can also be specified for attachments in all supported model languages.</p>
+</div>
+<div class="paragraph">
+<p>For embeddable attachments, such as images and videos, an extra <em>Display</em> option will be available:</p>
+</div>
+<table class="tableblock frame-all grid-all spread">
+<colgroup>
+<col style="width: 30%;">
+<col style="width: 70%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Display Value</th>
+<th class="tableblock halign-left valign-top">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Above Message</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">If the <em>Above Message</em> option is selected, the attachment (i.e. image or video) will be displayed
+  above the message when rendering the message details, or generating a print report.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Below Message</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">If the <em>Below Message</em> option is selected, the attachment (i.e. image or video) will be displayed
+  below the message when rendering the message details, or generating a print report.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Separate Page</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">If the <em>Separate Page</em> option is selected, the attachment (i.e. image or video) will be displayed
+  on a separate page when generating a print report.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>If either of the display options above is selected, the size of the embedded attachment can be
+specified in the <em>Width</em> and <em>Height</em> field. If only one of these fields is filled out, the
+embedded attachment will be scaled proportionally.</p>
+</div>
+<div class="paragraph">
+<p>As part of the <em>Width</em> or <em>Height</em> values, the user must also specify the unit, which must be one of
+"em", "px", "%", "cm", "mm", "in", "pt" or "pc".</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="promulgation-editor-field"><a class="anchor" href="#promulgation-editor-field"></a><a class="link" href="#promulgation-editor-field">5.2.16. Promulgation Editor Field</a></h4>
+<div class="imageblock">
+<div class="content">
+<img src="images/EditorFieldPromulgation.png" alt="Promulgation Editor Field" width="600">
+</div>
+</div>
+<div class="paragraph">
+<p>For Navigational Warnings, there may be a need to promulgate specialized versions of a message
+to external channels. The availability of these <em>promulgations</em> is configured by system
+administrators on a per-domain basis.</p>
+</div>
+<div class="paragraph">
+<p>Niord has a plug-in architecture for adding new promulgation types. By default, it supports
+distributing <em>NAVTEX</em> and <em>SafetyNET</em> versions of navigational warnings via mailing lists,
+and support for posting messages at Twitter upon publication.</p>
+</div>
+<div class="paragraph">
+<p>Furthermore, the Danish version of Niord supports generating an <em>Audio</em> promulgation for
+navigational warnings. This will promulgate a verbose textual version of the messages,
+suitable to be read up on radio by non-maritime personal, to a mailing list.</p>
+</div>
+<div class="paragraph">
+<p>In most cases, the user will create new Navigational Warnings by executing message templates - please
+refer to <a href="#message-template-execution">Message Template Execution</a>. The templates will automatically produce the promulgations
+needed for a message.</p>
+</div>
+<div class="paragraph">
+<p>However, before publishing a message, the promulgations should be proof-read and updated as
+appropriate.
+The <em>Promulgation Editor Field</em> thus allows the user to choose which promulgation types to
+support (via a checkbox in the promulgation tabs), and to update the promulgation contents.</p>
+</div>
+<div class="paragraph">
+<p>For the <em>NAVTEX</em> promulgation (see screenshot above), ensure that <em>Priority</em> and <em>Transmitter</em>
+selection is correct, and that the text adheres to NAVTEX standards.</p>
+</div>
+<div class="paragraph">
+<p>Most promulgation types will have a "Generate" button, that can be used as a starting point
+if the message has not been created by executing a message template.
+This will create a crude starting point, that must subsequently be edited and polished.</p>
+</div>
+<div class="paragraph">
+<p>The NAVTEX promulgation also contains a read-only field for the NAVTEX preamble. This may contain
+<em>replacement tokens</em> such as "${publish-date}" and "${number-year-id}" that will automatically be
+substituted upon publication of the message.</p>
+</div>
+<div class="paragraph">
+<p>For any <em>SafetyNET</em> promulgation, ensure that <em>Priority</em> and <em>Area</em>
+selection is correct, and that the text adheres to MSI standards.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="charts-editor-field"><a class="anchor" href="#charts-editor-field"></a><a class="link" href="#charts-editor-field">5.2.17. Charts Editor Field</a></h4>
+<div class="imageblock">
+<div class="content">
+<img src="images/EditorFieldCharts.png" alt="Charts Editor Field" width="600">
+</div>
+</div>
+<div class="paragraph">
+<p>The <em>Charts</em> editor field can be used to assign one or more nautical charts to a message.
+The charts to select from are created and managed by administrators - please refer to the
+<a href="../admin-manual/manual.html#charts">Charts</a> admin chapter.</p>
+</div>
+<div class="paragraph">
+<p>If the "Sort" button is clicked, the current selection of charts will be sorted according to their scale.</p>
+</div>
+<div class="paragraph">
+<p>If the "Compute from Locations" button is clicked, the charts field will be instantiated with the
+sorted list of all nautical charts whose geographical extent overlaps with the positions defined
+for the message will be included.
+This list should subsequently be verified by the user, since some of the charts may not actually
+contain the feature (say, a light) referenced by the message.</p>
+</div>
+<div class="paragraph">
+<p>The <em>Horizontal Datum</em> field can be used to specify the horizontal datum, typically WGS84.
+The horizontal datum is not currently used anywhere in Niord.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="publication-editor-field"><a class="anchor" href="#publication-editor-field"></a><a class="link" href="#publication-editor-field">5.2.18. Publication Editor Field</a></h4>
+<div class="imageblock">
+<div class="content">
+<img src="images/EditorFieldPublication.png" alt="Publication Editor Field" width="600">
+</div>
+</div>
+<div class="paragraph">
+<p>The <em>Publication</em> editor field is used to list the publications relevant to the message, such as
+the List of Lights, Aids to Navigation, the journal number for an associated case in a content
+management system, etc.</p>
+</div>
+<div class="paragraph">
+<p>The publications are maintained in rich-text editor fields, mainly to facilitate hyperlinks to the
+referenced publications.
+There is one set of <em>internal publication</em> and one set of <em>external publication</em> fields for each
+supported model language.
+Only the external publications will be displayed to end-users, whereas internal publications
+will be viewable to registered users of Niord as well.</p>
+</div>
+<div class="paragraph">
+<p>The user can use the <span class="image"><img src="images/TextEditorToolPublication.png" alt="Insert Publication" width="18"></span> tool to insert
+one of the publications created and managed by administrators in Niord - please refer to the
+<a href="../admin-manual/manual.html#publications">Publications</a> admin chapter.</p>
+</div>
+<div class="paragraph">
+<p>When the <em>Insert Publication</em> tool is clicked, a dialog pops up that allows the user to add or edit
+a pre-defined publication:</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="images/MessagePublications.png" alt="Message Publications" width="600">
+</div>
+</div>
+<div class="paragraph">
+<p>Some publications will display a parameter input field, where the user can specify additional parameters.
+This is typically used to e.g. specify relevant light numbers for the List of Light publication, etc.</p>
+</div>
+<div class="paragraph">
+<p>The user can choose to update only the publication field where the <em>Insert Publication</em> tool was clicked,
+or update all language versions.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="source-editor-field"><a class="anchor" href="#source-editor-field"></a><a class="link" href="#source-editor-field">5.2.19. Source Editor Field</a></h4>
+<div class="imageblock">
+<div class="content">
+<img src="images/EditorFieldSource.png" alt="Source Editor Field" width="600">
+</div>
+</div>
+<div class="paragraph">
+<p>The <em>Source</em> editor field is used to list the sources of the hazard described by the message, such as
+a harbour authority, a Government department, etc.
+If a standard abbreviation exists for a source, this should be used to keep the information short
+and concise. Along with the source, the date of contact should be listed.</p>
+</div>
+<div class="paragraph">
+<p>The user can click "Add sources&#8230;&#8203;" to insert one or more of the sources created and managed by
+administrators in Niord - please refer to the
+<a href="../admin-manual/manual.html#sources">Sources</a> admin chapter.</p>
+</div>
+<div class="paragraph">
+<p>Upon clicking the "Add sources" button, a dialog pops up that allows the user to select and add one
+or more of the pre-defined sources along with the date of contact:</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="images/MessageSourcesField.png" alt="Message Source Dialog" width="600">
+</div>
+</div>
+<div class="paragraph">
+<p>The <em>Source</em> field for all supported model languages will be updated with the selected sources.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="layout-editor-field"><a class="anchor" href="#layout-editor-field"></a><a class="link" href="#layout-editor-field">5.2.20. Layout Editor Field</a></h4>
+<div class="imageblock">
+<div class="content">
+<img src="images/EditorFieldLayout.png" alt="Layout Editor Field" width="600">
+</div>
+</div>
+<div class="paragraph">
+<p>The <em>Layout</em> editor field is used for controlling the layout of message lists within Niord, and
+in print reports.</p>
+</div>
+<div class="paragraph">
+<p>When working with messages in <a href="#grid-view-mode">Grid View Mode</a> or <a href="#details-view-mode">Details View Mode</a>, each message will
+show a thumbnail image. By default, the thumbnail is automatically generated, but the
+user may specify a custom thumbnail image in the <em>Layout</em> editor field.</p>
+</div>
+<div class="paragraph">
+<p>From the thumbnail menu, they can either chose to upload a thumbnail image, or generate one
+using the "Select thumbnail&#8230;&#8203;" option. This will open the Thumbnail Selection Dialog:</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="images/EditorFieldLayoutDialog.png" alt="Thumbnail Selection Dialog" width="200">
+</div>
+</div>
+<div class="paragraph">
+<p>Here, the user can zoom and pan the map, and turn layers on and off, before taking a snapshot to be
+used as the message thumbnail.</p>
+</div>
+<div class="paragraph">
+<p>The <em>Layout</em> editor field also has a checkbox option, "Start message on new page in PDF reports".
+If this option is checked, the message will be forced to start on a new page when printing a message
+list as PDF.
+This is particularly useful for long Notices to Mariners messages.</p>
+</div>
+<hr>
+</div>
+</div>
+<div class="sect2">
+<h3 id="status-editor-page"><a class="anchor" href="#status-editor-page"></a><a class="link" href="#status-editor-page">5.3. Status Editor Page</a></h3>
+<div class="imageblock">
+<div class="content">
+<img src="images/EditorStatusPage.png" alt="Editor Status Page" width="800">
+</div>
+</div>
+<div class="paragraph">
+<p>The <em>Status</em> editor page is where the user manages the status of a message.</p>
+</div>
+<div class="paragraph">
+<p>At the left side of the page, the user may preview the message details in all supported
+model languages.</p>
+</div>
+<div class="paragraph">
+<p>At the right side, there is a status panel listing the current status of the message, and buttons
+for manually changing the message status throughout the lifecycle of the message:</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="images/Message-Status-Diagram.png" alt="Message Statuses" width="600px">
+</div>
+</div>
+<div class="paragraph">
+<p>The valid status transitions are listed below. The state change buttons are only visible when
+they are valid.</p>
+</div>
+<table class="tableblock frame-all grid-all spread">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 60%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">From Status</th>
+<th class="tableblock halign-left valign-top">To Status</th>
+<th class="tableblock halign-left valign-top">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Draft</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Deleted</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A draft can be deleted clicking the "Delete Message" button.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Draft</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Verified</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">After proof-reading a message, it can flagged as <em>Verified</em> by clicking
+the "Verify Message" button, signalling that it is ready for publication.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Verified</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Draft</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">If a verified message is altered, it will automatically be re-assigned the <em>Draft</em> status.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Verified</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Deleted</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A verified message can be deleted clicking the "Delete Message" button.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Verified</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Published</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A verified message can be published manually be clicking the "Publish Message"
+button. If a verified message has a <em>publish from date</em>, it will automatically be published by the
+system upon reaching the publication date.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Published</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Cancelled</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A published message can be manually cancelled by clicking the "Cancel Message"
+button.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Published</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Expired</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A published message with a <em>publish to date</em> will automatically be expired by
+the system upon reaching that date.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>In addition to the state change buttons, there will always be "Copy Message" button, that may be used for
+creating an unsaved copy of the message and opening the copy in the editor.</p>
+</div>
+<div class="paragraph">
+<p>When a verified draft is published by clicking the "Publish Message" button, and if the message contains
+cancellation-references to another message that is still published, the user
+will be given an option to automatically cancel the referenced message.</p>
+</div>
+<hr>
+</div>
+<div class="sect2">
+<h3 id="comments-editor-page"><a class="anchor" href="#comments-editor-page"></a><a class="link" href="#comments-editor-page">5.4. Comments Editor Page</a></h3>
+<div class="imageblock">
+<div class="content">
+<img src="images/EditorCommentsPage.png" alt="Editor Comments Page" width="800">
+</div>
+</div>
+<div class="paragraph">
+<p>The <em>Comments</em> editor page is where users can submit comments to a message. Users, such as case officers,
+that do not hold the <em>Editor</em> role, may submit comments even if they cannot modify the message.</p>
+</div>
+<div class="paragraph">
+<p>The <em>Comments</em> feature thus assists the process when a whole team of users are involved in writing and
+proof-reading messages.</p>
+</div>
+<div class="paragraph">
+<p>The left side of the <em>Comments</em> page will list all submitted comments. When clicking on a comment, or
+if the "New Comment" button is clicked, the comment editor panel will be displayed in the right side
+of the <em>Comments</em> page. See screen-shot above.</p>
+</div>
+<div class="paragraph">
+<p>When a comment is created or modified, if will be flagged as <em>unacknowledged</em>. The comment will stay
+in this state until the "Acknowledge" button is clicked.
+If there are any unacknowledged comments for a message, there will be a dark-red badge listing the number
+of unacknowledged comments next to the <em>Comments</em> link in the editor-page selection menu.</p>
+</div>
+<div class="paragraph">
+<p>Lastly, the user can type a list of e-mail addresses along with a comment. When the comment is saved,
+all the specified mail recipients will receive an e-mail with the comment and a link to the message.</p>
+</div>
+<hr>
+</div>
+<div class="sect2">
+<h3 id="history-editor-page"><a class="anchor" href="#history-editor-page"></a><a class="link" href="#history-editor-page">5.5. History Editor Page</a></h3>
+<div class="imageblock">
+<div class="content">
+<img src="images/EditorHistoryPage.png" alt="Editor History Page" width="800">
+</div>
+</div>
+<div class="paragraph">
+<p>The <em>History</em> editor page lists the complete revision history of a message, and allows an advanced user
+to inspect the underlying data of a message for a particular revision, and indeed to compare revisions.</p>
+</div>
+<div class="paragraph">
+<p>The table in the left side of the page contains the actual revision list, along with information about
+when the revision was created, the user who created it, etc.</p>
+</div>
+<div class="paragraph">
+<p>There is also a checkbox next to each revision that allows the user to <em>select</em> the revision.
+If a single revision is selected, the revision panel in the right side of the page will list
+the underlying structured data of the revision.
+If there are any attachments for the selected revision, these are displayed at the
+bottom of the revision panel.</p>
+</div>
+<div class="paragraph">
+<p>If two revisions are selected, the revision panel will again display the underlying data in the
+revision panel, and flag changes using color-coding: Yellow for changes, red for deletions and
+green for additions.</p>
+</div>
+<hr>
+</div>
+<div class="sect2">
+<h3 id="editor-actions"><a class="anchor" href="#editor-actions"></a><a class="link" href="#editor-actions">5.6. Editor Actions</a></h3>
+<div class="imageblock">
+<div class="content">
+<img src="images/EditorActionMenu.png" alt="Editor Action Menu" width="150">
+</div>
+</div>
+<div class="paragraph">
+<p>The <em>Action</em> menu of the <em>Editor</em> page contains the following actions:</p>
+</div>
+<div class="sect3">
+<h4 id="print-message"><a class="anchor" href="#print-message"></a><a class="link" href="#print-message">5.6.1. Print Action</a></h4>
+<div class="paragraph">
+<p>The <em>Print</em> action will print the currently saved version of the message being edited.
+Please refer to the <a href="#print-messages">Print Action</a> action for message lists.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="compare-message"><a class="anchor" href="#compare-message"></a><a class="link" href="#compare-message">5.6.2. Compare Action</a></h4>
+<div class="paragraph">
+<p>The <em>Compare</em> action will open the message comparison dialog with the currently edited message
+pre-selected.
+Please refer to the <a href="#compare-messages">Compare Action</a> action for message lists.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="add-to-tag-action"><a class="anchor" href="#add-to-tag-action"></a><a class="link" href="#add-to-tag-action">5.6.3. Add to Tag Action</a></h4>
+<div class="paragraph">
+<p>The <em>Add to Tag Action</em> will add the currently edited message to a message tag via the
+<em>Message Tag Dialog</em>.
+Please refer to the <a href="#message-tags">Message Tags</a> section.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="remove-from-tag-name-actions"><a class="anchor" href="#remove-from-tag-name-actions"></a><a class="link" href="#remove-from-tag-name-actions">5.6.4. Remove from "Tag Name" Actions</a></h4>
+<div class="paragraph">
+<p>For each message tag that the edited message is assigned to, there will be a <em>Remove from "Tag Name"</em> action
+that will remove the message from that tag.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="expand-fields-action"><a class="anchor" href="#expand-fields-action"></a><a class="link" href="#expand-fields-action">5.6.5. Expand Fields Action</a></h4>
+<div class="paragraph">
+<p>The <em>Expand Fields</em> action is a short hand function that will activate (expand) all field editors
+on the editor <em>Edit</em> page.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="collapse-fields-action"><a class="anchor" href="#collapse-fields-action"></a><a class="link" href="#collapse-fields-action">5.6.6. Collapse Fields Action</a></h4>
+<div class="paragraph">
+<p>The <em>Collapse Fields</em> action is a short hand function that will deactivate (collapse) all field editors
+on the editor <em>Edit</em> page.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="more-fields-actions"><a class="anchor" href="#more-fields-actions"></a><a class="link" href="#more-fields-actions">5.6.7. More Fields Actions</a></h4>
+<div class="paragraph">
+<p>As described in the <a href="#general-edit-page-controls">General Edit Page Controls</a> section, the set of editor fields displayed by default
+on the editor <em>Edit</em> page depends on the message type, and may also depend on the selected area,
+category, etc.
+For instance, the "Orig. Information" editor field will only be displayed for Notices to Mariners, not
+for Navigational Warnings.</p>
+</div>
+<div class="paragraph">
+<p>However, in the bottom part of the <em>Action</em> menu, the user can choose to enable any of the editor fields
+not displayed by default.</p>
+</div>
+<div style="page-break-after: always;"></div>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="position-editor"><a class="anchor" href="#position-editor"></a><a class="link" href="#position-editor">6. Position Editor</a></h2>
+<div class="sectionbody">
+<div class="imageblock">
+<div class="content">
+<img src="images/PositionEditor.png" alt="Position Editor" width="800">
+</div>
+</div>
+<div class="paragraph">
+<p>The <em>Position Editor</em> is used for editing the geographical extent of various entities in Niord.
+Most prominently, the <em>Position Editor</em> is used to define the geographical extent of message parts
+- please refer to the <a href="#positions-editor-field">Positions Editor Field</a> section.</p>
+</div>
+<div class="paragraph">
+<p>However, the position editor is also used by administrative users to define the geographical extent
+of e.g. charts and areas - please refer to the
+<a href="../admin-manual/manual.html">User Manual for Admins</a>.</p>
+</div>
+<div class="sect2">
+<h3 id="geojson"><a class="anchor" href="#geojson"></a><a class="link" href="#geojson">6.1. GeoJSON</a></h3>
+<div class="paragraph">
+<p>Internally, Niord has adopted the GeoJSON format for position lists and geographical extents.
+Please refer to <a href="../model/model.html#niord-geojson-model">use of GeoJSON in Niord</a>
+for more information.</p>
+</div>
+<div class="paragraph">
+<p>The following geometry types are supported in the Niord <em>Position Editor</em></p>
+</div>
+<table class="tableblock frame-all grid-all spread">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 80%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Geometry Type</th>
+<th class="tableblock halign-left valign-top">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Point</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A single longitude-latitude position</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">MultiPoint</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A list Points</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">LineString</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A connected list of longitude-latitude positions</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">MultiLineString</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A list of LineStrings</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Polygon</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A polygon consists of an exterior ring, plus an optional list of interior rings that represents
+  holes in the exterior ring.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">MultiPolygon</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A list of Polygons</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">GeometryCollection</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A list of any of the geometry types described above.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Feature</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A feature encapsulates one of the geometry types listed above, plus some extra attributes such as
+  <em>properties</em> object. The <em>properties</em> object is used by Niord to store various auxiliary information,
+  such as feature names, restriction flags, etc.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">FeatureCollection</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A list of Features. This is in fact the geometry type that all message parts are associated with.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>Of all these geometry types, the user will usually only deal with <em>Points</em>, <em>LineStrings</em> and
+<em>Polygons</em>.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="text-editor"><a class="anchor" href="#text-editor"></a><a class="link" href="#text-editor">6.2. Text Editor</a></h3>
+<div class="imageblock">
+<div class="content">
+<img src="images/PositionTextEditor.png" alt="Position Text Editor" width="600">
+</div>
+</div>
+<div class="paragraph">
+<p>For relatively simple geometries, the user may choose to use the Text-based <em>Position Editor</em>
+(by clicking the "Edit as Text" button).
+The textual editor is also quite useful if the user wants to create a geometry based on a position list
+copied from a different source, such as an e-mail.</p>
+</div>
+<div class="paragraph">
+<p>The main format of the textual representation is:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="CodeRay highlight"><code data-lang="text">&lt;&lt;Feature 1 Geometry Type&gt;&gt;, &lt;&lt;Feature Name&gt;&gt;
+&lt;&lt;Feature 1, Coordinate #1&gt;&gt;, &lt;&lt;Coordinate Name&gt;&gt;
+...
+&lt;&lt;Feature 1, Coordinate #X&gt;&gt;, &lt;&lt;Coordinate Name&gt;&gt;
+
+&lt;&lt;Feature 2, Geometry Type&gt;&gt;, &lt;&lt;Feature Name&gt;&gt;
+&lt;&lt;Feature 2, Coordinate #1&gt;&gt;, &lt;&lt;Coordinate Name&gt;&gt;
+...
+&lt;&lt;Feature 2, Coordinate #Y&gt;&gt;, &lt;&lt;Coordinate Name&gt;&gt;
+
+...</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>So, each feature starts with a header line stating the geometry type (<em>Point</em>, <em>LineString</em>, etc).
+Next, there will be a new line for each coordinate of the geometry.
+If there are multiple features, each feature must be separated with one or more blank lines.</p>
+</div>
+<div class="paragraph">
+<p>The feature names and coordinate names are optional, but may be useful when displayed as a label on
+a map. For instance, if the feature is a polygon that represents a restricted area, then it may
+be useful to display the buoy types that span the area on the map.
+The feature or coordinate names are defined by prefixing the name with a two-letter language code, e.g.
+"en: yellow spar bouy with topmark., da: gul stage med krydstopbetegnelse."</p>
+</div>
+<div class="sect3">
+<h4 id="examples"><a class="anchor" href="#examples"></a><a class="link" href="#examples">6.2.1. Examples</a></h4>
+<div class="paragraph">
+<p>Create a simple point by simply typing a latitude-longitude position on a separate line. When
+no geometry type is specified, and only a single position defined, then it is assumed to
+be a <em>Point</em>:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="CodeRay highlight"><code data-lang="text">56N 11 30.23E</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Create a named polygon plus a line-string with named coordinates (the rather elaborate format
+of the positions in this example, is there to illustrate the flexibility of the text editor):</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="CodeRay highlight"><code data-lang="text">Polygon, da: ES D 139 Bornholm Ø., en: ES D 139 Bornholm E.
+54° 54.967'N 015° 49.961'E
+54° 54.969'N 015° 15.029'E
+55° 03.006'N 015° 15.029'E
+55° 19.930'N 015° 49.942'E
+54° 54.967'N 015° 49.961'E
+
+LineString
+1) 54° 53.397'N 009° 53.071'E, da: kyst, en: coast
+2) 54° 53.982'N 009° 52.170'E, da: kyst, en: coast</code></pre>
+</div>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="graphical-editor"><a class="anchor" href="#graphical-editor"></a><a class="link" href="#graphical-editor">6.3. Graphical Editor</a></h3>
+<div class="imageblock">
+<div class="content">
+<img src="images/PositionGraphicalEditor.png" alt="Position Graphical Editor" width="600">
+</div>
+</div>
+<div class="paragraph">
+<p>In order to create and manipulate more advanced geometries, than can feasibly be handled by the
+text editor described above, the user may use the <em>Graphical Position Editor</em>
+(by clicking the "Edit" button).</p>
+</div>
+<div class="sect3">
+<h4 id="graphical-editor-tools"><a class="anchor" href="#graphical-editor-tools"></a><a class="link" href="#graphical-editor-tools">6.3.1. Graphical Editor Tools</a></h4>
+<div class="paragraph">
+<p>The topmost row of tools are used for drawing and manipulating features directly on the map.
+The tools are detailed below.</p>
+</div>
+<div class="paragraph">
+<p>No matter which tool is selected, the user can always pan the map by clicking and dragging directly
+on the map.</p>
+</div>
+<div class="sect4">
+<h5 id="span-class-image-img-src-images-positioneditorpointtool-png-alt-point-tool-width-18-span-point-tool"><a class="anchor" href="#span-class-image-img-src-images-positioneditorpointtool-png-alt-point-tool-width-18-span-point-tool"></a><a class="link" href="#span-class-image-img-src-images-positioneditorpointtool-png-alt-point-tool-width-18-span-point-tool"><span class="image"><img src="images/PositionEditorPointTool.png" alt="Point Tool" width="18"></span> Point Tool</a></h5>
+<div class="paragraph">
+<p>When the <em>Point Tool</em> is selected, a new single-point position will be inserted every
+time the user clicks on the map.</p>
+</div>
+</div>
+<div class="sect4">
+<h5 id="span-class-image-img-src-images-positioneditorpathtool-png-alt-path-tool-width-18-span-path-tool"><a class="anchor" href="#span-class-image-img-src-images-positioneditorpathtool-png-alt-path-tool-width-18-span-path-tool"></a><a class="link" href="#span-class-image-img-src-images-positioneditorpathtool-png-alt-path-tool-width-18-span-path-tool"><span class="image"><img src="images/PositionEditorPathTool.png" alt="Path Tool" width="18"></span> Path Tool</a></h5>
+<div class="paragraph">
+<p>When the <em>Path Tool</em> is selected, a new <em>LineString</em> path will be inserted when the
+user clicks the map. The first click will place the first position of the path. Subsequent
+clicks will add a new segment to the path.
+The user must double-click at the map to place the last segment of the path.</p>
+</div>
+</div>
+<div class="sect4">
+<h5 id="span-class-image-img-src-images-positioneditorpolygontool-png-alt-polygon-tool-width-18-span-polygon-tool"><a class="anchor" href="#span-class-image-img-src-images-positioneditorpolygontool-png-alt-polygon-tool-width-18-span-polygon-tool"></a><a class="link" href="#span-class-image-img-src-images-positioneditorpolygontool-png-alt-polygon-tool-width-18-span-polygon-tool"><span class="image"><img src="images/PositionEditorPolygonTool.png" alt="Polygon Tool" width="18"></span> Polygon Tool</a></h5>
+<div class="paragraph">
+<p>When the <em>Polygon Tool</em> is selected, a new <em>Polygon</em> will be inserted when the
+user clicks the map. The first click will place the first position of the polygon. Subsequent
+clicks will add a new segment to the polygon.
+The user must double-click at the map to place the last vertex and complete the polygon.</p>
+</div>
+</div>
+<div class="sect4">
+<h5 id="span-class-image-img-src-images-positioneditormeasuretool-png-alt-measure-tool-width-18-span-measure-tool"><a class="anchor" href="#span-class-image-img-src-images-positioneditormeasuretool-png-alt-measure-tool-width-18-span-measure-tool"></a><a class="link" href="#span-class-image-img-src-images-positioneditormeasuretool-png-alt-measure-tool-width-18-span-measure-tool"><span class="image"><img src="images/PositionEditorMeasureTool.png" alt="Measure Tool" width="18"></span> Measure Tool</a></h5>
+<div class="paragraph">
+<p>When the <em>Measure Tool</em> is selected, the user can insert a temporary measurement path, similarly to the way
+a normal path is created using the <em>Path Tool</em>.
+Whilst adding the measurement path, the total length of the path (in meters, kilometers and nautical miles)
+will continually be displayed in a tooltip:</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="images/PositionEditorMeasurement.png" alt="Measurement" width="300">
+</div>
+</div>
+<div class="paragraph">
+<p>The measurement paths are not persisted and will disappear whenever the editor is closed or if another
+graphical editor tool is selected.</p>
+</div>
+</div>
+<div class="sect4">
+<h5 id="span-class-image-img-src-images-positioneditormodifytool-png-alt-modify-tool-width-18-span-modify-tool"><a class="anchor" href="#span-class-image-img-src-images-positioneditormodifytool-png-alt-modify-tool-width-18-span-modify-tool"></a><a class="link" href="#span-class-image-img-src-images-positioneditormodifytool-png-alt-modify-tool-width-18-span-modify-tool"><span class="image"><img src="images/PositionEditorModifyTool.png" alt="Modify Tool" width="18"></span> Modify Tool</a></h5>
+<div class="paragraph">
+<p>When the <em>Modify Tool</em> is selected, the user can select and manipulate existing features directly
+in the map.</p>
+</div>
+<div class="paragraph">
+<p>A single click directly on a feature will select the feature. If the shift key is pressed, the
+feature will be added to an existing selection.</p>
+</div>
+<div class="paragraph">
+<p>If the user keeps the shift key pressed and drags the mouse, all features within the bounding box will
+be selected.</p>
+</div>
+<div class="paragraph">
+<p>Otherwise, if the user clicks and drags the mouse on top of a feature, the feature will be moved.</p>
+</div>
+<div class="paragraph">
+<p>If the user clicks a segment of a selected LineString, or the border of a selected Polygon, a new
+point will be inserted at that position.</p>
+</div>
+<div class="paragraph">
+<p>If the user keeps the shift key pressed and clicks on a vertex of a selected LineString or Polygon,
+then that vertex will be removed from the feature.</p>
+</div>
+</div>
+<div class="sect4">
+<h5 id="span-class-image-img-src-images-positioneditordeletetool-png-alt-delete-tool-width-18-span-delete-tool"><a class="anchor" href="#span-class-image-img-src-images-positioneditordeletetool-png-alt-delete-tool-width-18-span-delete-tool"></a><a class="link" href="#span-class-image-img-src-images-positioneditordeletetool-png-alt-delete-tool-width-18-span-delete-tool"><span class="image"><img src="images/PositionEditorDeleteTool.png" alt="Delete Tool" width="18"></span> Delete Tool</a></h5>
+<div class="paragraph">
+<p>When the <em>Delete Tool</em> is selected, the user can quickly delete all the features that the user
+clicks on in the map.</p>
+</div>
+</div>
+</div>
+<div class="sect3">
+<h4 id="action-button-panel"><a class="anchor" href="#action-button-panel"></a><a class="link" href="#action-button-panel">6.3.2. Action Button Panel</a></h4>
+<div class="paragraph">
+<p>The next row of buttons is for various actions. Clicking the "Cancel" button will cancel all
+changes and close the editor.</p>
+</div>
+<div class="paragraph">
+<p>Clicking "OK" will update the underlying graphical model and close the editor.</p>
+</div>
+<div class="paragraph">
+<p>Clicking the <span class="image"><img src="images/PositionEditorToggleFeatures.png" alt="Toggle Show Features" width="18"></span> Show/Hide Features
+toggle button will alternately show and hide the <em>Features Panel</em>.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="action-menu"><a class="anchor" href="#action-menu"></a><a class="link" href="#action-menu">6.3.3. Action Menu</a></h4>
+<div class="imageblock">
+<div class="content">
+<img src="images/PositionEditorActionMenu.png" alt="Position Editor Action Menu" width="140">
+</div>
+</div>
+<div class="paragraph">
+<p>The <em>Action Menu</em> contains a multitude of functions for manipulating the features of the
+<em>Position Editor</em>.</p>
+</div>
+<div class="paragraph">
+<p>The actual list of functions in the menu depends on the current feature selection.</p>
+</div>
+<div class="sect4">
+<h5 id="clear-all-action"><a class="anchor" href="#clear-all-action"></a><a class="link" href="#clear-all-action">Clear All Action</a></h5>
+<div class="paragraph">
+<p>The <em>Clear All</em> action will clear the editor.</p>
+</div>
+</div>
+<div class="sect4">
+<h5 id="zoom-to-extent-action"><a class="anchor" href="#zoom-to-extent-action"></a><a class="link" href="#zoom-to-extent-action">Zoom to Extent Action</a></h5>
+<div class="paragraph">
+<p>When enacting the <em>Zoom to Extent</em> action, the editor map will pan and zoom so as to include
+all the features of the geographical model.</p>
+</div>
+</div>
+<div class="sect4">
+<h5 id="edit-as-text-action"><a class="anchor" href="#edit-as-text-action"></a><a class="link" href="#edit-as-text-action">Edit as Text Action</a></h5>
+<div class="paragraph">
+<p>The <em>Edit as Text</em> option is only available when the no geometry has been defined, or the
+geometry is sufficiently simple.</p>
+</div>
+<div class="paragraph">
+<p>The edited geometry will be opened in the <a href="#text-editor">Text Editor</a> described in a previous section.</p>
+</div>
+</div>
+<div class="sect4">
+<h5 id="import-action-2"><a class="anchor" href="#import-action-2"></a><a class="link" href="#import-action-2">Import Action</a></h5>
+<div class="imageblock">
+<div class="content">
+<img src="images/PositionEditorImportGeometry.png" alt="Position Editor Import Geometry" width="400">
+</div>
+</div>
+<div class="paragraph">
+<p>The <em>Import</em> action will open a dialog and allow the user to import a geometry from
+one of the following sources:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><em>From Area</em>: Areas may be administratively defined with a geometry.
+This tab will allow the user to select the area to import a geometry from.</p>
+</li>
+<li>
+<p><em>From Text</em>: Allows the user to import a geometry specified in plain text, as described in the
+<a href="#text-editor">Text Editor</a> section.</p>
+</li>
+<li>
+<p><em>From UTM</em>: Allows the user to import a list of positions specified in the
+<em>Universal Transverse Mercator</em> (UTM) coordinate system.</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect4">
+<h5 id="add-affected-radius-action"><a class="anchor" href="#add-affected-radius-action"></a><a class="link" href="#add-affected-radius-action">Add Affected Radius Action</a></h5>
+<div class="paragraph">
+<p>If one or more features are selected, the user can enact the <em>Add affected radius</em> action to
+add an affected area with a certain radius around the selected feature(s).</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="images/PositionEditorAffectedRadius.png" alt="Position Editor Affected Radius" width="400">
+</div>
+</div>
+<div class="paragraph">
+<p>The affected radius feature is tied to the features it was created from (its <em>parent features</em>),
+so, if the user moves or modifies any of the parent features, the affected radius feature
+will be re-computed.</p>
+</div>
+<div class="paragraph">
+<p>The user can also update the radius distance of the affected radius feature, whereupon its
+geometry will be re-computed.</p>
+</div>
+<div class="paragraph">
+<p>Lastly, the user can select the type of restriction that applies to the affected area. By default
+the value is "Affected". However, the user can choose "Restricted", "Speed restricted", "Prohibited"
+and "Stopping prohibited" as well.</p>
+</div>
+</div>
+<div class="sect4">
+<h5 id="add-affected-radius-action-2"><a class="anchor" href="#add-affected-radius-action-2"></a><a class="link" href="#add-affected-radius-action-2">Add Affected Radius Action</a></h5>
+<div class="paragraph">
+<p>If two or more <em>Point</em> features are selected, the user can enact the <em>Add affected path</em> action to
+add an affected path as defined by the points in the order they appear.</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="images/PositionEditorAffectedPath.png" alt="Position Editor Affected Path" width="400">
+</div>
+</div>
+<div class="paragraph">
+<p>The affected path feature is tied to the points it was created from (its <em>parent features</em>),
+so, if the user moves any of the parent features, the affected path feature
+will be re-computed.</p>
+</div>
+<div class="paragraph">
+<p>The user can also select the type of restriction that applies to the affected path. By default
+the value is "Affected". However, the user can choose "Restricted", "Speed restricted", "Prohibited"
+and "Stopping prohibited" as well.</p>
+</div>
+</div>
+<div class="sect4">
+<h5 id="add-affected-area-action"><a class="anchor" href="#add-affected-area-action"></a><a class="link" href="#add-affected-area-action">Add Affected Area Action</a></h5>
+<div class="paragraph">
+<p>If three or more <em>Point</em> features are selected, the user can enact the <em>Add affected area</em> action to
+add an affected area spanned by the points in the order they appear.</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="images/PositionEditorAffectedArea.png" alt="Position Editor Affected Area" width="400">
+</div>
+</div>
+<div class="paragraph">
+<p>The affected area feature is tied to the points it was created from (its <em>parent features</em>),
+so, if the user moves any of the parent features, the affected area feature
+will be re-computed.</p>
+</div>
+<div class="paragraph">
+<p>The user can also select the type of restriction that applies to the affected area. By default
+the value is "Affected". However, the user can choose "Restricted", "Speed restricted", "Prohibited"
+and "Stopping prohibited" as well.</p>
+</div>
+</div>
+<div class="sect4">
+<h5 id="merge-geometries-action"><a class="anchor" href="#merge-geometries-action"></a><a class="link" href="#merge-geometries-action">Merge Geometries Action</a></h5>
+<div class="paragraph">
+<p>If two or more features are selected, the user can enact the <em>Merge Geometries</em> action.</p>
+</div>
+<div class="paragraph">
+<p>The merge function will attempt to be intelligent, depending of the type of the selected features.</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>If all the selected features a of type <em>Point</em> or <em>MultiPoint</em> the resulting feature will be of
+type <em>MultiPoint</em>.</p>
+</li>
+<li>
+<p>If all the selected features a of type <em>LineString</em> or <em>MultiLineString</em> the resulting feature
+will be of type <em>MultiLineString</em>.</p>
+</li>
+<li>
+<p>If all the selected features a of type <em>Polygon</em> or <em>MultiPolygon</em> the resulting feature
+will be of type <em>MultiPolygon</em>.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>If none of these criteria applies, the resulting feature will be of type <em>GeometryCollection</em>.</p>
+</div>
+</div>
+<div class="sect4">
+<h5 id="split-geometries-action"><a class="anchor" href="#split-geometries-action"></a><a class="link" href="#split-geometries-action">Split Geometries Action</a></h5>
+<div class="paragraph">
+<p>If one or more features are selected, the user can enact the <em>Split Geometries</em> action.</p>
+</div>
+<div class="paragraph">
+<p>The split function will attempt to be intelligent, depending of the type of the selected features.</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>A <em>MultiPoint</em> feature will be split into separate <em>Point</em> features.</p>
+</li>
+<li>
+<p>A <em>MultiLineString</em> feature will be split into separate <em>LineString</em> features.</p>
+</li>
+<li>
+<p>A <em>MultiPolygon</em> feature will be split into separate <em>Polygon</em> features.</p>
+</li>
+<li>
+<p>A <em>GeometryCollection</em> feature will be split into its individual geometries.</p>
+</li>
+<li>
+<p>A <em>LineString</em> feature will be split into separate <em>Point</em> features.</p>
+</li>
+<li>
+<p>A <em>Polygon</em> feature will be split into separate <em>Point</em> features.</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect4">
+<h5 id="subtract-geometries-action"><a class="anchor" href="#subtract-geometries-action"></a><a class="link" href="#subtract-geometries-action">Subtract Geometries Action</a></h5>
+<div class="paragraph">
+<p>If two or more <em>Polygon</em> features are selected, the user can enact the <em>Subtract Geometries</em> action.
+The resulting polygon will be identical to the first selected polygon, but with all other
+polygons subtracted (i.e. leaving holes).</p>
+</div>
+</div>
+<div class="sect4">
+<h5 id="convert-to-linestring-action"><a class="anchor" href="#convert-to-linestring-action"></a><a class="link" href="#convert-to-linestring-action">Convert to LineString Action</a></h5>
+<div class="paragraph">
+<p>If a <em>MultiPoint</em> or a <em>Polygon</em> feature is selected, the user can enact the
+<em>Convert to LineString</em> action.
+The resulting <em>LineString</em> feature will form a path between all involved coordinates.</p>
+</div>
+</div>
+<div class="sect4">
+<h5 id="convert-to-polygon-action"><a class="anchor" href="#convert-to-polygon-action"></a><a class="link" href="#convert-to-polygon-action">Convert to Polygon Action</a></h5>
+<div class="paragraph">
+<p>If a <em>MultiPoint</em> or a <em>LineString</em> feature is selected, the user can enact the
+<em>Convert to Polygon</em> action.
+The resulting <em>Polygon</em> feature will form a polygon spanned by all involved coordinates.</p>
+</div>
+</div>
+<div class="sect4">
+<h5 id="convert-to-multipoint-action"><a class="anchor" href="#convert-to-multipoint-action"></a><a class="link" href="#convert-to-multipoint-action">Convert to MultiPoint Action</a></h5>
+<div class="paragraph">
+<p>If a <em>Polygon</em> or a <em>LineString</em> feature is selected, the user can enact the
+<em>Convert to MultiPoint</em> action.
+The resulting <em>MultiPoint</em> feature will contain all involved coordinates.</p>
+</div>
+</div>
+</div>
+<div class="sect3">
+<h4 id="features-panel"><a class="anchor" href="#features-panel"></a><a class="link" href="#features-panel">6.3.4. Features Panel</a></h4>
+<div class="imageblock">
+<div class="content">
+<img src="images/PositionEditorFeaturePanel.png" alt="Position Editor Feature Panel" width="200">
+</div>
+</div>
+<div class="paragraph">
+<p>When the <em>Features Panel</em> is visible, it will list a <em>Feature Panel</em> for all defined
+features.</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>The feature selection checkbox will toggle the selection state of the feature.</p>
+</li>
+<li>
+<p>The zoom-to-extent arrow will pan and zoom the map to the extent of the given feature.</p>
+</li>
+<li>
+<p>The trash icon will delete the feature, and the drag-handle icon can be used to re-arrange
+the features in the <em>Features Panel</em>.</p>
+</li>
+<li>
+<p>When the <em>Name</em> toggle-button is pressed, there will be <em>feature name</em> input fields for all
+supported model languages. A client (e.g. an ECDIS-client) may chose to display the label
+at the center of the feature.</p>
+</li>
+<li>
+<p>When the <em>Restriction</em> toggle-button is pressed, there will be a <em>restriction</em> menu for selecting
+a restriction that applies to the feature.
+Possible values are "Affected",  "Restricted", "Speed restricted", "Prohibited"
+and "Stopping prohibited".
+A client (e.g. an ECDIS-client) may chose to use the restriction flag to drive portrayal or have
+an effect in route computations, etc.</p>
+</li>
+<li>
+<p>The geometry tree will allow a user to inspect and modify the coordinates and coordinate names
+of the actual feature geometry. The geometry tree can be navigated using the mouse or keyboard
+keys such as arrow-up, arrow-down, arrow-left (collapse node), arrow-right (expand node), F2 or enter
+(start editing coordinates or coordinate names) and enter to submit changes.
+The coordinate names, nested below each coordinate, and available in all supported model languages,
+may be displayed by a client (e.g. an ECDIS-client) next to the actual position on a map.
+To a certain extent, the user can also add or remove coordinates by clicking the plus or minus sign
+displayed next to a selected coordinate.</p>
+</li>
+</ol>
+</div>
+<div style="page-break-after: always;"></div>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="message-template-execution"><a class="anchor" href="#message-template-execution"></a><a class="link" href="#message-template-execution">7. Message Template Execution</a></h2>
+<div class="sectionbody">
+<div class="imageblock">
+<div class="content">
+<img src="images/TemplateExecution.png" alt="Template Execution" width="800">
+</div>
+</div>
+<div class="paragraph">
+<p>The <em>Message Template Execution</em> feature is set up and configured per domain by a system administrator.</p>
+</div>
+<div class="paragraph">
+<p>The overarching idea is to allow the user to select and execute a message template for a specific
+hazard, such as "Light Unlit".
+The user will be asked to fill out a few standard template-specific parameters, and then a message
+will be composed and opened in the <a href="#edit-editor-page">Edit Editor Page</a> with most of its fields filled out in
+a standardized manner.</p>
+</div>
+<div class="paragraph">
+<p>This mechanism is particularly suitable for generating Navigational Warnings, since they are mostly
+short and concise, and follow very strict guidelines for how to formulate the messages so as to
+adhere to the standards for MSI, NAVTEX, etc.</p>
+</div>
+<div class="paragraph">
+<p>Notices to Mariners are much less suitable, since they are often longer, more varied and written in
+a more free prose.</p>
+</div>
+<div class="paragraph">
+<p>A <em>Message Template</em> is actually just another name for a <em>category</em> that can be executed as described
+above.
+<em>Categories</em> are assigned to a message in the editor, as described in the <a href="#categories-editor-field">Categories Editor Field</a>
+section, and they are created and managed by system administrators. Please refer to the System
+Administrator Manual.</p>
+</div>
+<div class="sect2">
+<h3 id="template-selection-dialog"><a class="anchor" href="#template-selection-dialog"></a><a class="link" href="#template-selection-dialog">7.1. Template Selection Dialog</a></h3>
+<div class="paragraph">
+<p>The most direct way to commence executing a message template, however, is from the
+template field of the <a href="#blank-editor-page">Blank Editor Page</a> (in domains that support template execution):</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="images/TemplateExecutionField.png" alt="Template Execution Field" width="240">
+</div>
+</div>
+<div class="paragraph">
+<p>If the user knows in advanced which template to execute, she can type it directly into the field.</p>
+</div>
+<div class="paragraph">
+<p>If the user does not know in advance which template to execute, she can click the
+<span class="image"><img src="images/TemplateSelectionBtn.png" alt="Template Selection" width="18"></span> selection button
+in the template field, thereby opening the <em>Template Selection Dialog</em>:</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="images/TemplateSelection.png" alt="Template Selection" width="600">
+</div>
+</div>
+<div class="paragraph">
+<p>The main panel, "Categories", in the left side of the dialog, lists all available
+executable categories (templates).
+The user can select one or more of the categories in this list, and click the "Add Selected"
+button below to add these to the "Selected Categories" panel in the right side of the dialog.</p>
+</div>
+<div class="paragraph">
+<p>For many of the categories, an example message will be displayed in the bottom-right side of the
+dialog to assist the user.</p>
+</div>
+<div class="paragraph">
+<p>Most often, only a single template will be executed, but it is actually possible to execute multiple
+template at once, which will produce a message with one message part per templates.</p>
+</div>
+<div class="paragraph">
+<p>Above the "Categories" panel, there are a couple of fields to filter the available set of categories.
+A "Name" input field that may be used to filter categories by name, and a "Parent Category" field
+that will restrict the categories to a specific parent category (e.g. "Buoy").</p>
+</div>
+<div class="paragraph">
+<p>Once the selection is complete, the user can either click "OK" and return to the <em>Blank Editor Page</em>
+with the updated template selection, or the user may progress directly to the actual template
+execution, by clicking the "Execute Template" button or tab.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="template-execution-dialog"><a class="anchor" href="#template-execution-dialog"></a><a class="link" href="#template-execution-dialog">7.2. Template Execution Dialog</a></h3>
+<div class="paragraph">
+<p>As mentioned above, the user can enter the <em>Template Execution Dialog</em> directly from the
+<em>Template Selection Dialog</em>. Alternatively, the user can click the
+<span class="image"><img src="images/TemplateExecutionBtn.png" alt="Template Execution" width="18"></span> execution button
+in the template field.</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="images/TemplateExecutionDialog.png" alt="Template Execution Dialog" width="800">
+</div>
+</div>
+<div class="paragraph">
+<p>The dialog is divided into three main sections: The general template parameter panels and the
+template-specific parameter panels, both at the left side of the dialog, and the preview panel
+at the right side of the dialog.</p>
+</div>
+<div class="paragraph">
+<p>The user must first fill out the parameters, typically in a top-to-bottom fashion, in the
+parameter panels. At any point of time, the user may click the "Refresh Preview" button to
+actually execute the template, and inspect the result in the preview panel in all supported languages.</p>
+</div>
+<div class="paragraph">
+<p>When the user is satisfied with the result, she can click "OK", upon which, the generated message
+will be opened in the <a href="#edit-editor-page">Edit Editor Page</a> - still unsaved.
+Here, the user should polish the remaining fields and eventually save the message as a new draft.</p>
+</div>
+<div class="paragraph">
+<p>Most of the general template parameters are (sometimes simplified) versions of the corresponding
+editor field described in the <a href="#edit-editor-page">Edit Editor Page</a> chapter.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div id="footer">
+<div id="footer-text">
+Last updated 2017-05-30 08:16:41 CEST
+</div>
+</div>
+<script type="text/x-mathjax-config">
+MathJax.Hub.Config({
+  messageStyle: "none",
+  tex2jax: {
+    inlineMath: [["\\(", "\\)"]],
+    displayMath: [["\\[", "\\]"]],
+    ignoreClass: "nostem|nolatexmath"
+  },
+  asciimath2jax: {
+    delimiters: [["\\$", "\\$"]],
+    ignoreClass: "nostem|noasciimath"
+  },
+  TeX: { equationNumbers: { autoNumber: "none" } }
+});
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.6.0/MathJax.js?config=TeX-MML-AM_HTMLorMML"></script>
+</body>
+</html>
