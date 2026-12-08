@@ -1000,8 +1000,10 @@ written to <code>.local-run/</code>.</p>
 </table>
 <div class="paragraph">
 <p>The development servers pass every request for <code>/rest</code> on to the backend (<code>fe/proxy.conf.mjs</code>),
-so the applications and the API share one origin, as they do in a deployment. No CORS
-configuration exists anywhere, and none is to be added.</p>
+so the applications and the API share one origin, as they do in a deployment. The backend allows
+other origins on the public API alone (<code>/rest/public/v1</code>, see
+<a href="../public-api/api.html#cors">the public API guide</a>); no other CORS configuration exists, and
+none is to be added.</p>
 </div>
 </div>
 <div class="sect2">
@@ -1373,7 +1375,9 @@ carries two of them fails.</p>
 <p>A handler without one would be public by omission. The unit test
 <code>RestControllerSecurityAnnotationTest</code> fails the build when one exists, and at start-up
 <code>CountryContractGuard</code> refuses to start an application with such a handler, as it refuses any CORS
-configuration. The frontends reach the backend on their own origin, so none is needed.</p>
+configuration but the base library&#8217;s own, which lets any origin read the public API
+(<code>PublicApiCorsConfig</code>, <code>/rest/public/v1</code> only). The frontends reach the backend on their own
+origin, so no other is needed.</p>
 </div>
 </div>
 <div class="sect2">
@@ -2485,7 +2489,7 @@ files carry none, and their licence is stated in <code>fe/LICENSE</code> and <co
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2026-12-08 06:58:22 UTC
+Last updated 2026-12-08 07:31:26 UTC
 </div>
 </div>
 </body>
