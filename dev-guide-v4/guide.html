@@ -913,7 +913,12 @@ script starts one that is missing or stopped, and never stops or recreates one t
 </li>
 <li>
 <p>launches the backend, the generic English application in <code>be/niord-app/</code>, with the JVM in UTC
-and in the <code>development</code> mode, which both applications show as a ribbon;</p>
+and in the <code>development</code> mode. That mode is not production, so the administration application
+shows its test badge under the logo and the public site its ribbon, and the backend labels what
+it sends to the public as test data: the public API&#8217;s message titles start with
+`[TEST DATA - NOT FOR NAVIGATION] `, every PDF carries a test-data banner and watermark, every
+mail MailHog catches has the label in its subject and text, and the public site&#8217;s maps carry a
+watermark;</p>
 </li>
 <li>
 <p>starts the development server of the administration application, the public site, or both, so
@@ -2072,7 +2077,8 @@ base product&#8217;s (<a href="#code-data-and-configuration">Code, data and conf
 <div class="paragraph">
 <p>A new version of the base product reaches a country as one pull request in the country&#8217;s
 repository, which moves the pins; the country runs its set-up and its tests on it, and a person
-reviews and merges it.</p>
+reviews and merges it, or, where the country has switched it on, the country&#8217;s own workflow merges
+a green one that asks for nothing.</p>
 </div>
 </div>
 <div class="sect2">
@@ -2307,7 +2313,10 @@ it does not contain "niord" already: <code>niord-proxy</code> in a release named
 in one named <code>staging</code>. The chart&#8217;s version is the application&#8217;s version, and the image tag defaults to it, so pinning the
 chart pins the images. <code>be/k8s/README.md</code> describes the values, the two modes of Keycloak
 (development, with the test realm, and production), and how to run the whole chart on a local
-Kubernetes cluster.</p>
+Kubernetes cluster. The chart renders the app only with <code>app.settings.mode</code>, the deployment&#8217;s
+execution mode: <code>production</code> on the production environment, and any other word, such as <code>test</code> or
+<code>staging</code>, makes the backend label what it sends to the public as test data
+(<a href="../sysadmin-manual/manual.html#test-system">A Test System</a>).</p>
 </div>
 </div>
 <div class="sect2">
@@ -2376,7 +2385,9 @@ else. The checking workflows run on every pull request, into any branch, drafts 
 pull request, each workflow first looks at which files the change touches and skips the work that
 does not concern it. On a push to <code>main</code>, a workflow starts only when the push touches the paths it
 watches, and <code>guides.yml</code> never runs on a push: it runs on pull requests that touch the
-guides or their sources, and by hand.</p>
+guides or their sources, and by hand. A job that the merged pull request&#8217;s run already passed on
+the same files is skipped on <code>main</code>, so a merge whose pull request was up to date with <code>main</code> is
+not tested a second time; a job that has no such green run behind it runs again.</p>
 </div>
 <table class="tableblock frame-all grid-all stretch">
 <colgroup>
@@ -2423,7 +2434,7 @@ guides or their sources, and by hand.</p>
 <p>A ruleset on <code>main</code> requires three checks before a pull request merges: <strong>Frontend gate</strong> for the
 administration application, <strong>Info gate</strong> for the public site and <strong>Unit tests</strong> for the backend. The
 two gates are jobs that summarise their workflow: each is green only when every other job of its
-workflow succeeded. <strong>Unit tests</strong> is not such a gate. It is the backend&#8217;s unit-test job itself and
+workflow succeeded, or, on <code>main</code>, was skipped because the pull request&#8217;s run had passed it. <strong>Unit tests</strong> is not such a gate. It is the backend&#8217;s unit-test job itself and
 says nothing about the integration tests or the generated country, which are jobs of their own
 beside it and are not required for the merge. So read every check, the required ones and the
 others, before merging: a red run of the integration tests on <code>main</code> stops the publication of that
@@ -2474,7 +2485,7 @@ files carry none, and their licence is stated in <code>fe/LICENSE</code> and <co
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2026-12-03 09:24:07 UTC
+Last updated 2026-12-08 06:58:22 UTC
 </div>
 </div>
 </body>

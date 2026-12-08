@@ -1344,7 +1344,7 @@ in the next chapter, <a href="#publication-categories">Publication Categories</a
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">One-off publication</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">A publication that comes out once: an uploaded document, a link to a document elsewhere, or a
-  publication that only exists so that messages can cite it (a list of wrecks, a journal number).
+  publication that only exists so that messages can cite it (a list of wrecks).
   A one-off publication is a series with exactly one issue.</p></td>
 </tr>
 <tr>
@@ -1386,7 +1386,8 @@ in the next chapter, <a href="#publication-categories">Publication Categories</a
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Public period</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">When the public site lists the issue. It starts when the issue is published and normally ends
-  when the next issue of the series is published.</p></td>
+  when the next issue of the series is published. A compilation is the exception: its public
+  period is its content period (see <a href="#publication-compilations">Compilations</a>).</p></td>
 </tr>
 </tbody>
 </table>
@@ -1516,7 +1517,7 @@ with no open issue offers <em>New issue</em> instead (see <a href="#publication-
 <div class="paragraph">
 <p>A series with no fixed frequency has no periods to draw. Its card says how many issues it has and
 which came out last, and what kind of content its next issue would be (<em>Issues are uploaded as
-PDF</em>, <em>Issues are external links</em>). A series that has released nothing for several periods is
+PDF</em>, <em>Issues are links</em>). A series that has released nothing for several periods is
 marked <em>dormant</em>.</p>
 </div>
 </div>
@@ -1529,7 +1530,7 @@ marked <em>dormant</em>.</p>
 </div>
 <div class="paragraph">
 <p>The table lists the one-off publications of the domain with their <em>Type</em> (<em>Uploaded PDF</em>,
-<em>External link</em> or <em>Reference only</em>), their <em>Status</em> (<em>Draft</em>, <em>Published</em> or <em>Withdrawn</em>), when
+<em>Link</em> or <em>Reference only</em>), their <em>Status</em> (<em>Draft</em>, <em>Published</em> or <em>Withdrawn</em>), when
 they are <em>Public</em> on the public site, from which domains they <em>Can be cited from</em> and the <em>File /
 link</em> behind them, with a button that copies its address. Click the <em>Public</em> heading to sort the
 rows by the start of their public period, again to reverse the order, and a third time for the
@@ -1606,8 +1607,11 @@ opens as a new series with every setting of the original filled in, and a new <e
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a id="none-file-type"></a><a id="link-file-type"></a><a id="uploaded-file-file-type"></a>Content type</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">What an issue holds: <em>Generated from criteria</em> (Niord selects the messages by the criteria on the
   <em>Criteria</em> tab and renders a document at every release), <em>Uploaded PDF</em> (a file you upload for
-  each issue), <em>External link</em> (an address of a document elsewhere) or <em>Reference only</em> (no
-  document; the publication exists to be cited).</p></td>
+  each issue), <em>Link</em> (an address of a document elsewhere) or <em>Reference only</em> (no
+  document; the publication exists to be cited). A link publication carried over from the previous
+  system without an address of its own gets its address on each message instead, in the editor,
+  when <em>A separate file per language</em> is off; an issue of a link publication made here needs its
+  address before it can be published.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Can be cited from messages in</p></td>
@@ -1688,7 +1692,7 @@ links has only the file and link patterns.</p>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Link pattern</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">For a series of external links: how the address of each issue is built.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">For a series of links: how the address of each issue is built.</p></td>
 </tr>
 </tbody>
 </table>
@@ -2135,7 +2139,7 @@ does not generate over it.</p>
 again.</p>
 </li>
 <li>
-<p>For a series of external links, type the address in <em>External link</em> and click <em>Save link</em>.</p>
+<p>For a series of links, type the address in <em>Link</em> and click <em>Save link</em>.</p>
 </li>
 </ul>
 </div>
@@ -2287,7 +2291,8 @@ it in or out of the issue;</p>
 <p>generates the document from the series' report (unless a file was uploaded or linked);</p>
 </li>
 <li>
-<p>opens the issue&#8217;s public period, and ends the public period of the issue it follows;</p>
+<p>opens the issue&#8217;s public period, and ends the public period of the issue it follows (a
+compilation&#8217;s public period is set differently, see <a href="#publication-compilations">Compilations</a>);</p>
 </li>
 <li>
 <p>opens the next issue of a series with a frequency.</p>
@@ -2336,7 +2341,10 @@ has to be corrected: messages cancelled, retyped or corrected since, or a change
 criteria or report. The messages are put in order again by the series' sort as it stands now,
 so a change to the sort since the release shows in the amended document. Amending asks for a
 reason; the replaced document is archived and can still
-be opened from the issue&#8217;s history (<em>Replaced document</em>). An issue carried over from the
+be opened from the issue&#8217;s history (<em>Replaced document</em>). On a test system, a PDF opened from
+there carries the test-data marks, and one that cannot be marked, because it is
+password-protected or damaged, is not shown (see
+<a href="../sysadmin-manual/manual.html#test-system">A Test System</a>). An issue carried over from the
 previous system cannot be amended: its messages and document are a historical record.</p>
 <div class="imageblock">
 <div class="content">
@@ -2405,6 +2413,13 @@ source issue is still open.</p>
 <p>The document of a compilation is rendered by its own report, which a system administrator sets up
 in the print reports.</p>
 </div>
+<div class="paragraph">
+<p>A compilation covers a stretch of time that is over when it is published, so its public period is
+its content period: for a yearly compilation, the year it covers. Publishing it does not end the
+public period of the compilation before it, and publishing the next one does not end its own. The
+public site therefore never lists a compilation among the current publications; it is found on the
+<em>Historical NtM and Publications</em> tab under the year it covers.</p>
+</div>
 </div>
 <div class="sect2">
 <h3 id="publication-one-offs"><a class="anchor" href="#publication-one-offs"></a><a class="link" href="#publication-one-offs">6.14. One-off Publications</a></h3>
@@ -2426,7 +2441,7 @@ publication</em>.</p>
 <p><em>Name</em>, in each language.</p>
 </li>
 <li>
-<p><em>Type</em>: <em>Reference only</em>, <em>Uploaded PDF</em> or <em>External link</em> (type the address in each language).</p>
+<p><em>Type</em>: <em>Reference only</em>, <em>Uploaded PDF</em> or <em>Link</em> (type the address in each language).</p>
 </li>
 <li>
 <p><em>Category</em> and <em>Can be cited from messages in</em>, as for a series. The <em>Owner domain</em> is the
@@ -2547,7 +2562,8 @@ read in the new domain&#8217;s time zone; nothing already published changes.</p>
 <div class="paragraph">
 <p>The site&#8217;s <em>Downloads</em> page lists them on the tab <em>Active NtM and Publications</em>, grouped under
 their categories in the categories' order. <em>Historical NtM and Publications</em> lists the publications
-of a date range, with a button for each of the last five years.</p>
+of a date range, with a button for each of the last five years. A compilation is only ever on the
+historical tab, under the period it covers (see <a href="#publication-compilations">Compilations</a>).</p>
 </div>
 <div class="imageblock">
 <div class="content">
@@ -3612,7 +3628,7 @@ example <code>[ "PUBLISHED" ]</code>) and its filter in <code>messageFilter</cod
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2026-12-03 09:24:07 UTC
+Last updated 2026-12-08 06:58:22 UTC
 </div>
 </div>
 <script type="text/x-mathjax-config">

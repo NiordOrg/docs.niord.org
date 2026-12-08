@@ -749,7 +749,7 @@ pointing into a door) and the language menu (a flag).</p>
 opens a single list with the pages, the help, your account and the languages. The domain menu
 stays visible beside the button, because it tells you which data you are working on.</p>
 </div>
-<div class="paragraph">
+<div id="test-system" class="paragraph">
 <p>A deployment that is not the production system, for example a test system, shows a red badge
 under the logo, such as <em>TEST</em>, so that nobody mistakes test data for real warnings and notices:</p>
 </div>
@@ -757,6 +757,36 @@ under the logo, such as <em>TEST</em>, so that nobody mistakes test data for rea
 <div class="content">
 <img src="images/DeploymentBadge.png" alt="Badge of a Test System" width="49">
 </div>
+</div>
+<div class="paragraph">
+<p>A test system also labels everything it sends or hands out as test data, since it often holds a
+copy of the real messages:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Every PDF it makes, your own prints included, and every stored PDF it hands out, such as a
+message&#8217;s attachment or a publication&#8217;s document, has <em>TEST DATA - NOT FOR NAVIGATION</em> at the top
+of its first page and a large <em>TEST DATA</em> watermark on every page. A stored PDF that cannot be
+marked, because it is password-protected or damaged, is not shown: the browser shows the short
+text "TEST DATA - NOT FOR NAVIGATION. This document cannot be shown on a test system: it cannot be
+marked as test data." Pictures and other files open as they are.</p>
+</li>
+<li>
+<p>Every mail it sends, yours included, has <code>[TEST DATA - NOT FOR NAVIGATION]</code> in front of its
+subject and <em>TEST DATA - NOT FOR NAVIGATION</em> at the top of its text.</p>
+</li>
+<li>
+<p>The public site starts every message title with the same label and writes it across its maps.</p>
+</li>
+<li>
+<p>It posts nothing to Twitter.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>The lists, the editor and the maps of this application show the messages as they are, without the
+label, and the label is never saved with a message.</p>
 </div>
 </div>
 <div class="sect2">
@@ -1605,7 +1635,8 @@ leaves the choice to you.</p>
 take a while. When the PDF cannot be made, for example because a message was deleted in the
 meantime, Niord says so instead: <em>The document could not be generated.</em> The browser remembers the
 layout, the paper size and the thumbnails for the next time; the report and its settings start
-afresh each time.</p>
+afresh each time. On a test system the PDF is marked as test data (see
+<a href="#test-system">Test System</a>).</p>
 </div>
 </div>
 <div class="sect3">
@@ -1664,7 +1695,8 @@ also mail someone who is not a user of Niord.</p>
 example, you follow up on the work a Notice to Mariners describes. Niord queues the mail and sends
 it shortly after, as the message on the screen says. <em>My mails&#8230;&#8203;</em> in the same menu shows whether it
 was sent (see <a href="#my-mails-action">My Mails Action</a>), and Niord warns you when a mail of yours could not be sent after
-its retries.</p>
+its retries. On a test system the mail leaves with the test-data label in its subject and at the
+top of its text (see <a href="#test-system">Test System</a>).</p>
 </div>
 </div>
 <div class="sect3">
@@ -1786,6 +1818,11 @@ messages, a page that shows them, and the files attached to them, such as the pi
 to Mariners. It can be read back into Niord with the <a href="#import-action">Import Action</a>. An archive holds at
 most 1,000 messages: when the filter has found more, Niord says so as the download starts, and the archive
 holds the first 1,000 in the order of the list.</p>
+</div>
+<div class="paragraph">
+<p>On a test system (see <a href="#test-system">Test System</a>), the PDF files in the archive carry the test-data marks, and a
+PDF that cannot be marked, because it is password-protected or damaged, is left out of the archive. The other files
+are exported as they are stored.</p>
 </div>
 </div>
 <div class="sect3">
@@ -2005,6 +2042,20 @@ domain.</p>
 </li>
 </ul>
 </div>
+</li>
+<li>
+<p>The language buttons show the message in another of the languages messages are written in: one
+button for each, with the language&#8217;s flag and code, as in the editor&#8217;s live preview, and the one
+in use filled. A language your Niord has no flag for shows its code alone. The panel
+opens in the language you use Niord in or, where no messages are written in that language, in
+the deployment&#8217;s default language. The buttons switch what was written for the message (its
+title, its text, its publication line and its source) and the names of the positions on the map,
+which keeps its place and zoom. The labels beside the fields, such as <em>References</em> and <em>Charts</em>,
+the words after a reference and the date the message was published stay in the language you use
+Niord in. Your choice holds while you step through the list with the arrows or follow a
+reference, and ends when you close the panel. When a message has no version in the language you
+chose, it is shown in a language it has, and a dimmed flag after its title says which. The
+buttons are left out where messages are written in one language only.</p>
 </li>
 <li>
 <p>The question mark opens this section of the manual, and <em>Close</em> closes the panel.</p>
@@ -2684,6 +2735,12 @@ follow-up dates in the Messages list, which marks a message whose follow-up date
 </ul>
 </div>
 <div class="paragraph">
+<p>The closed row shows the publish dates and, when the message has a follow-up date, that date with
+the number of days until it, such as <em>in 43 days</em>. From the follow-up day itself the follow-up date
+is shown in red, and the row counts the days since instead: <em>today</em>, <em>yesterday</em>, <em>3 days ago</em>. A
+message with a follow-up date and no publish dates shows <em>No publish dates</em> before it.</p>
+</div>
+<div class="paragraph">
 <p>The publish-from date can be changed only while the message is a draft or verified. The
 publish-to and follow-up dates can still be changed on a published message, by a user who may edit
 published messages.</p>
@@ -2881,6 +2938,15 @@ field shows them on a small map and lists the positions with their names.</p>
 <div class="ulist">
 <ul>
 <li>
+<p><strong>Layers</strong>, in the bottom left corner of the map, switches the map&#8217;s layers on and off, such as
+the sea chart where your site has one. Whether the sea chart is on when the map opens is a
+setting of your site.</p>
+</li>
+<li>
+<p>To make the map taller, drag its bottom right corner. The map is back at its first size the
+next time the field opens.</p>
+</li>
+<li>
 <p><strong>Edit positions</strong> opens the position editor, where you draw on the map.</p>
 </li>
 <li>
@@ -3021,8 +3087,10 @@ the cursor is in.</p>
 </div>
 <div class="paragraph">
 <p>Fill in the <strong>URL</strong>, the <strong>Text to display</strong> and, if you like, a <strong>Title</strong> shown when the reader points
-at the link, and choose whether the link opens in the <strong>Same window</strong> or a <strong>New window</strong>. <strong>Save</strong>
-inserts the link; <strong>Remove link</strong> removes a link the cursor is in.</p>
+at the link, and choose whether the link opens in the <strong>Same window</strong> or a <strong>New window</strong>. A new link
+starts on <strong>Same window</strong>, except in the Publication texts (<a href="#publication-editor-field">Publication Field</a>), where it
+starts on <strong>New window</strong>; a link that is already in the text shows the choice it was saved with.
+<strong>Save</strong> inserts the link; <strong>Remove link</strong> removes a link the cursor is in.</p>
 </div>
 <div class="paragraph">
 <p><strong>Insert image</strong> opens <em>Select an image</em>, which lists the message&#8217;s attachments that are images.
@@ -3250,7 +3318,8 @@ ID</strong> field holds the ID the SafetyNET authority gave the message, such as
 </dd>
 <dt class="hdlist1">Twitter</dt>
 <dd>
-<p>The box holds the tweet, at most 140 characters.</p>
+<p>The box holds the tweet, at most 140 characters. A test system posts nothing (see
+<a href="#test-system">Test System</a>).</p>
 </dd>
 <dt class="hdlist1">Audio</dt>
 <dd>
@@ -3344,6 +3413,11 @@ lights in the list of lights. Type them separated by commas; while the box is em
 <div class="paragraph">
 <p>Click <strong>Update all languages</strong> to update the text of every language, or <strong>Update English only</strong>
 (named after the language you are in) to update only that language.</p>
+</div>
+<div class="paragraph">
+<p>A cited publication with an address opens in a new window. A link you make yourself with
+<span class="image"><img src="images/TextEditorToolLinks.png" alt="Insert or edit link" width="16"></span> <strong>Insert or edit link</strong> in these texts starts
+on <strong>New window</strong> too (see <a href="#insert-link-and-image">Insert or Edit Link and Insert Image</a>).</p>
 </div>
 </div>
 <div class="sect3">
@@ -3877,7 +3951,8 @@ positions; see <a href="#positions-editor-field">Positions</a> in the Editor cha
 <div class="paragraph">
 <p>To open it, open a message in the editor, click the <strong>Positions</strong> row of a message part and then
 <strong>Edit positions</strong>. The row shows a small map of the part&#8217;s positions and a numbered list of them,
-and the two buttons <strong>Edit positions</strong> and <strong>Edit as text</strong> (<a href="#text-editor">Editing Positions as Text</a>). The buttons are there
+and the two buttons <strong>Edit positions</strong> and <strong>Edit as text</strong> (<a href="#text-editor">Editing Positions as Text</a>). The small map has a
+<strong>Layers</strong> box, and you drag its bottom right corner to make it taller. The buttons are there
 while you can edit the message. The same editor opens from the <strong>Positions</strong> of a template on the
 <em>Execute templates</em> page (<a href="#message-template-execution">Message Template Execution</a>). Administrators use it for the extent of
 areas and charts too, with the tools that fit there (a <strong>Box</strong> tool among them, and no <strong>Measure</strong>)
@@ -4563,7 +4638,8 @@ are the same fields as in the editor (see <a href="#edit-editor-page">Edit Page<
 <p><strong>Event dates</strong>: <strong>Add date</strong> adds a period, with <strong>All day</strong> and the trash icon to remove it.</p>
 </li>
 <li>
-<p><strong>Positions</strong>: a small map of the template&#8217;s positions, a numbered list, <strong>Edit positions</strong>, which
+<p><strong>Positions</strong>: a small map of the template&#8217;s positions, with <strong>Layers</strong> and a bottom right corner
+you drag to make it taller, as in the editor, a numbered list, <strong>Edit positions</strong>, which
 opens the <a href="#position-editor">position editor</a>, and <strong>Edit as text</strong> (<a href="#text-editor">Editing Positions as Text</a>). When the
 message has no area yet, Niord fills in the areas from the positions; <strong>Compute from locations</strong>
 under <strong>Areas</strong> does it again, replacing the areas chosen.</p>
@@ -4952,7 +5028,7 @@ complete the drafts and publish them.</p>
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2026-12-03 09:24:07 UTC
+Last updated 2026-12-08 06:58:22 UTC
 </div>
 </div>
 <script type="text/x-mathjax-config">

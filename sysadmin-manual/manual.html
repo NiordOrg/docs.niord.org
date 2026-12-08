@@ -1267,7 +1267,8 @@ channel. The base product has four services:</p>
 <p><strong>Audio mailing list</strong>: a fuller text of the message, worded to be read out on the radio.</p>
 </li>
 <li>
-<p><strong>Twitter</strong>: a post on X (formerly Twitter), sent when the message is published.</p>
+<p><strong>Twitter</strong>: a post on X (formerly Twitter), sent when the message is published; never from a test system (see
+<a href="#twitter-settings">Twitter</a> below).</p>
 </li>
 </ul>
 </div>
@@ -1501,6 +1502,12 @@ registered for your account in the developer portal of X. All four are required.
 </div>
 <div class="paragraph">
 <p><strong>Save Settings</strong> stores them and closes the dialog; <strong>Close</strong> closes it without saving.</p>
+</div>
+<div class="paragraph">
+<p>A test system (see <a href="#test-system">A Test System</a>) posts nothing to X, whatever its Twitter types and their settings
+say, so a copy of the production data with its credentials cannot post from it. When a message with a Twitter
+promulgation is published there, the server log has the INFO line "Not posted to Twitter for message &lt;id&gt;: a
+non-production deployment does not post", and nothing else happens.</p>
 </div>
 </div>
 </div>
@@ -3290,6 +3297,13 @@ Then Niord turns the HTML into a PDF.</p>
 </li>
 </ul>
 </div>
+<div class="paragraph">
+<p>On a test system (see <a href="#test-system">A Test System</a>), Niord adds two marks to every PDF it makes, whatever the
+template says: <em>TEST DATA - NOT FOR NAVIGATION</em> in large red letters at the top of the first page, and a large
+diagonal <em>TEST DATA</em> watermark on every page. A template cannot remove them, and the production system&#8217;s PDFs carry
+neither. The first mark takes about two centimetres at the top of the first page, so a first page that the template
+fills to its last line can push its last lines onto the next page.</p>
+</div>
 </div>
 <div class="sect2">
 <h3 id="adding-or-editing-a-print-report"><a class="anchor" href="#adding-or-editing-a-print-report"></a><a class="link" href="#adding-or-editing-a-print-report">12.3. Adding or Editing a Print Report</a></h3>
@@ -3554,6 +3568,14 @@ fifth.</p>
 it is sent again after the setting is opened, those recipients get it a second time; the confirmation lists every
 recipient of the mails before they are sent. A mail that an earlier version of Niord, before <em>Held</em> existed, marked
 <em>Sent</em> under a list cannot be told apart from a delivered one.</p>
+</div>
+<div class="paragraph">
+<p>On a test system (see <a href="#test-system">A Test System</a>), every mail leaves with <code>[TEST DATA - NOT FOR NAVIGATION] ` in
+front of its subject, and with _TEST DATA - NOT FOR NAVIGATION_ at the top of its text: a red block that opens the
+HTML text, and the first line of the plain text. Niord adds the label as it sends the mail and never stores it, so
+the list and the mail's details on this page show the subject and the content as the mail was made, and a mail sent
+again is labelled once as it leaves again. The label decides nothing about who gets the mail: that is
+`mailValidRecipients</code> alone, and a recipient it lets through gets the labelled mail.</p>
 </div>
 <div class="paragraph">
 <p>Niord reads <code>mailValidRecipients</code> for every mail it sends, so a change to it applies within a minute.
@@ -3872,6 +3894,12 @@ series:</p>
 copies by it: a published message of the target series that has a legacy id the other server no longer
 publishes is cancelled. So give each integration point target series of its own, which no other import fills.</p>
 </div>
+<div class="paragraph">
+<p>When the other server is a test system, every title it sends starts with `[TEST DATA - NOT FOR NAVIGATION] ` (see
+<a href="#test-system">A Test System</a>). Niord removes the label before it stores the messages, so they are imported with
+their titles as the other server keeps them, and the run writes one INFO line in the server log, which names the
+integration point and says that the other server is not a production server.</p>
+</div>
 </div>
 <div class="sect2">
 <h3 id="niord-integration-security"><a class="anchor" href="#niord-integration-security"></a><a class="link" href="#niord-integration-security">14.4. Private Addresses</a></h3>
@@ -4097,6 +4125,15 @@ the browser&#8217;s cache is emptied. When you change both the provider and its 
 the old token between the two saves, and its tiles may fail for that moment.</p>
 </li>
 <li>
+<p><code>wmsLayerEnabled</code> shows the sea chart as a layer on the maps of the administration application, and
+<code>wmsProtected</code> shows it only to a user who is signed in. <code>wmsLayerEnabledByDefault</code> decides whether the sea chart
+is switched on when a map opens: the message list&#8217;s map, the message details, the position editor, the small map
+of a message part&#8217;s <em>Positions</em> field and of a template&#8217;s positions, and the other maps with a <strong>Layers</strong> box.
+Without it the maps open on OpenStreetMap, and a user switches the sea chart on in <strong>Layers</strong>; that choice is not
+remembered. It acts only where <code>wmsLayerEnabled</code> shows the layer, and the application reads it when it starts, so
+an open window follows a change when the page is loaded again.</p>
+</li>
+<li>
 <p><code>mapImageSize</code> is the size of the map pictures of messages. After a change, each picture is drawn again at the
 new size the first time it is asked for.</p>
 </li>
@@ -4169,6 +4206,12 @@ with.</p>
 <td class="tableblock halign-left valign-top"><p class="tableblock">The country and the organisation that run the deployment. Both are required.</p></td>
 </tr>
 <tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>mode</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Whether the deployment is the production system: <code>production</code> on the production system, and any other value,
+  such as <code>test</code> or <code>staging</code>, on a test system (see <a href="#test-system">A Test System</a>). The deployment sets it, with an
+  environment variable or a system property.</p></td>
+</tr>
+<tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>documentationUrl</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">The address of the user guides. Every help button of the administration application opens a page under this
   address; the default is <code>https://docs.niord.org</code>.</p></td>
@@ -4194,7 +4237,69 @@ with.</p>
 </table>
 </div>
 <div class="sect2">
-<h3 id="editing-a-system-setting"><a class="anchor" href="#editing-a-system-setting"></a><a class="link" href="#editing-a-system-setting">15.6. Editing a System Setting</a></h3>
+<h3 id="test-system"><a class="anchor" href="#test-system"></a><a class="link" href="#test-system">15.6. A Test System</a></h3>
+<div class="paragraph">
+<p>The setting <code>mode</code> decides whether a deployment is the production system. <code>production</code>, written in any case, is the
+production system, and so is an empty value. Any other value, such as <code>test</code>, <code>staging</code> or <code>development</code>, makes the
+deployment a test system. A test system is often loaded with a copy of the production data, so everything it sends or
+hands out to the public says that it is test data:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Both applications show a test banner with the mode&#8217;s words: the administration application a red badge under its
+logo, the public site a ribbon across its corner.</p>
+</li>
+<li>
+<p>Every message title the public API returns starts with `[TEST DATA - NOT FOR NAVIGATION] `
+(<a href="../public-api/api.html#test-systems">Niord Public API</a>). The public site shows the titles as the API gives
+them, and draws the words <em>TEST DATA - NOT FOR NAVIGATION</em> over each of its maps.</p>
+</li>
+<li>
+<p>Every PDF Niord makes, the public site&#8217;s prints and the editors' prints alike, has <em>TEST DATA - NOT FOR NAVIGATION</em>
+at the top of its first page and a large <em>TEST DATA</em> watermark on every page (see <a href="#generating-pdfs">Generating
+PDFs</a>). A stored PDF, such as a publication&#8217;s document or a message&#8217;s attachment, is handed out with the same
+marks; one that cannot be marked, because it is password-protected or damaged, is not handed out at all. Pictures
+and other files are handed out as they are.</p>
+</li>
+<li>
+<p>Every mail has the label in front of its subject and at the top of its text (see <a href="#mail-queue">Mail Queue</a>).</p>
+</li>
+<li>
+<p>Nothing is posted to Twitter (see <a href="#promulgation-types">Promulgation Types</a>).</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Niord adds these marks as the data leaves the server, and never stores them: the administration application&#8217;s lists,
+editor and maps, and the <em>Mail Queue</em> page, show the data as it is. Which mails really leave the server is still
+decided by <code>mailValidRecipients</code> alone.</p>
+</div>
+<div class="paragraph">
+<p>A new database gets <code>test</code> from the settings file, and a database copied from the production system carries
+<code>production</code>, which would make a test system pass for the production system. So the deployment sets <code>mode</code> itself,
+with an environment variable or a system property named <code>mode</code> (see
+<a href="#settings-from-environment-variables">Settings from Environment Variables</a>), which wins over the row; the Kubernetes
+chart of the base product does not deploy without it. A value saved on this page takes effect at once, on every
+server within about half a minute, but only where the deployment sets no mode.</p>
+</div>
+<div class="paragraph">
+<p>The server log says, when the server starts and whenever the mode changes, which mode it runs in, what decided it,
+and whether the test-data labelling is on, for example:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="CodeRay highlight"><code data-lang="asciidoc">Execution mode is 'production', decided by an environment variable or system property: test-data labelling is OFF</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>When the line names <code>the stored setting</code> or <code>the settings file's default</code> instead, it is a warning, and it ends with
+"A deployment is expected to set its mode itself, by an environment variable or system property named mode
+(mode=production on a production deployment)".</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="editing-a-system-setting"><a class="anchor" href="#editing-a-system-setting"></a><a class="link" href="#editing-a-system-setting">15.7. Editing a System Setting</a></h3>
 <div class="paragraph">
 <p>Click the <strong>Edit Setting</strong> button (the pencil) of a row. The editor opens beside the list:</p>
 </div>
@@ -4235,7 +4340,7 @@ Niord can draw.</p>
 </div>
 </div>
 <div class="sect2">
-<h3 id="importing-and-exporting-settings"><a class="anchor" href="#importing-and-exporting-settings"></a><a class="link" href="#importing-and-exporting-settings">15.7. Importing and Exporting Settings</a></h3>
+<h3 id="importing-and-exporting-settings"><a class="anchor" href="#importing-and-exporting-settings"></a><a class="link" href="#importing-and-exporting-settings">15.8. Importing and Exporting Settings</a></h3>
 <div class="paragraph">
 <p>The menu of the gear button (<em>Settings actions</em>) has <strong>Export&#8230;&#8203;</strong> and <strong>Import&#8230;&#8203;</strong>.</p>
 </div>
@@ -5043,7 +5148,7 @@ lets the call through only when the caller has the <em>admin</em> role in the cu
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2026-12-03 09:24:07 UTC
+Last updated 2026-12-08 06:58:22 UTC
 </div>
 </div>
 <script type="text/x-mathjax-config">
