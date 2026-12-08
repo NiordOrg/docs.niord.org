@@ -533,23 +533,28 @@ table.CodeRay td.code{padding:0 0 0 .75em}
 <li><a href="#introduction">1. Introduction</a></li>
 <li><a href="#niord-public-api">2. Niord Public API</a>
 <ul class="sectlevel2">
-<li><a href="#niord-systems">2.1. Niord Systems</a></li>
-<li><a href="#using-the-api">2.2. Using the API</a></li>
-<li><a href="#openapi">2.3. OpenAPI document and Swagger UI</a></li>
-<li><a href="#endpoints">2.4. Endpoints</a>
+<li><a href="#niord-systems">2.1. Niord Systems</a>
 <ul class="sectlevel3">
-<li><a href="#common-parameters">2.4.1. Common parameters</a></li>
-<li><a href="#messages">2.4.2. /rest/public/v1/messages</a></li>
-<li><a href="#message">2.4.3. /rest/public/v1/message/{messageId}</a></li>
-<li><a href="#publications">2.4.4. /rest/public/v1/publications</a></li>
-<li><a href="#publication">2.4.5. /rest/public/v1/publication/{publicationId}</a></li>
-<li><a href="#area">2.4.6. /rest/public/v1/area/{areaId}</a></li>
-<li><a href="#sub-areas">2.4.7. /rest/public/v1/area/{areaId}/sub-areas</a></li>
-<li><a href="#xsd">2.4.8. /rest/public/v1/xsd/{schemaFile}</a></li>
+<li><a href="#test-systems">2.1.1. Test systems</a></li>
 </ul>
 </li>
-<li><a href="#errors">2.5. Error answers</a></li>
-<li><a href="#examples">2.6. Examples</a></li>
+<li><a href="#terms-of-use">2.2. Terms of use</a></li>
+<li><a href="#using-the-api">2.3. Using the API</a></li>
+<li><a href="#openapi">2.4. OpenAPI document and Swagger UI</a></li>
+<li><a href="#endpoints">2.5. Endpoints</a>
+<ul class="sectlevel3">
+<li><a href="#common-parameters">2.5.1. Common parameters</a></li>
+<li><a href="#messages">2.5.2. /rest/public/v1/messages</a></li>
+<li><a href="#message">2.5.3. /rest/public/v1/message/{messageId}</a></li>
+<li><a href="#publications">2.5.4. /rest/public/v1/publications</a></li>
+<li><a href="#publication">2.5.5. /rest/public/v1/publication/{publicationId}</a></li>
+<li><a href="#area">2.5.6. /rest/public/v1/area/{areaId}</a></li>
+<li><a href="#sub-areas">2.5.7. /rest/public/v1/area/{areaId}/sub-areas</a></li>
+<li><a href="#xsd">2.5.8. /rest/public/v1/xsd/{schemaFile}</a></li>
+</ul>
+</li>
+<li><a href="#errors">2.6. Error answers</a></li>
+<li><a href="#examples">2.7. Examples</a></li>
 </ul>
 </li>
 <li><a href="#other-public-outputs">3. Other Public Outputs</a>
@@ -637,7 +642,8 @@ the categories a system makes public.</p>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Staging</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="https://niord.staging.brs2.dk" target="_blank" rel="noopener">niord.staging.brs2.dk</a></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">A test system, used to try out new versions before they reach production. It may hold test
-messages besides copies of real ones, so it is not a source of nautical information.</p></td>
+messages besides copies of real ones, so it is not a source of nautical information, and it labels
+its messages as test data (see <a href="#test-systems">Test systems</a>).</p></td>
 </tr>
 </tbody>
 </table>
@@ -646,9 +652,83 @@ messages besides copies of real ones, so it is not a source of nautical informat
 and <a href="https://nautiskinformation.staging.brs2.dk" target="_blank" rel="noopener">nautiskinformation.staging.brs2.dk</a>, passes
 requests for <code>/rest/public/v1/</code> on to its system, so the API can be reached under either host.</p>
 </div>
+<div class="sect3">
+<h4 id="test-systems"><a class="anchor" href="#test-systems"></a><a class="link" href="#test-systems">2.1.1. Test systems</a></h4>
+<div class="paragraph">
+<p>A system that is not the production system, such as the staging system above, is often loaded with
+a copy of the production data, and says so in what it sends:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Every message title it returns, in every language, starts with
+<code>[TEST DATA - NOT FOR NAVIGATION] `, on &lt;&lt;messages,/messages&gt;&gt; and on
+&lt;&lt;message,/message/{messageId}&gt;&gt;. A message without a title, or with an empty one, gets the title
+`[TEST DATA - NOT FOR NAVIGATION]</code>. A client shows the title as it is: it must not remove the
+label. Every other field, and the titles of publications, are the same as on the production
+system, and no parameter or field of the API changes.</p>
+</li>
+<li>
+<p>Every PDF the system makes or serves has <em>TEST DATA - NOT FOR NAVIGATION</em> at the top of its first
+page and a large <em>TEST DATA</em> watermark on every page: the <a href="#message-pdf">messages as PDF</a> it makes,
+and the publications' documents and the PDF attachments of messages it serves under
+<code>/rest/repo/file/</code> (<a href="#repository-files">Files of messages and publications</a>). A stored PDF that
+cannot be marked, because it is password-protected or damaged, is refused with <code>403</code> and a line of
+plain text starting <code>TEST DATA - NOT FOR NAVIGATION</code>.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Pictures and other attachments are served as they are, and the <a href="#map-image">map of a message</a>
+carries no label. The production system sends none of these labels.</p>
+</div>
+</div>
 </div>
 <div class="sect2">
-<h3 id="using-the-api"><a class="anchor" href="#using-the-api"></a><a class="link" href="#using-the-api">2.2. Using the API</a></h3>
+<h3 id="terms-of-use"><a class="anchor" href="#terms-of-use"></a><a class="link" href="#terms-of-use">2.2. Terms of use</a></h3>
+<div class="paragraph">
+<p>The Niord Public API is provided free of charge. You may use it without prior agreement for normal
+purposes, such as displaying navigational warnings, notices to mariners and firing practice
+information in your own systems and services.</p>
+</div>
+<div class="paragraph">
+<p>The API is provided "as is" and "as available", without warranties of any kind. In particular:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Availability.</strong> We give no guarantee of uptime, response times or continuity of service. The API
+may be unavailable, with or without notice, for maintenance or other reasons.</p>
+</li>
+<li>
+<p><strong>Changes.</strong> We may change, extend, restrict or withdraw the API, its endpoints, data formats and
+this documentation at any time and without notice.</p>
+</li>
+<li>
+<p><strong>Rate limiting.</strong> We may limit, throttle or block requests, and change those limits at any time
+and without notice. Please cache responses and avoid unnecessary requests.</p>
+</li>
+<li>
+<p><strong>Data.</strong> We make no guarantee that the data is complete, correct or up to date at the time you
+retrieve it. You are responsible for how you present and use it.</p>
+</li>
+<li>
+<p><strong>Test systems.</strong> Staging and test systems may contain test messages and must never be used as a
+source of nautical information.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>To the fullest extent permitted by law, the Danish Emergency Management Agency accepts no liability
+for any loss or damage, direct or indirect, arising from the use of the API or its data, or from
+the API being unavailable.</p>
+</div>
+<div class="paragraph">
+<p>By using the API you accept these terms.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="using-the-api"><a class="anchor" href="#using-the-api"></a><a class="link" href="#using-the-api">2.3. Using the API</a></h3>
 <div class="paragraph">
 <p>All endpoints are below the path <code>/rest/public/v1</code> of a system, for example
 <code>https://niord.brs2.dk/rest/public/v1/messages</code>. Some general rules:</p>
@@ -685,7 +765,7 @@ the full description.</p>
 </div>
 </div>
 <div class="sect2">
-<h3 id="openapi"><a class="anchor" href="#openapi"></a><a class="link" href="#openapi">2.3. OpenAPI document and Swagger UI</a></h3>
+<h3 id="openapi"><a class="anchor" href="#openapi"></a><a class="link" href="#openapi">2.4. OpenAPI document and Swagger UI</a></h3>
 <div class="paragraph">
 <p>Every system describes its API in an <a href="https://spec.openapis.org/oas/v3.0.3" target="_blank" rel="noopener">OpenAPI</a> document
 (version 3.0.3, JSON), and has a page that shows the document and can try out each endpoint:</p>
@@ -758,7 +838,7 @@ public site), those two addresses redirect to them.</p>
 </div>
 </div>
 <div class="sect2">
-<h3 id="endpoints"><a class="anchor" href="#endpoints"></a><a class="link" href="#endpoints">2.4. Endpoints</a></h3>
+<h3 id="endpoints"><a class="anchor" href="#endpoints"></a><a class="link" href="#endpoints">2.5. Endpoints</a></h3>
 <div class="paragraph">
 <p>The API has seven endpoints. (The two addresses that describe the API itself are under
 <a href="#openapi">OpenAPI document and Swagger UI</a>.)</p>
@@ -809,7 +889,7 @@ parent areas. The MRN is matched without regard to case.</p></td>
 </tbody>
 </table>
 <div class="sect3">
-<h4 id="common-parameters"><a class="anchor" href="#common-parameters"></a><a class="link" href="#common-parameters">2.4.1. Common parameters</a></h4>
+<h4 id="common-parameters"><a class="anchor" href="#common-parameters"></a><a class="link" href="#common-parameters">2.5.1. Common parameters</a></h4>
 <div class="paragraph">
 <p>Most endpoints take some of the following parameters. Each endpoint&#8217;s table says which.</p>
 </div>
@@ -864,7 +944,7 @@ a client generated from the <a href="#openapi">OpenAPI document</a> should send 
 </table>
 </div>
 <div class="sect3">
-<h4 id="messages"><a class="anchor" href="#messages"></a><a class="link" href="#messages">2.4.2. /rest/public/v1/messages</a></h4>
+<h4 id="messages"><a class="anchor" href="#messages"></a><a class="link" href="#messages">2.5.2. /rest/public/v1/messages</a></h4>
 <div class="paragraph">
 <p>Searches the messages. Without any parameter, it returns the messages in force now (status
 <code>PUBLISHED</code>) in the domains the system publishes by default. A <em>domain</em> is the producing system&#8217;s
@@ -976,7 +1056,8 @@ in the minutes after a restart of the server too, when that index is being built
 <p>The answer is a list of messages, each one as described in the
 <a href="../model/model.html#message">message model</a>. An example, taken from a test system and
 shortened (one message, one chart, and the position table cut), with the publication and the
-source replaced by invented ones:</p>
+source replaced by invented ones; its title carries the label of a test system (see
+<a href="#test-systems">Test systems</a>):</p>
 </div>
 <div class="listingblock">
 <div class="content">
@@ -1053,7 +1134,7 @@ source replaced by invented ones:</p>
     <span class="key"><span class="delimiter">&quot;</span><span class="content">descs</span><span class="delimiter">&quot;</span></span>: [
       {
         <span class="key"><span class="delimiter">&quot;</span><span class="content">lang</span><span class="delimiter">&quot;</span></span>: <span class="string"><span class="delimiter">&quot;</span><span class="content">en</span><span class="delimiter">&quot;</span></span>,
-        <span class="key"><span class="delimiter">&quot;</span><span class="content">title</span><span class="delimiter">&quot;</span></span>: <span class="string"><span class="delimiter">&quot;</span><span class="content">Denmark. The Baltic Sea. Rønne. Vesthavnen. Construction works.</span><span class="delimiter">&quot;</span></span>,
+        <span class="key"><span class="delimiter">&quot;</span><span class="content">title</span><span class="delimiter">&quot;</span></span>: <span class="string"><span class="delimiter">&quot;</span><span class="content">[TEST DATA - NOT FOR NAVIGATION] Denmark. The Baltic Sea. Rønne. Vesthavnen. Construction works.</span><span class="delimiter">&quot;</span></span>,
         <span class="key"><span class="delimiter">&quot;</span><span class="content">vicinity</span><span class="delimiter">&quot;</span></span>: <span class="string"><span class="delimiter">&quot;</span><span class="content">Rønne. Vesthavnen.</span><span class="delimiter">&quot;</span></span>,
         <span class="key"><span class="delimiter">&quot;</span><span class="content">publication</span><span class="delimiter">&quot;</span></span>: <span class="string"><span class="delimiter">&quot;</span><span class="content">&lt;a publication=</span><span class="char">\&quot;</span><span class="content">f3a2a685-fe2e-48f7-98de-f6459c6667bb</span><span class="char">\&quot;</span><span class="content"> href=</span><span class="char">\&quot;</span><span class="content">https://www.example.org/pilot</span><span class="char">\&quot;</span><span class="content"> target=</span><span class="char">\&quot;</span><span class="content">_blank</span><span class="char">\&quot;</span><span class="content">&gt;Harbour pilot, section 4.&lt;/a&gt;</span><span class="delimiter">&quot;</span></span>,
         <span class="key"><span class="delimiter">&quot;</span><span class="content">source</span><span class="delimiter">&quot;</span></span>: <span class="string"><span class="delimiter">&quot;</span><span class="content">Port authority 18 August 2026</span><span class="delimiter">&quot;</span></span>
@@ -1065,7 +1146,7 @@ source replaced by invented ones:</p>
 </div>
 </div>
 <div class="sect3">
-<h4 id="message"><a class="anchor" href="#message"></a><a class="link" href="#message">2.4.3. /rest/public/v1/message/{messageId}</a></h4>
+<h4 id="message"><a class="anchor" href="#message"></a><a class="link" href="#message">2.5.3. /rest/public/v1/message/{messageId}</a></h4>
 <div class="paragraph">
 <p>Returns one message that is public, that is, published, expired or cancelled.</p>
 </div>
@@ -1122,7 +1203,7 @@ public message has the id, the answer is <code>404</code> with the text <code>No
 </div>
 </div>
 <div class="sect3">
-<h4 id="publications"><a class="anchor" href="#publications"></a><a class="link" href="#publications">2.4.4. /rest/public/v1/publications</a></h4>
+<h4 id="publications"><a class="anchor" href="#publications"></a><a class="link" href="#publications">2.5.4. /rest/public/v1/publications</a></h4>
 <div class="paragraph">
 <p>Lists the publications in the categories the system makes public: published issues of publication
 series, such as the weekly Notices to Mariners, and the other publications in use.
@@ -1164,7 +1245,9 @@ still current at or after this time are returned.</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">The end of a period, in milliseconds since 1 January 1970 UTC. Only publications that were
 current at or before this time are returned.<br>
 With both <code>from</code> and <code>to</code>, the answer holds the publications that were current at some time in
-the period. With only one of them, the period has no limit on the other side.</p></td>
+the period. With only one of them, the period has no limit on the other side.<br>
+A publication that collects a whole period, such as a yearly accumulated edition, is returned for
+a period that overlaps the period it covers, and never in the answer without <code>from</code> and <code>to</code>.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">externalize</p></td>
@@ -1219,7 +1302,7 @@ example, taken from a test system and shortened to one publication:</p>
 </div>
 </div>
 <div class="sect3">
-<h4 id="publication"><a class="anchor" href="#publication"></a><a class="link" href="#publication">2.4.5. /rest/public/v1/publication/{publicationId}</a></h4>
+<h4 id="publication"><a class="anchor" href="#publication"></a><a class="link" href="#publication">2.5.5. /rest/public/v1/publication/{publicationId}</a></h4>
 <div class="paragraph">
 <p>Returns one public publication: a published issue of a publication series, or another publication
 in use, in a category the system makes public.</p>
@@ -1274,7 +1357,7 @@ a publication that is not public, so it reveals nothing about publications that 
 </div>
 </div>
 <div class="sect3">
-<h4 id="area"><a class="anchor" href="#area"></a><a class="link" href="#area">2.4.6. /rest/public/v1/area/{areaId}</a></h4>
+<h4 id="area"><a class="anchor" href="#area"></a><a class="link" href="#area">2.5.6. /rest/public/v1/area/{areaId}</a></h4>
 <div class="paragraph">
 <p>Returns one area with its parent areas, up to the top of the area tree.</p>
 </div>
@@ -1326,7 +1409,7 @@ test system:</p>
 </div>
 </div>
 <div class="sect3">
-<h4 id="sub-areas"><a class="anchor" href="#sub-areas"></a><a class="link" href="#sub-areas">2.4.7. /rest/public/v1/area/{areaId}/sub-areas</a></h4>
+<h4 id="sub-areas"><a class="anchor" href="#sub-areas"></a><a class="link" href="#sub-areas">2.5.7. /rest/public/v1/area/{areaId}/sub-areas</a></h4>
 <div class="paragraph">
 <p>Lists the areas directly below an area, in the order of the area tree. Only areas in use
 (<code>"active": true</code>) are listed, and the areas are given without their parents.</p>
@@ -1381,7 +1464,7 @@ example from a test system, shortened to three areas:</p>
 </div>
 </div>
 <div class="sect3">
-<h4 id="xsd"><a class="anchor" href="#xsd"></a><a class="link" href="#xsd">2.4.8. /rest/public/v1/xsd/{schemaFile}</a></h4>
+<h4 id="xsd"><a class="anchor" href="#xsd"></a><a class="link" href="#xsd">2.5.8. /rest/public/v1/xsd/{schemaFile}</a></h4>
 <div class="paragraph">
 <p>Returns the XML Schema (XSD) of the message model, made from the same classes as the JSON
 answers. It describes the structure of a message and the classes it holds, including the GeoJSON
@@ -1419,7 +1502,7 @@ numbers that coordinates are made of.</p></td>
 </div>
 </div>
 <div class="sect2">
-<h3 id="errors"><a class="anchor" href="#errors"></a><a class="link" href="#errors">2.5. Error answers</a></h3>
+<h3 id="errors"><a class="anchor" href="#errors"></a><a class="link" href="#errors">2.6. Error answers</a></h3>
 <div class="paragraph">
 <p>The API answers an error with one of the following.</p>
 </div>
@@ -1469,7 +1552,7 @@ before it reads the body as JSON.</p></td>
 </table>
 </div>
 <div class="sect2">
-<h3 id="examples"><a class="anchor" href="#examples"></a><a class="link" href="#examples">2.6. Examples</a></h3>
+<h3 id="examples"><a class="anchor" href="#examples"></a><a class="link" href="#examples">2.7. Examples</a></h3>
 <div class="paragraph">
 <p>Each Niord system chooses its own ids for domains, message series and areas. The ids in the
 parameter tables above are those of the sample data the base product comes with. It has five
@@ -1536,7 +1619,8 @@ curl 'https://niord.brs2.dk/rest/public/v1/messages?lang=en&amp;publication=&lt;
 <p>Besides the REST API, a Niord system serves a few other things without a login. They are made for
 Niord&#8217;s own applications rather than as an interface for other systems, so their form may change
 more easily than that of the API; they are described here so that a client knows what the links it
-receives lead to.</p>
+receives lead to. On a test system the PDFs among them carry the test-data marks, and the other
+files and the map are served as they are (see <a href="#test-systems">Test systems</a>).</p>
 </div>
 <div class="sect2">
 <h3 id="repository-files"><a class="anchor" href="#repository-files"></a><a class="link" href="#repository-files">3.1. Files of messages and publications</a></h3>
@@ -1672,7 +1756,7 @@ public site.</p>
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2026-12-03 09:24:07 UTC
+Last updated 2026-12-08 06:58:22 UTC
 </div>
 </div>
 <script type="text/x-mathjax-config">

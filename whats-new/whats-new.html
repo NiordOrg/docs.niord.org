@@ -637,6 +637,13 @@ the help at its own copy of the guides.</p>
 <em>TEST</em>. It is there so that nobody mistakes test data for the real warnings and notices. A
 production deployment shows no badge.</p>
 </div>
+<div class="paragraph">
+<p>Such a deployment also labels what it sends out as test data: every PDF it makes or hands out says
+<em>TEST DATA - NOT FOR NAVIGATION</em> at the top of its first page and carries a <em>TEST DATA</em> watermark on
+every page, every mail has the label in front of its subject and at the top of its text, the public
+site&#8217;s titles and maps carry it, and nothing is posted to Twitter. The administration application&#8217;s
+own lists, editor and maps show the messages as they are.</p>
+</div>
 </div>
 </div>
 <div class="sect2">
@@ -832,7 +839,10 @@ expired/overdue warning)</em>. The rest of the row keeps its usual colours.</p>
 <p>The message details used to open in a dialog. They now open in a panel on the right of the list,
 and the page&#8217;s address names the message, so you can copy it and send it to someone. As before,
 the panel has the previous and next arrows, a <em>Back</em> arrow after you have followed a
-reference, the selection star and a menu with <em>Edit</em>, <em>Copy</em>, <em>Print</em> and the tag actions. See
+reference, the selection star and a menu with <em>Edit</em>, <em>Copy</em>, <em>Print</em> and the tag actions. New at
+the bottom of the panel are language buttons, each with the language&#8217;s flag and code, which show
+the message in another of the languages it is written in without changing the language of Niord
+itself. See
 <a href="../editor-manual/manual.html#message-details">Message Details</a> in the editor manual.</p>
 </div>
 </div>
@@ -934,7 +944,16 @@ fields</em> and <em>Collapse all fields</em> are in the editor&#8217;s <em>Actio
 </div>
 </div>
 <div class="sect3">
-<h4 id="editors-part-types"><a class="anchor" href="#editors-part-types"></a><a class="link" href="#editors-part-types">3.2.8. Two new part types</a></h4>
+<h4 id="editors-dates-follow-up"><a class="anchor" href="#editors-dates-follow-up"></a><a class="link" href="#editors-dates-follow-up">3.2.8. The closed Dates field shows the follow-up date</a></h4>
+<div class="paragraph">
+<p>The closed row of the dates field used to show only the publish dates. The closed <em>Dates</em> field now
+shows the follow-up date as well, with the number of days until it, and shows it in red once the
+date has passed. See <a href="../editor-manual/manual.html#publish-date-editor-field">Dates Field</a> in
+the editor manual.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="editors-part-types"><a class="anchor" href="#editors-part-types"></a><a class="link" href="#editors-part-types">3.2.9. Two new part types</a></h4>
 <div class="paragraph">
 <p>A message part could be of the type <em>Details</em>, <em>Time</em>, <em>Positions</em> or <em>Note</em>. Two types have been
 added, <em>Prohibition</em> and <em>Signals</em>, and like the others they decide which fields a part shows.
@@ -943,7 +962,7 @@ Parts can now be reordered by dragging them by their grip, as well as with the a
 </div>
 </div>
 <div class="sect3">
-<h4 id="editors-publication-field"><a class="anchor" href="#editors-publication-field"></a><a class="link" href="#editors-publication-field">3.2.9. Citing a publication</a></h4>
+<h4 id="editors-publication-field"><a class="anchor" href="#editors-publication-field"></a><a class="link" href="#editors-publication-field">3.2.10. Citing a publication</a></h4>
 <div class="paragraph">
 <p>The <em>Publication</em> field of a message still writes a reference to a publication into the message&#8217;s
 text. With the new publications model, the dialog that inserts it offers the published issues of
@@ -1269,7 +1288,7 @@ publications, and decides whether they are shown on the public site.</p>
 <div class="sect3">
 <h4 id="administrators-publications-content"><a class="anchor" href="#administrators-publications-content"></a><a class="link" href="#administrators-publications-content">4.5.2. How a series gets its content</a></h4>
 <div class="paragraph">
-<p>A series' content is <em>Generated from criteria</em>, an <em>Uploaded PDF</em>, an <em>External link</em> or
+<p>A series' content is <em>Generated from criteria</em>, an <em>Uploaded PDF</em>, a <em>Link</em> or
 <em>Reference only</em>. A generated series chooses its messages by criteria, such as message series,
 areas and categories, instead of the old message tag filter. It also says how a message belongs to
 an issue: <em>Published in the issue&#8217;s interval</em>, <em>In force at the cut-off</em>, or <em>Compiled from another
@@ -1339,7 +1358,7 @@ administrator manual.</p>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">The file types <em>None</em>, <em>Link</em>, <em>Uploaded File</em> and <em>Message</em> of a publication</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">A series' content: <em>Reference only</em>, <em>External link</em>, <em>Uploaded PDF</em> or <em>Generated from
+<td class="tableblock halign-left valign-top"><p class="tableblock">A series' content: <em>Reference only</em>, <em>Link</em>, <em>Uploaded PDF</em> or <em>Generated from
   criteria</em>. See <a href="#administrators-publications-content">How a series gets its content</a>.</p></td>
 </tr>
 <tr>
@@ -1516,6 +1535,15 @@ administrator can send a held, sent or failed mail again, one at a time or every
 search. See <a href="../sysadmin-manual/manual.html#send-again">Sending a Mail Again</a> in the system
 administrator manual.</p>
 </div>
+<div class="paragraph">
+<p>The setting <code>mode</code> now does more than name the deployment: any value but <code>production</code> makes it a
+test system, which labels everything it sends or hands out to the public as test data (its public
+API&#8217;s titles, its PDFs, its mails, the public site&#8217;s maps) and posts nothing to Twitter. A copy of
+the production database carries <code>production</code>, so each deployment sets its mode itself, with an
+environment variable or a system property, and the server log says at its start which mode it runs
+in. See <a href="../sysadmin-manual/manual.html#test-system">A Test System</a> in the system administrator
+manual.</p>
+</div>
 </div>
 <div class="sect3">
 <h4 id="sysadmin-message-series"><a class="anchor" href="#sysadmin-message-series"></a><a class="link" href="#sysadmin-message-series">5.4.2. Message series</a></h4>
@@ -1676,6 +1704,14 @@ site&#8217;s addresses have none: the map is simply <code>/messages/map</code>. 
 old site still work, because the new site turns them into the new form when it opens.</p>
 </div>
 </div>
+<div class="sect3">
+<h4 id="mariners-test-site"><a class="anchor" href="#mariners-test-site"></a><a class="link" href="#mariners-test-site">6.1.5. A test site says so everywhere</a></h4>
+<div class="paragraph">
+<p>The old test site said <em>DEV</em> in a corner ribbon. The new one shows a ribbon with a word such as
+<em>TEST</em>, starts every message title with <em>[TEST DATA - NOT FOR NAVIGATION]</em>, writes the same words
+across every map, the teaser&#8217;s included, and marks every PDF it prints or hands out as test data.</p>
+</div>
+</div>
 </div>
 <div class="sect2">
 <h3 id="mariners-publications"><a class="anchor" href="#mariners-publications"></a><a class="link" href="#mariners-publications">6.2. Publications</a></h3>
@@ -1730,7 +1766,7 @@ and the panel of messages without a position can be made smaller so that it leav
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2026-12-03 09:24:07 UTC
+Last updated 2026-12-08 06:58:22 UTC
 </div>
 </div>
 </body>

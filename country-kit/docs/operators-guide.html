@@ -561,6 +561,7 @@ table.CodeRay td.code{padding:0 0 0 .75em}
 </li>
 <li><a href="#a-new-language-in-a-running-deployment">A new language in a running deployment</a></li>
 <li><a href="#the-servers-home-folder">The server&#8217;s home folder</a></li>
+<li><a href="#the-execution-mode">The execution mode</a></li>
 <li><a href="#the-servers-clock">The server&#8217;s clock</a></li>
 <li><a href="#cut-over-from-an-existing-deployment">Cut-over from an existing deployment</a></li>
 </ul>
@@ -1136,8 +1137,10 @@ statement).</p>
 mail and marks it Held in the Mail Queue, from where a sysadmin can send it again once the setting is
 open; <code>ALL</code> sends it to its recipients, and a list of addresses sends it only to those, any other
 recipient replaced by the first and the mail marked Held, so under a list most mails show as Held),
-the deployment ribbon (<code>mode</code>: anything but <code>production</code> shows a ribbon in both applications; the
-shipped settings file says <code>test</code>), and <code>documentationUrl</code>, which
+whether the deployment is production (<code>mode</code>: any value but <code>production</code> makes it a test system,
+which shows a test banner in both applications and labels what the backend sends to the public as
+test data; the shipped settings file says <code>test</code>; see <a href="#the-execution-mode">The execution mode</a>),
+and <code>documentationUrl</code>, which
 the Help links open. A copy of production&#8217;s data carries production&#8217;s values of these two, so give
 each environment its own at the server&#8217;s start (below). The language keys are in
 <a href="#a-new-language-in-a-running-deployment">A new language in a running deployment</a>.</p>
@@ -1277,16 +1280,61 @@ property, else the environment variable, ahead of the database row; only without
 it fall back to <code>${user.home}/.niord</code>. Check the start log&#8217;s <code>Publication preview root:</code> (by
 default a folder in the home) on such a deployment before anyone enters data.</p>
 </div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="the-execution-mode"><a class="anchor" href="#the-execution-mode"></a><a class="link" href="#the-execution-mode">The execution mode</a></h2>
+<div class="sectionbody">
 <div class="paragraph">
-<p><strong>The execution mode.</strong> A fresh database starts in mode <code>test</code>: both frontends then
-show a TEST ribbon, the public site included. A production deployment adds <code>-Dmode=production</code> to
-its chart value <code>app.javaOpts</code>, which the chart passes to the backend as <code>JAVA_TOOL_OPTIONS</code>; keep
-the options the value already holds, such as <code>-XX:MaxRAMPercentage=70.0 -XX:+UseG1GC</code>, the chart&#8217;s
-default. The chart&#8217;s <code>app.settings</code> does the same without touching <code>app.javaOpts</code>:
-<code>app.settings.mode: production</code> reaches the backend as an environment variable named <code>mode</code>. The
-backend reads a system property or environment variable named like a setting ahead of the stored
-row, so no database edit is needed, and a deployment whose values forgot it shows the ribbon
-instead of passing as production.</p>
+<p>The setting <code>mode</code> says whether a deployment is the production system. <code>production</code>, in any case,
+is; any other value, such as <code>test</code>, <code>staging</code> or <code>development</code>, makes the deployment a test
+system. A blank value counts as production. On a test system:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>both applications show a test banner with the mode&#8217;s words: the public site a ribbon across its
+corner, the administration app a badge under its logo;</p>
+</li>
+<li>
+<p>the backend labels everything it sends to the public as test data: every message title of the
+public API starts with <code>[TEST DATA - NOT FOR NAVIGATION] `; every PDF it makes or hands out has
+`TEST DATA - NOT FOR NAVIGATION</code> at the top of its first page and a large <code>TEST DATA</code> watermark on
+every page, and a stored PDF that cannot be marked (password-protected or damaged) is refused
+rather than handed out unmarked; every mail has the label in front of its subject and at the top
+of its text; and the public site&#8217;s maps carry a watermark;</p>
+</li>
+<li>
+<p>nothing is posted to Twitter.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>The label is added as things leave the server: nothing stored changes, and the administration app&#8217;s
+own lists, editor and maps show the data as it is. Who receives a mail is still decided by
+<code>mailValidRecipients</code> alone (step 15): a recipient it lets through gets the labelled mail.</p>
+</div>
+<div class="paragraph">
+<p>A fresh database starts in mode <code>test</code>, the shipped settings file&#8217;s value, and a database copied
+from production carries production&#8217;s <code>production</code>, so do not rely on the stored row: every
+environment states its mode at the server&#8217;s start. The base chart requires it: a release that runs
+the app does not render without <code>app.settings.mode</code>, which reaches the backend as an environment
+variable named <code>mode</code>, and the backend reads such a variable ahead of the stored row. The production
+environment sets <code>app.settings.mode: production</code>; every other environment its own word, such as
+<code>test</code> or <code>staging</code>. A <code>-Dmode=...</code> in <code>app.javaOpts</code> wins over it, but no render checks it, and
+<code>app.javaOpts</code> replaces the chart&#8217;s default options whole: use <code>app.settings</code>. While the environment
+gives a mode, a value saved on the Settings page changes nothing.</p>
+</div>
+<div class="paragraph">
+<p>How to see it worked: the backend&#8217;s start log has, at INFO,
+<code>Execution mode is 'production', decided by an environment variable or system property: test-data labelling is OFF</code>
+(on a test system, its own mode and <code>labelling is ON</code>). The same line at WARN, decided by
+<code>the stored setting</code> or <code>the settings file&#8217;s default</code> and ending
+<code>A deployment is expected to set its mode itself, by an environment variable or system property named mode (mode=production on a production deployment)</code>,
+means the environment gave no mode. The line is logged again whenever the mode changes. The
+anonymous <code>GET /rest/settings/web</code> says the same in its <code>mode</code> and its <code>nonProduction</code>, which is
+<code>false</code> on the production system. The manual:
+<a href="../../sysadmin-manual/manual.html#test-system">A test system</a>.</p>
 </div>
 </div>
 </div>
@@ -1378,7 +1426,7 @@ job run while the filter is <code>LOG</code>.</p>
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2026-12-03 09:24:07 UTC
+Last updated 2026-12-07 05:25:02 UTC
 </div>
 </div>
 </body>

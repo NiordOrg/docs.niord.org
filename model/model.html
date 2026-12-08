@@ -682,7 +682,8 @@ schema.</p>
 <div class="paragraph">
 <p>The Niord message model is one model for both Navigational Warnings (NW) and Notices to Mariners
 (NM). Other systems receive messages in this model from the public API, which a test system serves
-at <a href="https://niord.staging.brs2.dk/rest/public/v1/messages" target="_blank" rel="noopener">niord.staging.brs2.dk</a>. The API is
+at <a href="https://niord.staging.brs2.dk/rest/public/v1/messages" target="_blank" rel="noopener">niord.staging.brs2.dk</a>, with every title
+labelled as test data. The API is
 documented in the <a href="../public-api/api.html">Niord Public API</a> document, and the
 <a href="../presentation/presentation.html">Niord Message Presentation</a> document gives guidelines for how
 a client should show a message to a reader.</p>
@@ -1722,7 +1723,11 @@ to Mariners traditionally mark such a message with a star (*).</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Optional</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">The full title line of the message, usually made by joining the area
 lineage, the vicinity and the subject of each message part.<br>
-Example: <code>Denmark. The Baltic Sea. Rønne. Vesthavnen. Construction works.</code></p></td>
+Example: <code>Denmark. The Baltic Sea. Rønne. Vesthavnen. Construction works.</code><br>
+A system that is not the production system puts <code>[TEST DATA - NOT FOR NAVIGATION] ` in front of
+every title, in every language, and a missing or empty title becomes
+`[TEST DATA - NOT FOR NAVIGATION]</code> there. A client shows the label and does not remove it (see
+<a href="../public-api/api.html#test-systems">Test systems</a>).</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">vicinity</p></td>
@@ -2007,15 +2012,18 @@ issue; or <code>NONE</code>, no document at all.</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">DateTime</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Optional</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">When the publication became current. For an issue of a
-publication series, this is when it became the current issue of the series.</p></td>
+publication series, this is when it became the current issue of the series. For an issue of a
+compilation series, such as a yearly accumulated edition, it is the start of the period the issue
+covers, and the issue is never the current one.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">publishDateTo</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">DateTime</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Optional</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">When the publication stopped being current. For an issue of a
-publication series, this is just before the next issue became current. When it is missing, the
-publication is still current.</p></td>
+publication series, this is just before the next issue became current. For an issue of a
+compilation series, such as a yearly accumulated edition, it is the end of the period the issue
+covers. When it is missing, the publication is still current.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">descs</p></td>
@@ -2235,7 +2243,7 @@ attribute; the link itself still works.</p>
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2026-12-03 09:24:07 UTC
+Last updated 2026-12-08 06:58:22 UTC
 </div>
 </div>
 <script type="text/x-mathjax-config">

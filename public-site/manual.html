@@ -533,9 +533,10 @@ table.CodeRay td.code{padding:0 0 0 .75em}
 <li><a href="#introduction">1. Introduction</a>
 <ul class="sectlevel2">
 <li><a href="#addresses">1.1. Where to find the site</a></li>
-<li><a href="#page-layout">1.2. The parts of the page</a></li>
-<li><a href="#languages">1.3. Languages</a></li>
-<li><a href="#remembered">1.4. What the site remembers</a></li>
+<li><a href="#test-site">1.2. A test site</a></li>
+<li><a href="#page-layout">1.3. The parts of the page</a></li>
+<li><a href="#languages">1.4. Languages</a></li>
+<li><a href="#remembered">1.5. What the site remembers</a></li>
 </ul>
 </li>
 <li><a href="#messages">2. Reading the Messages</a>
@@ -630,8 +631,7 @@ bottom of the page.</p>
 <p>There is also a test site, at
 <a href="https://nautiskinformation.staging.brs2.dk" target="_blank" rel="noopener">nautiskinformation.staging.brs2.dk</a>, where new versions
 of the site are tried out before they are put into use. Its messages are test data: never use them
-for navigation. A site that is not set up as a production site says so with a ribbon across its
-top left corner, carrying a word such as <em>TEST</em>.</p>
+for navigation (see <a href="#test-site">A test site</a>).</p>
 </div>
 <div class="paragraph">
 <p>Every view of the site has an address of its own, which you can bookmark or send to someone:</p>
@@ -676,7 +676,39 @@ still work: the site turns them into the new form when it opens.</p>
 </div>
 </div>
 <div class="sect2">
-<h3 id="page-layout"><a class="anchor" href="#page-layout"></a><a class="link" href="#page-layout">1.2. The parts of the page</a></h3>
+<h3 id="test-site"><a class="anchor" href="#test-site"></a><a class="link" href="#test-site">1.2. A test site</a></h3>
+<div class="paragraph">
+<p>A site that is not set up as a production site, such as the test site, holds test data, often a
+copy of the real messages, and says so wherever you look:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>A ribbon across the top left corner of every page carries a word such as <em>TEST</em>.</p>
+</li>
+<li>
+<p>The title of every message starts with <em>[TEST DATA - NOT FOR NAVIGATION]</em>, in the lists and in a
+message&#8217;s window.</p>
+</li>
+<li>
+<p>Every map carries the words <em>TEST DATA - NOT FOR NAVIGATION</em> in large letters across it, at every
+zoom level: the <em>Map</em> view, the map in a message&#8217;s window, and the teaser on another web site (see
+<a href="#embedding">Showing the Messages on Your Own Web Site</a>), which shows no ribbon.</p>
+</li>
+<li>
+<p>Every document you print or download as a PDF has <em>TEST DATA - NOT FOR NAVIGATION</em> at the top of
+its first page and a large <em>TEST DATA</em> watermark on every page. A publication&#8217;s document that
+cannot be marked so is not shown: your browser shows a short text starting
+<em>TEST DATA - NOT FOR NAVIGATION</em> instead.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>The production site shows none of these.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="page-layout"><a class="anchor" href="#page-layout"></a><a class="link" href="#page-layout">1.3. The parts of the page</a></h3>
 <div class="paragraph">
 <p>Every page of the site has the same three parts: the menu bar at the top, the page itself, and a
 footer at the bottom.</p>
@@ -736,7 +768,7 @@ next press of <kbd>Tab</kbd> goes to the first button of the filter bar.
 </div>
 </div>
 <div class="sect2">
-<h3 id="languages"><a class="anchor" href="#languages"></a><a class="link" href="#languages">1.3. Languages</a></h3>
+<h3 id="languages"><a class="anchor" href="#languages"></a><a class="link" href="#languages">1.4. Languages</a></h3>
 <div class="paragraph">
 <p>After <em>Downloads</em>, the menu bar has one button for each language the site is offered in. A button
 shows the language&#8217;s flag, or the language&#8217;s name when the site has no flag for it. The flag of the
@@ -755,7 +787,7 @@ can see that the text is not in the language you chose.</p>
 </div>
 </div>
 <div class="sect2">
-<h3 id="remembered"><a class="anchor" href="#remembered"></a><a class="link" href="#remembered">1.4. What the site remembers</a></h3>
+<h3 id="remembered"><a class="anchor" href="#remembered"></a><a class="link" href="#remembered">1.5. What the site remembers</a></h3>
 <div class="paragraph">
 <p>The site remembers some of your choices in your browser, on the device you use, for your next
 visit: the language you chose with a language button, and which kinds of message you chose to see
@@ -1066,7 +1098,8 @@ kinds and areas you chose.</p>
 </div>
 <div class="paragraph">
 <p>The printed list is grouped by sea area, as the <em>Details</em> view is, and says at its top when it was
-made.</p>
+made. On a test site, every printed document says that it is test data, at the top of its first page
+and in a watermark on every page (see <a href="#test-site">A test site</a>).</p>
 </div>
 <div class="paragraph">
 <p>The server makes only a few documents at a time for the public. When many readers print at the
@@ -1278,7 +1311,8 @@ public at this moment.</p>
 <ul>
 <li>
 <p><em>Download</em> opens the publication in a new tab: its document, usually a PDF, which you can read,
-save or print there, or, for a publication another body publishes, that body&#8217;s web page.</p>
+save or print there, or, for a publication another body publishes, that body&#8217;s web page. On a
+test site, a PDF says on every page that it is test data (see <a href="#test-site">A test site</a>).</p>
 </li>
 <li>
 <p><em>Browse</em> is there for a publication made of messages, such as a weekly edition of the Notices to
@@ -1316,6 +1350,12 @@ both dates are filled in, and changes when you change either of them.</p>
 <div class="paragraph">
 <p>The pressed year button shows which year the list is for. The dates are days in the time zone of
 the authority, so a year runs from 1 January to 31 December there.</p>
+</div>
+<div class="paragraph">
+<p>A publication that collects a whole period, such as a yearly accumulated edition of the Notices to
+Mariners, is found here only, under the year it covers: the 2025 edition is listed when you press
+2025. It is never among the current publications, because the year it covers is over when it comes
+out.</p>
 </div>
 </div>
 <div class="sect2">
@@ -1501,6 +1541,11 @@ its own.</p>
 page stays empty, ask the authority to allow your site.</p>
 </div>
 <div class="paragraph">
+<p>A teaser from a test site, for example while you try out your page, carries the words
+<em>TEST DATA - NOT FOR NAVIGATION</em> across its map (see <a href="#test-site">A test site</a>). Use the production site&#8217;s
+address on the page your readers see.</p>
+</div>
+<div class="paragraph">
 <p>An address of the teaser written for the earlier public site, such as <code>/#/teaser?lang=en</code> or
 <code>/teaser#?lang=en</code>, still works.</p>
 </div>
@@ -1510,7 +1555,7 @@ page stays empty, ask the authority to allow your site.</p>
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2026-12-03 09:24:07 UTC
+Last updated 2026-12-08 06:58:22 UTC
 </div>
 </div>
 </body>
